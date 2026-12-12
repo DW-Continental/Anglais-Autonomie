@@ -1,0 +1,29 @@
+{
+ "name": "Grammaire anglaise · Parcours",
+ "short_name": "Grammaire EN",
+ "description": "Comprendre ses erreurs à l'écrit en anglais et s'entraîner, de A1 à C1.",
+ "lang": "fr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#e7e4df",
+ "theme_color": "#c8371e",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

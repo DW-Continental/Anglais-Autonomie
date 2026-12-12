@@ -1,0 +1,50 @@
+
+:root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#c8371e;--ok:#1d6b3a;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--ok:#6fcf97;--bad:#ff8a7a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+header,main{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding-top:28px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px}
+h2{font-size:26px;line-height:1.2;margin:0 0 4px}
+h3{font-size:19px;margin:22px 0 6px}
+header p{margin:0;color:var(--mute)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{color:var(--ink)}
+section.s{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin:22px 0}
+.lv{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-bottom:10px}
+.ex{font-style:italic}
+code,.f{font-family:inherit;font-weight:700}
+.formula{background:var(--bg);border-radius:8px;padding:10px 14px;font-weight:700;margin:10px 0}
+.box{border-left:5px solid var(--ink);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:16px}
+.box.prof{border-color:var(--acc)}
+.box b:first-child{display:block}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+.tw{overflow-x:auto}
+.quiz{border-top:2px solid var(--ink);margin-top:20px;padding-top:12px}
+.quiz h3{margin-top:0}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.q{margin-bottom:8px}
+.n{color:var(--acc);font-weight:700;margin-right:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400}
+.opts button.sel{border:2px solid var(--ink);font-weight:600}
+.fb{margin-top:6px;font-size:15px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.score{font-size:20px;font-weight:700;margin-left:6px}
+u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+body:not(.showprof) .prof{display:none}
+footer{max-width:860px;margin:0 auto 40px;padding:0 18px;color:var(--mute);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}
+.card span{color:var(--mute);font-size:15px}
+.card .code{color:var(--acc);font-weight:700;font-size:14px}

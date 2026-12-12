@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon profil</title>
+<meta name="claude:search" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic et ses déblocages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+[hidden]{display:none!important}
+.profils{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.profils li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid var(--line)}
+.profils .ps{font-size:20px;font-weight:600;flex:1 1 12em}
+.profils .niv{color:var(--mute);font-size:15px}
+.profils li.actif .ps::before{content:"✓ ";color:var(--ok)}
+.creer{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.creer label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.creer input{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:min(320px,100%)}
+.msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+.petit{font-size:14px;min-height:36px;padding:0 12px}
+button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
+.note{font-size:15px;color:var(--mute)}
+</style>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Mon profil</h1>
+<p>Chaque élève a son profil : il garde le résultat du test diagnostic, les leçons débloquées et les réglages d'affichage. Plusieurs élèves peuvent ainsi utiliser le même ordinateur.</p>
+</header>
+<main>
+<section class="s">
+<h2 id="titreActif">Qui êtes-vous ?</h2>
+<p id="etatActif"></p>
+<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
+<h3>Profils sur cet appareil</h3>
+<ul class="profils" id="liste"></ul>
+<p class="note" id="vide" hidden>Aucun profil pour l'instant. Créez le vôtre ci-dessous.</p>
+<h3>Créer un profil</h3>
+<form class="creer" id="form" autocomplete="off">
+<div><label for="pseudo">Pseudo (prénom ou surnom, 30 caractères au plus)</label><input id="pseudo" maxlength="30" required></div>
+<button type="submit">Créer et utiliser</button>
+</form>
+<p class="msg" id="msg" role="status"></p>
+<details><summary><b>Ce qui est enregistré</b></summary>
+<p class="note">Seulement le pseudo, la date de création, le résultat du test diagnostic, le niveau débloqué et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat.</p>
+</details>
+</section>
+</main>
+<footer>Pour repartir de zéro, supprimez le profil puis recréez-le.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const P=window.STOCK&&STOCK.profils;
+if(!P){$("msg").textContent="Les profils ne sont pas disponibles dans ce navigateur.";return}
+const confirmer={};
+function rendre(){
+  const a=P.actif(),l=P.liste();
+  $("titreActif").textContent=a?"Bonjour "+a.pseudo:"Qui êtes-vous ?";
+  const d=a?STOCK.get("ga-diagnostic"):null;
+  $("etatActif").textContent=a?(d?"Dernier test : niveau "+d.niveau+", le "+new Date(d.date).toLocaleDateString("fr-FR")+".":"Vous n'avez pas encore passé le test diagnostic : il débloque les leçons de votre niveau."):"Choisissez votre profil dans la liste, ou créez-le s'il n'existe pas encore.";
+  $("actionsActif").hidden=!a;
+  $("lienTest").textContent=d?"Repasser le test diagnostic":"Passer le test diagnostic";
+  $("vide").hidden=l.length>0;
+  const ul=$("liste");ul.textContent="";
+  l.forEach(p=>{
+    const li=document.createElement("li");if(a&&a.id===p.id)li.className="actif";
+    const ps=document.createElement("span");ps.className="ps";ps.textContent=p.pseudo;
+    const nv=document.createElement("span");nv.className="niv";nv.textContent=p.niveau?"Niveau "+p.niveau:"Test non passé";
+    li.append(ps,nv);
+    if(!(a&&a.id===p.id)){const b=document.createElement("button");b.type="button";b.className="petit";b.textContent="C'est moi";b.onclick=()=>{P.choisir(p.id);location.reload()};li.append(b)}
+    const del=document.createElement("button");del.type="button";del.className="danger petit";
+    del.textContent=confirmer[p.id]?"Confirmer la suppression":"Supprimer";
+    del.onclick=()=>{if(!confirmer[p.id]){confirmer[p.id]=true;rendre();setTimeout(()=>{delete confirmer[p.id];rendre()},5000);return}
+      const etaitActif=a&&a.id===p.id;P.supprimer(p.id);delete confirmer[p.id];
+      $("msg").textContent="Profil « "+p.pseudo+" » supprimé.";if(etaitActif)location.reload();else rendre()};
+    li.append(del);ul.append(li);
+  });
+}
+$("form").addEventListener("submit",e=>{e.preventDefault();const v=$("pseudo").value;const r=P.creer(v);
+  if(!r){$("msg").textContent="Écrivez un pseudo.";return}
+  P.choisir(r.id);
+  if(r.existe){$("msg").textContent="Ce pseudo existe déjà : il est maintenant choisi."}
+  location.reload()});
+$("quitter").onclick=()=>{P.quitter();location.reload()};
+STOCK.surChange(rendre);
+rendre();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+/* Mémoire de l'application, avec profils d'élèves (version Parcours).
+   - Plusieurs élèves peuvent utiliser le même navigateur : chacun crée son profil (un pseudo,
+     rien d'autre) et le choisit en arrivant. Résultat du test, progression et réglages d'affichage
+     sont rangés dans le profil actif.
+   - Le profil actif est retenu pour l'onglet en cours seulement : sur un poste partagé, l'élève
+     suivant choisit le sien.
+   - Lieux de stockage : le navigateur (localStorage), à défaut le nom de l'onglet (window.name), et,
+     dans l'application en ligne sur claude.ai, un espace privé par compte (capacité db).
+   STOCK.get(cle) / STOCK.set(cle, valeur) lisent et écrivent dans le profil actif.
+   STOCK.profils : liste(), actif(), choisir(id), creer(pseudo), renommer(id, pseudo), supprimer(id), quitter(). */
+(function () {
+  var PAR_PROFIL = ["ga-diagnostic", "ga-progression", "ga-affichage", "ga-vus"];
+  var mem = {};          /* toutes les clés « ga-… » connues */
+  var LS = null, SS = null;
+  try { localStorage.setItem("ga-test", "1"); localStorage.removeItem("ga-test"); LS = localStorage; } catch (e) {}
+  try { sessionStorage.setItem("ga-test", "1"); sessionStorage.removeItem("ga-test"); SS = sessionStorage; } catch (e) {}
+
+  function lireNom(cle) {
+    try { var m = new RegExp("(?:^|;)" + cle + "=([^;]*)").exec(window.name || ""); if (m) return JSON.parse(decodeURIComponent(m[1])); } catch (e) {}
+    return null;
+  }
+  function ecrireNom(cle, valeur) {
+    try {
+      var autres = (window.name || "").split(";").filter(function (x) { return x && x.indexOf(cle + "=") !== 0; });
+      if (valeur != null) autres.push(cle + "=" + encodeURIComponent(JSON.stringify(valeur)));
+      window.name = autres.join(";");
+    } catch (e) {}
+  }
+  function court(k, v) {
+    if (v && k.indexOf("ga-diagnostic") === 0) return { v: v.v, date: v.date, niveau: v.niveau, phrase: v.phrase, palierAtteint: v.palierAtteint, palierEnCours: v.palierEnCours, paliers: v.paliers, autoEval: v.autoEval, marqueurs: v.marqueurs };
+    return v;
+  }
+  function memoNom() { var o = {}; Object.keys(mem).forEach(function (k) { if (mem[k] != null) o[k] = court(k, mem[k]); }); ecrireNom("gst", o); }
+
+  /* Chargement */
+  var nom = lireNom("gst") || {};
+  Object.keys(nom).forEach(function (k) { mem[k] = nom[k]; });
+  if (LS) for (var i = 0; i < LS.length; i++) {
+    var k = LS.key(i);
+    if (k && k.indexOf("ga-") === 0 && k !== "ga-test") { try { mem[k] = JSON.parse(LS.getItem(k)); } catch (e) {} }
+  }
+
+  /* Profil actif : pour cet onglet seulement */
+  var actif = null;
+  try { actif = SS ? SS.getItem("ga-actif") : null; } catch (e) {}
+  if (!actif) actif = lireNom("gpa");
+  function profils() { var p = mem["ga-profils"]; return p && typeof p === "object" ? p : {}; }
+  if (actif && !profils()[actif]) actif = null;
+
+  function cle(k) {
+    if (PAR_PROFIL.indexOf(k) < 0) return k;
+    if (actif) return k + "@" + actif;
+    return k === "ga-affichage" ? k : null; /* sans profil : seul l'affichage est retenu */
+  }
+  function date(v) { return v && (v.date || v.majLe) ? Date.parse(v.date || v.majLe) || 0 : 0; }
+
+  var abonnes = [], docRef = null;
+  function ecrireUne(k, v) {
+    if (v == null) { delete mem[k]; if (LS) { try { LS.removeItem(k); } catch (e) {} } }
+    else { mem[k] = v; if (LS) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} } }
+  }
+  function sauverEnLigne() {
+    if (!docRef) return;
+    var o = {}; Object.keys(mem).forEach(function (k) { if (mem[k] != null) o[k] = mem[k]; });
+    try { docRef.set({ etat: JSON.stringify(o), majLe: new Date().toISOString() }).catch(function () {}); } catch (e) {}
+  }
+
+  function nouvelId() { return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function majProfils(p) { p.majLe = new Date().toISOString(); ecrireUne("ga-profils", p); memoNom(); sauverEnLigne(); }
+
+  window.STOCK = {
+    get: function (k) { var c = cle(k); return c ? mem[c] : null; },
+    set: function (k, v) {
+      var c = cle(k); if (!c) return false;
+      ecrireUne(c, v); memoNom(); sauverEnLigne();
+      return !!LS || !!docRef;
+    },
+    enLigne: function () { return !!docRef; },
+    durable: function () { return !!LS || !!docRef; },
+    surChange: function (fn) { abonnes.push(fn); },
+    profils: {
+      liste: function () {
+        var p = profils();
+        return Object.keys(p).filter(function (id) { return id !== "majLe" && p[id]; }).map(function (id) {
+          var d = mem["ga-diagnostic@" + id];
+          return { id: id, pseudo: p[id].pseudo, niveau: d ? d.niveau : null, date: d ? d.date : null };
+        }).sort(function (a, b) { return a.pseudo.localeCompare(b.pseudo, "fr"); });
+      },
+      actif: function () { var p = profils(); return actif && p[actif] ? { id: actif, pseudo: p[actif].pseudo } : null; },
+      choisir: function (id) {
+        if (id && !profils()[id]) return false;
+        actif = id || null;
+        try { if (SS) { if (actif) SS.setItem("ga-actif", actif); else SS.removeItem("ga-actif"); } } catch (e) {}
+        ecrireNom("gpa", actif);
+        return true;
+      },
+      creer: function (pseudo) {
+        pseudo = String(pseudo || "").replace(/\s+/g, " ").trim().slice(0, 30);
+        if (!pseudo) return null;
+        var p = JSON.parse(JSON.stringify(profils()));
+        var deja = Object.keys(p).filter(function (id) { return id !== "majLe" && p[id] && p[id].pseudo.toLowerCase() === pseudo.toLowerCase(); })[0];
+        if (deja) return { id: deja, existe: true };
+        var id = nouvelId();
+        var premier = !Object.keys(p).some(function (x) { return x !== "majLe"; });
+        p[id] = { pseudo: pseudo, cree: new Date().toISOString() };
+        majProfils(p);
+        /* Premier profil : il reprend un résultat passé avant l'arrivée des profils */
+        if (premier) PAR_PROFIL.forEach(function (k) { if (mem[k] != null && k !== "ga-affichage") { ecrireUne(k + "@" + id, mem[k]); ecrireUne(k, null); } });
+        if (premier && mem["ga-affichage"] != null) ecrireUne("ga-affichage@" + id, mem["ga-affichage"]);
+        memoNom(); sauverEnLigne();
+        return { id: id, existe: false };
+      },
+      renommer: function (id, pseudo) {
+        pseudo = String(pseudo || "").replace(/\s+/g, " ").trim().slice(0, 30);
+        var p = JSON.parse(JSON.stringify(profils())); if (!p[id] || !pseudo) return false;
+        p[id].pseudo = pseudo; majProfils(p); return true;
+      },
+      supprimer: function (id) {
+        var p = JSON.parse(JSON.stringify(profils())); if (!p[id]) return false;
+        delete p[id]; majProfils(p);
+        PAR_PROFIL.forEach(function (k) { ecrireUne(k + "@" + id, null); });
+        if (actif === id) window.STOCK.profils.quitter();
+        memoNom(); sauverEnLigne();
+        return true;
+      },
+      quitter: function () { window.STOCK.profils.choisir(null); }
+    },
+    pret: null
+  };
+
+  /* Espace privé en ligne (seulement dans l'application sur claude.ai) */
+  STOCK.pret = new Promise(function (fin) {
+    if (!window.claude || typeof window.claude.use !== "function") { fin(false); return; }
+    var minuteur = setTimeout(function () { fin(false); }, 15000);
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db || !user) { clearTimeout(minuteur); fin(false); return; }
+      return user.id().then(function (id) {
+        if (!id) { clearTimeout(minuteur); fin(false); return; }
+        var ref = db.doc("data/users/" + id + "/etat");
+        return ref.get().then(function (snap) {
+          docRef = ref; clearTimeout(minuteur);
+          var distant = {};
+          var d = snap && snap.exists ? snap.data() : null;
+          if (d && typeof d.etat === "string") { try { distant = JSON.parse(d.etat) || {}; } catch (e) {} }
+          var change = [], aEnvoyer = false;
+          Object.keys(distant).forEach(function (k) {
+            var dv = distant[k], lv = mem[k];
+            var plusRecent;
+            if (lv == null) plusRecent = true;
+            else if (k.indexOf("ga-progression") === 0) plusRecent = (dv.meilleur == null ? -1 : dv.meilleur) > (lv.meilleur == null ? -1 : lv.meilleur);
+            else if (k === "ga-profils") plusRecent = false; /* fusion ci-dessous */
+            else plusRecent = date(dv) > date(lv);
+            if (plusRecent) { ecrireUne(k, dv); change.push(k); }
+          });
+          /* Profils : on garde ceux des deux côtés */
+          if (distant["ga-profils"] && mem["ga-profils"] !== distant["ga-profils"]) {
+            var fus = JSON.parse(JSON.stringify(mem["ga-profils"] || {}));
+            Object.keys(distant["ga-profils"]).forEach(function (id) { if (id !== "majLe" && !fus[id]) { fus[id] = distant["ga-profils"][id]; change.push("ga-profils"); } });
+            ecrireUne("ga-profils", fus);
+          }
+          Object.keys(mem).forEach(function (k) { if (mem[k] != null && JSON.stringify(mem[k]) !== JSON.stringify(distant[k])) aEnvoyer = true; });
+          memoNom();
+          if (aEnvoyer) sauverEnLigne();
+          if (change.length) {
+            var vues = change.map(function (k) { return k.replace(/@.*$/, ""); });
+            abonnes.forEach(function (fn) { try { fn(vues); } catch (e) {} });
+          }
+          fin(true);
+        });
+      });
+    }).catch(function () { clearTimeout(minuteur); fin(false); });
+  });
+})();

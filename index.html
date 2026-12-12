@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grammaire anglaise · Parcours</title>
+<meta name="claude:search" content="Application de grammaire anglaise pour lycéens et étudiants, de A1 à C1 : bases de la grammaire avec questions d'auto-vérification, atelier d'exercices par marqueur d'erreur, leçons détaillées par marqueur, toutes les règles par catégorie et bibliographie. Conçue pour accueillir de nouvelles leçons au fur et à mesure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/style.css">
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Grammaire anglaise · Parcours</h1>
+<p>Comprendre ses erreurs à l'écrit et s'entraîner pour progresser, de A1 à C1. Commencez par les bases, travaillez la leçon d'un marqueur, entraînez-vous, et consultez toutes les règles quand vous le souhaitez.</p>
+</header>
+<main>
+<section class="s" id="diagBox">
+<h2>Par où commencer ?</h2>
+<p>Passez d'abord le <a href="diagnostic.html"><b>test diagnostic</b></a> : il situe votre niveau et indique les leçons à travailler en priorité.</p>
+</section>
+<section class="s">
+<h2>Rubriques</h2>
+<div class="cards" id="modules"></div>
+</section>
+<section class="s" id="lecons">
+<h2>Leçons</h2>
+<p>Une leçon détaillée par marqueur d'erreur, avec questions de vérification et lien vers les exercices. D'autres leçons arriveront au fur et à mesure.</p>
+<div class="cards" id="leconsList"></div>
+</section>
+<section class="s">
+<h2>Ressources</h2>
+<div class="cards" id="ressources"></div>
+</section>
+</main>
+<footer>Contenus fondés sur Munro, Meyer, Gardelle, Adamczewski et Delmas, Sitayeb et Grellet, avec la grammaire de Spiers (1848) comme point de comparaison historique. Niveaux d'après le CECRL et le programme d'anglais du lycée.</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+document.getElementById("modules").innerHTML=APP.modules.map(m=>`<a class="card" href="${esc(m.href)}"><b>${esc(m.titre)}</b><span>${esc(m.desc)}</span></a>`).join("");
+document.getElementById("leconsList").innerHTML=APP.lecons.map(l=>`<a class="card" href="${esc(l.href)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b></a>`).join("");
+document.getElementById("ressources").innerHTML=APP.ressources.map(r=>`<a class="card" href="${esc(r.href)}"><b>${esc(r.titre)}</b><span>${esc(r.desc)}</span></a>`).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bases de la grammaire anglaise</title>
+<meta name="claude:search" content="Bases de terminologie et de fonctionnement de la grammaire anglaise pour lycéens et étudiants : forme et fonction, classes de mots, syntagmes, fonctions dans la proposition, groupe verbal (temps, aspect, voix, modalité), propositions et types de phrases, lien avec la grille de marqueurs d'erreurs. Termes grammaticaux français, termes anglais en encadré, encadrés Deux visions, repères CECRL et questions d'auto-vérification corrigées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#c8371e;--ok:#1d6b3a;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--ok:#6fcf97;--bad:#ff8a7a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+header,main{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding-top:28px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px}
+h2{font-size:26px;line-height:1.2;margin:0 0 4px}
+h3{font-size:19px;margin:22px 0 6px}
+header p{margin:0;color:var(--mute)}
+header p a{color:var(--acc);font-weight:600}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{color:var(--ink)}
+section.s{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin:22px 0}
+.lv{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-bottom:10px}
+.ex{font-style:italic}
+code,.f{font-family:inherit;font-weight:700}
+.formula{background:var(--bg);border-radius:8px;padding:10px 14px;font-weight:700;margin:10px 0}
+.box{border-left:5px solid var(--ink);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:16px}
+.box.prof{border-color:var(--acc)}
+.box b:first-child{display:block}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+.tw{overflow-x:auto}
+.quiz{border-top:2px solid var(--ink);margin-top:20px;padding-top:12px}
+.quiz h3{margin-top:0}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.q{margin-bottom:8px}
+.n{color:var(--acc);font-weight:700;margin-right:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400}
+.opts button.sel{border:2px solid var(--ink);font-weight:600}
+.fb{margin-top:6px;font-size:15px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.score{font-size:20px;font-weight:700;margin-left:6px}
+u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+body:not(.showprof) .prof{display:none}
+.tree{display:grid;gap:18px;margin:16px 0}
+.br{display:grid;grid-template-columns:minmax(150px,210px) 1fr;align-items:center;gap:0}
+.root{display:flex;gap:10px;align-items:center;padding-right:14px}
+.root b{display:block;line-height:1.2}.root small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.dk{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-weight:700}
+.br ul{list-style:none;margin:0;padding:6px 0 6px 22px;position:relative;border-left:3px solid var(--acc);border-radius:22px 0 0 22px}
+.br li{position:relative;padding:3px 0;line-height:1.35;display:flex;gap:6px;align-items:baseline}.br li a{flex:none}
+.br li::before{content:"";position:absolute;left:-22px;top:.95em;width:15px;border-top:2px solid var(--line)}
+.br li code{display:inline-block;min-width:80px;color:var(--acc)}
+.br li a{text-decoration:none}.br li a:hover code,.br li a:focus-visible code{text-decoration:underline}
+@media (max-width:600px){.br{grid-template-columns:1fr}.root{padding:0 0 8px}.br ul{margin-left:17px}}
+.toacq{margin:16px 0 0;font-size:15px}.toacq a{color:var(--acc);font-weight:600}
+footer{max-width:860px;margin:0 auto 40px;padding:0 18px;color:var(--mute);font-size:14px}
+</style>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<script src="shared/sommaire.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Bases de la grammaire anglaise</h1>
+<p>Les mots et les outils pour décrire une phrase anglaise. Pour tester ce que vous avez retenu, passez ensuite à la rubrique <a href="acquis.html">Vérifier mes acquis</a>.</p>
+<div class="bar"><button class="ghost" id="profBtn" aria-pressed="false">Afficher les termes anglais</button></div>
+<ul class="toc">
+<li><a href="#s1">1. Nature et fonction</a></li><li><a href="#s2">2. Classes de mots</a></li><li><a href="#s3">3. Le groupe de mots</a></li><li><a href="#s4">4. Les fonctions</a></li><li><a href="#s5">5. Le groupe verbal</a></li><li><a href="#s6">6. Proposition et phrase</a></li><li><a href="#s7">7. Bases et marqueurs</a></li>
+</ul>
+</header>
+<main data-sommaire>
+
+<section class="s" id="s1">
+<h2>1. Nature et fonction</h2>
+<span class="lv">Pour tous les niveaux</span>
+<p>Pour décrire un élément d'une phrase, on pose toujours deux questions différentes, comme en cours de français.</p>
+<ul>
+<li><b>Sa nature</b> (sa forme) : qu'est-ce que c'est ? Un nom, un adjectif, un groupe nominal (un groupe de mots organisé autour d'un nom)…</li>
+<li><b>Sa fonction</b> : quel rôle joue-t-il dans la proposition ? Sujet, complément d'objet direct (COD), complément circonstanciel (CC)…</li>
+</ul>
+<p>Une même nature peut avoir plusieurs fonctions, car la fonction dépend des autres éléments de la phrase.</p>
+<table><tr><th>Phrase</th><th>Nature de <i>the child</i></th><th>Fonction</th></tr>
+<tr><td class="ex"><u>The child</u> rode a bike.</td><td>groupe nominal</td><td>sujet</td></tr>
+<tr><td class="ex">The police officer questioned <u>the child</u>.</td><td>groupe nominal</td><td>COD</td></tr></table>
+<p>De même, dans <span class="ex">The child is <u>healthy</u></span>, <i>healthy</i> est un adjectif en fonction d'attribut du sujet : il suit le verbe <i>is</i> et décrit le sujet.</p>
+<div class="box"><b>Deux visions</b>La tradition grammaticale française dit <b>nature</b> et <b>fonction</b> ; Meyer dit <i>form</i> et <i>function</i>. Munro note les deux dans ses étiquettes : <i>NP: Subj</i> veut dire « nature : groupe nominal ; fonction : sujet ». Les mots changent, l'idée reste la même.</div>
+<div class="box prof"><b>Termes anglais</b>nature = <i>form</i> ; fonction = <i>function</i> ; groupe nominal = <i>noun phrase</i> (NP) ; sujet = <i>subject</i> ; COD = <i>direct object</i> (DO) ; complément circonstanciel = <i>adverbial</i> ; attribut du sujet = <i>subject complement</i>.</div>
+<p class="toacq"><a href="acquis.html#s1">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+<section class="s" id="s2">
+<h2>2. Les classes de mots</h2>
+<span class="lv">Repère CECRL : A1-A2</span>
+<p>Les mots se rangent en deux grandes familles.</p>
+<h3>Classes ouvertes : les mots lexicaux</h3>
+<p>On peut y ajouter de nouveaux mots à tout moment (<i>ringtone, supersize</i>). Ils portent l'essentiel du sens.</p>
+<div class="tw"><table><tr><th>Classe</th><th>Test de position</th><th>Exemples</th></tr>
+<tr><td>nom</td><td class="ex">(The) ___ is interesting.</td><td class="ex">doctor, honesty, milk</td></tr>
+<tr><td>verbe</td><td class="ex">It can ___.</td><td class="ex">work, seem, smell</td></tr>
+<tr><td>adjectif</td><td class="ex">a ___ thing / It is very ___.</td><td class="ex">tired, red, interesting</td></tr>
+<tr><td>adverbe</td><td>souvent mobile dans la phrase</td><td class="ex">quickly, often, yesterday</td></tr></table></div>
+<p>La définition par le sens ne suffit pas : <i>honesty</i> n'est pas une « chose », et <i>seem</i> n'est pas une « action ». Le test de position est plus sûr : un mot qui entre dans <span class="ex">(The) ___ is interesting</span> est un nom.</p>
+<h3>Classes fermées : les mots grammaticaux</h3>
+<p>On n'y ajoute presque jamais de mots. Ils servent surtout à relier et organiser les autres.</p>
+<div class="tw"><table><tr><th>Classe</th><th>Exemples</th></tr>
+<tr><td>déterminant</td><td class="ex">the, a, this, my, some</td></tr>
+<tr><td>pronom</td><td class="ex">she, them, mine, who</td></tr>
+<tr><td>préposition</td><td class="ex">in, on, at, of, since</td></tr>
+<tr><td>conjonction de coordination / de subordination</td><td class="ex">and, but, or / when, because, although</td></tr>
+<tr><td>auxiliaire, modal</td><td class="ex">be, have, do / can, must, will</td></tr>
+<tr><td>particule (adverbiale)</td><td class="ex">up dans <i>He got up</i></td></tr>
+<tr><td>adverbe de degré</td><td class="ex">very dans <i>very dark</i></td></tr></table></div>
+<p><b>Un même mot peut changer de classe.</b> <span class="ex">a <u>fast</u> car</span> (adjectif) / <span class="ex">He runs <u>fast</u></span> (adverbe). <span class="ex">I <u>run</u></span> (verbe) / <span class="ex">a long <u>run</u></span> (nom). Seule la place dans la phrase permet de trancher.</p>
+<div class="box"><b>Deux visions</b>Munro range <i>all, some, neither</i> parmi les <i>prearticles</i> ; Meyer range <i>all, every, many</i> parmi les <i>determinatives</i> ; Gardelle et Sitayeb parlent de <b>quantifieurs</b>. Pour <i>my, your</i>, Gardelle dit « déterminant possessif », Grellet « adjectif possessif » et Munro <i>possessive pronoun determiner</i>. C'est le même mot, rangé dans une boîte différente.</div>
+<div class="box prof"><b>Termes anglais</b>classes de mots = <i>word classes</i> ; classes ouvertes / fermées = <i>open / closed classes</i> ; mots lexicaux / grammaticaux = <i>content / function words</i> ; test de position = <i>slot test</i> ; nom = <i>noun</i> (N) ; verbe = <i>verb</i> (V) ; adjectif = <i>adjective</i> (Adj) ; adverbe = <i>adverb</i> (Adv) ; déterminant = <i>determiner</i> (Det) ; pronom = <i>pronoun</i> (Pro) ; préposition = <i>preposition</i> (Prep) ; conjonction = <i>conjunction</i> ; particule = <i>particle</i> (Prt) ; adverbe de degré = <i>qualifier</i> (Munro).</div>
+<p class="toacq"><a href="acquis.html#s2">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+<section class="s" id="s3">
+<h2>3. Le groupe de mots (syntagme)</h2>
+<span class="lv">Repère CECRL : A2-B1</span>
+<p>Les mots ne se suivent pas en vrac : ils forment des groupes, appelés aussi <b>syntagmes</b>. Chaque groupe s'organise autour d'un mot central, le <b>noyau</b>, qui donne son nom au groupe.</p>
+<table><tr><th>Groupe</th><th>Noyau</th><th>Exemple</th></tr>
+<tr><td>groupe nominal (GN)</td><td>nom ou pronom</td><td class="ex">the two old telephone <u>directories</u> that we found</td></tr>
+<tr><td>groupe verbal (GV)</td><td>verbe lexical</td><td class="ex">might have <u>mattered</u></td></tr>
+<tr><td>groupe adjectival</td><td>adjectif</td><td class="ex">very <u>full</u> of hope</td></tr>
+<tr><td>groupe adverbial</td><td>adverbe</td><td class="ex">quite <u>slowly</u></td></tr>
+<tr><td>groupe prépositionnel</td><td>préposition</td><td class="ex"><u>in</u> the morning</td></tr></table>
+<p>Un seul mot peut former un groupe : dans <span class="ex">Necessity is the mother of invention</span>, <i>necessity</i> est à la fois un nom et un groupe nominal.</p>
+<h3>Deux formules à connaître</h3>
+<div class="formula">GN : (Déterminant) + (Nombre) + (Adjectif(s)) + (Nom épithète) + NOYAU + (compléments placés après)</div>
+<div class="formula">GV : (Modal) + (Have + EN) + (Be + ing) + (Be + EN) + VERBE LEXICAL</div>
+<p>EN désigne le participe passé (<i>written, played</i>) ; BV désigne la base verbale, c'est-à-dire l'infinitif sans <i>to</i> (<i>write, play</i>).</p>
+<h3>Comment repérer un groupe ?</h3>
+<ul>
+<li><b>Remplacement</b> : un groupe nominal entier se remplace par un pronom. <span class="ex">The two old directories were useless</span> → <span class="ex">They were useless.</span></li>
+<li><b>Déplacement</b> : un groupe prépositionnel se déplace en bloc. <span class="ex">George ran across the street</span> → <span class="ex">Across the street George ran.</span> Ce test distingue aussi un groupe prépositionnel d'un verbe à particule : <span class="ex">*Across a good article George ran</span> est impossible, car <i>ran across</i> (trouver par hasard) forme une seule unité.</li>
+</ul>
+<div class="box"><b>Deux visions</b>Noyau = tête (Gardelle) = <i>head</i> (Munro, Meyer). Groupe nominal = syntagme nominal = <i>noun phrase</i>. Pour le verbe, Munro dit <i>main verb constituent</i> (MV) et Meyer <i>verb phrase</i>. Attention : Meyer emploie <i>verb phrase</i> tantôt pour le verbe et ses auxiliaires (<i>might have mattered</i>), tantôt pour le verbe et ce qui le suit (<i>rode a bike</i>) ; dans cet outil, le groupe verbal ne contient que le verbe et ses auxiliaires, comme le MV de Munro.</div>
+<div class="box prof"><b>Termes anglais</b>groupe, syntagme = <i>phrase</i> ; noyau = <i>head</i> ; groupe nominal = <i>noun phrase</i> (NP) ; groupe verbal = <i>main verb constituent</i> (MV) ; groupe adjectival = <i>adjective phrase</i> (AdjP) ; groupe adverbial = <i>adverb phrase</i> (AdvP) ; groupe prépositionnel = <i>prepositional phrase</i> (PP) ; nom épithète = <i>noun modifier</i> ; base verbale = <i>base form</i> ; participe passé = <i>past participle</i>.</div>
+<p class="toacq"><a href="acquis.html#s3">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+<section class="s" id="s4">
+<h2>4. Les fonctions dans la proposition</h2>
+<span class="lv">Repère CECRL : A2-B1</span>
+<p>Dans une proposition, chaque groupe a une fonction. Les noms sont ceux du cours de français.</p>
+<div class="tw"><table><tr><th>Fonction</th><th>Exemple</th><th>Comment la reconnaître</th></tr>
+<tr><td>sujet</td><td class="ex"><u>The wolf</u> chased the pigs.</td><td>Le verbe s'accorde avec lui ; il passe après l'auxiliaire dans une question (<i>Did the wolf…?</i>).</td></tr>
+<tr><td>complément d'objet direct (COD)</td><td class="ex">Goldilocks tasted <u>the porridge</u>.</td><td>Il devient sujet au passif (<i>The porridge was tasted</i>).</td></tr>
+<tr><td>complément d'objet indirect ou second (COI, COS)</td><td class="ex">Mary fed <u>the lambs</u> some grain.</td><td>On peut le déplacer avec <i>to</i> ou <i>for</i> (<i>fed some grain to the lambs</i>). Attention : en anglais, il est souvent construit sans préposition.</td></tr>
+<tr><td>attribut du sujet</td><td class="ex">Tom was <u>a thief</u>.</td><td>Après un verbe d'état (<i>be, seem, become</i>), il désigne ou décrit le sujet lui-même.</td></tr>
+<tr><td>attribut du COD</td><td class="ex">The wolf considered grandmother <u>an old fool</u>.</td><td>Il décrit le COD.</td></tr>
+<tr><td>complément circonstanciel (CC)</td><td class="ex"><u>Last night</u> the geese started an uprising.</td><td>Il situe (temps, lieu, manière…) ; on peut souvent le supprimer ou le déplacer.</td></tr>
+<tr><td>complément de la préposition</td><td class="ex">The fox climbed over <u>the fence</u>.</td><td>Il suit une préposition.</td></tr></table></div>
+<h3>Le verbe décide de la construction</h3>
+<table><tr><th>Type de verbe</th><th>Construction</th><th>Exemple</th></tr>
+<tr><td>intransitif</td><td>pas de COD</td><td class="ex">The troll waited under the bridge.</td></tr>
+<tr><td>transitif direct</td><td>+ COD</td><td class="ex">Mary ate a little lamb.</td></tr>
+<tr><td>verbe d'état (attributif)</td><td>+ attribut du sujet</td><td class="ex">The troll seemed ugly.</td></tr>
+<tr><td>à double complément (type <i>give</i>)</td><td>+ COI/COS + COD</td><td class="ex">The man gave the little pig a bunch of straw.</td></tr>
+<tr><td>à attribut du COD (type <i>consider</i>)</td><td>+ COD + attribut du COD</td><td class="ex">Little pigs consider wolves dangerous.</td></tr></table>
+<p>Seuls les verbes qui ont un COD peuvent passer au passif. C'est pourquoi <span class="ex">*He was died</span> est impossible.</p>
+<div class="box"><b>Deux visions</b>Munro note la fonction après la nature : <i>NP: Subj</i>, <i>NP: DO</i>… et classe les verbes en VI, VT, VL, Vg, Vc. Meyer regroupe les fonctions en cinq : <i>subject, predicator</i> (le verbe), <i>object</i>, <i>complement</i> et <i>adverbial</i>, et dit <i>monotransitive verb</i> pour un verbe à un seul objet. Le test du COD est le même chez tous : il peut devenir sujet au passif.</div>
+<div class="box prof"><b>Termes anglais</b>sujet = <i>subject</i> (Subj) ; COD = <i>direct object</i> (DO) ; COI / COS = <i>indirect object</i> (IO) ; attribut du sujet = <i>subject complement</i>, <i>predicate nominative</i> (PN) ; attribut du COD = <i>object complement</i> (OC) ; complément circonstanciel = <i>adverbial</i> (Adv) ; complément de la préposition = <i>object of a preposition</i> ; intransitif = <i>intransitive</i> (VI) ; transitif = <i>transitive</i> (VT) ; verbe d'état = <i>linking verb</i> (VL).</div>
+<p class="toacq"><a href="acquis.html#s4">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+<section class="s" id="s5">
+<h2>5. Le groupe verbal : temps, aspect, voix, modalité</h2>
+<span class="lv">Repère CECRL : A1 à B2</span>
+<p>Quatre questions permettent d'analyser n'importe quel groupe verbal.</p>
+<h3>Le temps</h3>
+<p>L'anglais a <b>deux temps</b> grammaticaux : le <b>présent</b> et le <b>prétérit</b>. Le temps se lit sur le <b>premier élément</b> du groupe verbal. Le temps grammatical n'est pas le temps chronologique : <span class="ex">I'm leaving tomorrow</span> est au présent mais parle de l'avenir. Il n'y a pas de temps futur : on parle d'<b>expression du futur</b> (<i>will</i>, <i>be going to</i>, Be + ing, présent). De même, il n'y a pas de conditionnel : <i>would</i> + BV est un modal, qui correspond souvent au conditionnel français.</p>
+<h3>L'aspect</h3>
+<ul><li><b>Be + ing</b> (aspect progressif) : on se place à l'intérieur de l'action, déjà engagée. <span class="ex">She is reading.</span></li>
+<li><b>Have + EN</b> (aspect parfait) : on fait le bilan depuis un moment repère. <span class="ex">I have finished.</span></li></ul>
+<h3>La voix</h3>
+<p>Active ou passive. Passif = <b>Be + EN</b>, et le COD de la phrase active devient le sujet : <span class="ex">A law was passed (by the legislature).</span> Le complément introduit par <i>by</i> est le complément d'agent.</p>
+<h3>La modalité</h3>
+<p>Un modal (<i>can, may, must, shall, will</i>…) se place en tête du groupe et impose la base verbale (BV). Il exprime le point de vue de l'énonciateur : obligation, permission, capacité (valeur radicale) ou probabilité (valeur épistémique).</p>
+<h3>Analyser un groupe verbal</h3>
+<table><tr><th>Groupe verbal</th><th>Temps</th><th>Aspect</th><th>Voix</th></tr>
+<tr><td class="ex">she works</td><td>présent</td><td>aucun</td><td>active</td></tr>
+<tr><td class="ex">she was driving</td><td>prétérit</td><td>Be + ing</td><td>active</td></tr>
+<tr><td class="ex">she has been driving</td><td>présent</td><td>Have + EN et Be + ing</td><td>active</td></tr>
+<tr><td class="ex">she had been driven</td><td>prétérit</td><td>Have + EN</td><td>passive</td></tr>
+<tr><td class="ex">she may have driven</td><td>modal</td><td>Have + EN</td><td>active</td></tr></table>
+<div class="box"><b>Deux visions</b>Les manuels scolaires disent souvent « forme progressive » ou « forme continue » pour Be + ing, et « present perfect » pour Have + EN au présent. Adamczewski parle de <b>phase 2</b> pour Be + ing : l'action est déjà connue, reprise du contexte, et l'énonciateur la commente. Munro présente <i>can/could, will/would</i> comme des paires présent/prétérit ; Adamczewski et Gardelle refusent cette lecture, car <span class="ex">Could you open the window?</span> ne parle pas du passé.</div>
+<div class="box prof"><b>Termes anglais</b>temps = <i>tense</i> ; présent = <i>present tense</i> ; prétérit = <i>past tense</i> ; aspect progressif = <i>progressive</i> ou <i>continuous aspect</i> ; aspect parfait = <i>perfect</i> ou <i>perfective aspect</i> ; voix = <i>voice</i> ; complément d'agent = <i>by-phrase</i>, <i>agent</i> ; Had + EN = <i>past perfect</i> (souvent traduit par un plus-que-parfait).</div>
+<p class="toacq"><a href="acquis.html#s5">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+<section class="s" id="s6">
+<h2>6. La proposition et la phrase</h2>
+<span class="lv">Repère CECRL : A2 (relatives) à B2 (relatives complexes)</span>
+<p>Une <b>proposition</b> contient un sujet et un groupe verbal. Une <b>phrase</b> contient une ou plusieurs propositions.</p>
+<ul><li><b>Proposition indépendante</b> : elle peut exister seule. <span class="ex">The bird sang.</span></li>
+<li><b>Proposition subordonnée</b> : elle dépend d'une autre proposition, la principale. <span class="ex">…<u>when the bird landed</u>.</span></li></ul>
+<h3>Simple ou complexe ?</h3>
+<p>On compte les groupes verbaux. Une phrase est <b>complexe</b> dès qu'elle contient <b>deux groupes verbaux ou plus</b>, c'est-à-dire plusieurs propositions. Auxiliaires et verbe ne forment qu'un seul groupe : <span class="ex">can be read</span> = un groupe verbal.</p>
+<table><tr><th>Phrase</th><th>Groupes verbaux</th><th>Type</th></tr>
+<tr><td class="ex">The bird <u>sang</u> sweetly.</td><td>1</td><td>simple</td></tr>
+<tr><td class="ex">The bird <u>sang</u>, and the bee <u>buzzed</u>.</td><td>2, reliés par une conjonction de coordination</td><td>complexe (coordination)</td></tr>
+<tr><td class="ex">When the bird <u>landed</u>, the caterpillar <u>tried</u> to run away.</td><td>2 (plus un infinitif)</td><td>complexe (subordination)</td></tr></table>
+<h3>Les trois grandes familles de subordonnées</h3>
+<table><tr><th>Type</th><th>Fonction</th><th>Exemple</th></tr>
+<tr><td>subordonnée complétive (introduite par <i>that</i> ou un mot en <i>wh-</i>)</td><td>joue le rôle d'un groupe nominal (sujet, COD…)</td><td class="ex">Mary believed <u>that her lamb was intelligent</u>. / <u>What the troll wanted</u> was some goat meat.</td></tr>
+<tr><td>subordonnée relative</td><td>complète un nom (l'antécédent)</td><td class="ex">The person <u>who gave her the cloak</u> was her mother.</td></tr>
+<tr><td>subordonnée circonstancielle</td><td>joue le rôle d'un complément circonstanciel (temps, cause, condition…)</td><td class="ex"><u>After he had his accident</u>, Humpty couldn't pull himself together.</td></tr></table>
+<p><b>Relative ou complétive ?</b> Dans une relative, le pronom relatif remplace un élément manquant de la subordonnée : <span class="ex">the book that I bought ___</span>. Dans une complétive, rien ne manque : <span class="ex">I know that he is right.</span> Et dans <span class="ex">I know <u>that</u>.</span>, <i>that</i> est un pronom démonstratif : il n'y a qu'un seul groupe verbal.</p>
+<h3>Les types de phrases</h3>
+<p>Déclarative (affirmation), interrogative (question), injonctive ou impérative (ordre), exclamative (exclamation).</p>
+<div class="box"><b>Deux visions</b>Munro reprend les quatre types de la grammaire traditionnelle anglaise : <i>simple, compound</i> (coordination), <i>complex</i> (subordination) et <i>compound-complex</i>. Ici, comme dans la tradition française, « complexe » veut dire « plusieurs propositions », coordonnées ou subordonnées. La complétive en <i>wh-</i> (<i>what the troll wanted</i>) s'appelle aussi « relative nominale » ou « relative sans antécédent ». Sitayeb dit « complétive », Gardelle « subordonnée nominale ».</div>
+<div class="box prof"><b>Termes anglais</b>proposition = <i>clause</i> ; phrase = <i>sentence</i> ; indépendante = <i>independent clause</i> ; subordonnée = <i>dependent</i> ou <i>subordinate clause</i> ; complétive = <i>noun clause</i> (<i>that-clause</i>, <i>wh-clause</i>) ; relative = <i>relative clause</i> ; circonstancielle = <i>adverbial clause</i> ; relative déterminative / explicative = <i>restrictive / non-restrictive</i> ; déclarative, interrogative, impérative, exclamative = <i>declarative, interrogative, imperative, exclamatory</i>.</div>
+<p class="toacq"><a href="acquis.html#s6">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+<section class="s" id="s7">
+<h2>7. Des bases aux marqueurs d'erreurs</h2>
+<span class="lv">Pour tous les niveaux</span>
+<p>La grille de correction compte sept domaines. Chacun s'appuie sur une des notions de cette page et se divise en marqueurs. Cliquez sur un marqueur pour ouvrir sa règle.</p>
+<div class="tree">
+<div class="br"><div class="root"><span class="dk">V</span><span><b>Groupe verbal</b><small>formule, temps, aspect, voix, modalité</small></span></div><ul>
+<li><a href="regles.html#V-S"><code>V-S</code></a> <span>le -s de la 3e personne</span></li>
+<li><a href="regles.html#V-ED"><code>V-ED</code></a> <span>prétérit et participe passé</span></li>
+<li><a href="regles.html#V-T"><code>V-T</code></a> <span>temps mal choisi</span></li>
+<li><a href="regles.html#V-ASP"><code>V-ASP</code></a> <span>aspect mal choisi</span></li>
+<li><a href="regles.html#V-MOD"><code>V-MOD</code></a> <span>modal mal choisi ou mal construit</span></li>
+<li><a href="regles.html#V-GV"><code>V-GV</code></a> <span>construction du verbe</span></li>
+<li><a href="regles.html#V-AUX"><code>V-AUX</code></a> <span>DO oublié ou mal utilisé</span></li>
+<li><a href="regles.html#V-PASS"><code>V-PASS</code></a> <span>voix passive</span></li>
+<li><a href="regles.html#V-NF"><code>V-NF</code></a> <span>forme non finie (to + BV, -ing, BV)</span></li>
+<li><a href="regles.html#V-PART"><code>V-PART</code></a> <span>verbe à particule ou prépositionnel</span></li>
+</ul></div>
+<div class="br"><div class="root"><span class="dk">N</span><span><b>Groupe nominal</b><small>déterminant, nombre, génitif, adjectif, pronom</small></span></div><ul>
+<li><a href="regles.html#N-DET"><code>N-DET</code></a> <span>article ou déterminant</span></li>
+<li><a href="regles.html#N-NB"><code>N-NB</code></a> <span>nombre, dénombrable ou indénombrable</span></li>
+<li><a href="regles.html#N-GEN"><code>N-GEN</code></a> <span>génitif (’s ou of)</span></li>
+<li><a href="regles.html#N-ADJ"><code>N-ADJ</code></a> <span>place et accord de l’adjectif</span></li>
+<li><a href="regles.html#N-PRO"><code>N-PRO</code></a> <span>pronom</span></li>
+<li><a href="regles.html#N-QT"><code>N-QT</code></a> <span>quantifieur</span></li>
+</ul></div>
+<div class="br"><div class="root"><span class="dk">S</span><span><b>Syntaxe</b><small>fonctions et ordre des groupes</small></span></div><ul>
+<li><a href="regles.html#S-ORD"><code>S-ORD</code></a> <span>ordre des mots</span></li>
+<li><a href="regles.html#S-SUJ"><code>S-SUJ</code></a> <span>sujet manquant</span></li>
+<li><a href="regles.html#S-PREP"><code>S-PREP</code></a> <span>préposition</span></li>
+</ul></div>
+<div class="br"><div class="root"><span class="dk">C</span><span><b>Phrase complexe</b><small>propositions et subordonnées</small></span></div><ul>
+<li><a href="regles.html#C-SUB"><code>C-SUB</code></a> <span>subordonnant ou temps dans la subordonnée</span></li>
+<li><a href="regles.html#C-REL"><code>C-REL</code></a> <span>proposition relative</span></li>
+<li><a href="regles.html#C-COND"><code>C-COND</code></a> <span>hypothèse en if</span></li>
+<li><a href="regles.html#C-IND"><code>C-IND</code></a> <span>discours indirect</span></li>
+</ul></div>
+<div class="br"><div class="root"><span class="dk">L</span><span><b>Lexique</b><small>les mots et leur emploi</small></span></div><ul>
+<li><a href="regles.html#L-FA"><code>L-FA</code></a> <span>faux ami</span></li>
+<li><a href="regles.html#L-CALQ"><code>L-CALQ</code></a> <span>calque du français</span></li>
+<li><a href="regles.html#L-MOT"><code>L-MOT</code></a> <span>mot impropre ou collocation</span></li>
+<li><a href="regles.html#L-REG"><code>L-REG</code></a> <span>registre</span></li>
+</ul></div>
+<div class="br"><div class="root"><span class="dk">O</span><span><b>Orthographe</b><small>l'écrit</small></span></div><ul>
+<li><a href="regles.html#O-ORTH"><code>O-ORTH</code></a> <span>orthographe</span></li>
+<li><a href="regles.html#O-HOM"><code>O-HOM</code></a> <span>homophone</span></li>
+<li><a href="regles.html#O-MAJ"><code>O-MAJ</code></a> <span>majuscule</span></li>
+<li><a href="regles.html#O-PONC"><code>O-PONC</code></a> <span>ponctuation</span></li>
+</ul></div>
+<div class="br"><div class="root"><span class="dk">T</span><span><b>Texte</b><small>le lien entre les phrases</small></span></div><ul>
+<li><a href="regles.html#T-LIEN"><code>T-LIEN</code></a> <span>connecteur ou enchaînement</span></li>
+<li><a href="regles.html#T-REF"><code>T-REF</code></a> <span>référence ambiguë</span></li>
+<li><a href="regles.html#T-REP"><code>T-REP</code></a> <span>répétition</span></li>
+</ul></div>
+</div>
+<p>Devant un marqueur, posez-vous les questions de cette page : de quel groupe s'agit-il ? quel est son noyau ? quelle est sa fonction ? combien de groupes verbaux contient la phrase ?</p>
+<p class="toacq"><a href="acquis.html#s7">Vérifier mes acquis sur cette partie →</a></p>
+</section>
+
+
+</main>
+<footer>Sources : Munro, <i>Workbook Ling 200</i> ; Meyer, <i>Introducing English Linguistics</i> ; Gardelle, <i>Analyse linguistique de l'anglais</i> ; Adamczewski et Delmas, <i>Grammaire linguistique de l'anglais</i> ; Sitayeb, <i>No more mistakes</i> ; Grellet, <i>The Mirrored Image</i> ; pour comparaison historique, Spiers, <i>Grammaire raisonnée de la langue anglaise</i> (1848). Repères CECRL d'après le programme d'anglais du lycée.</footer>
+<script>
+{
+const pb=document.getElementById("profBtn");pb.addEventListener("click",()=>{const on=document.body.classList.toggle("showprof");pb.setAttribute("aria-pressed",on);pb.textContent=on?"Masquer les termes anglais":"Afficher les termes anglais"});
+}
+</script>
+</body>
+</html>

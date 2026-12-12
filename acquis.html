@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vérifier mes acquis</title>
+<meta name="claude:search" content="Questions d'auto-vérification corrigées sur les bases de la grammaire anglaise, partie par partie, et bilan aléatoire de dix questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#c8371e;--ok:#1d6b3a;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--ok:#6fcf97;--bad:#ff8a7a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+header,main{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding-top:28px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px}
+h2{font-size:26px;line-height:1.2;margin:0 0 4px}
+h3{font-size:19px;margin:22px 0 6px}
+header p{margin:0;color:var(--mute)}
+header p a{color:var(--acc);font-weight:600}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{color:var(--ink)}
+section.s{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin:22px 0}
+.lv{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-bottom:10px}
+.ex{font-style:italic}
+code,.f{font-family:inherit;font-weight:700}
+.formula{background:var(--bg);border-radius:8px;padding:10px 14px;font-weight:700;margin:10px 0}
+.box{border-left:5px solid var(--ink);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:16px}
+.box.prof{border-color:var(--acc)}
+.box b:first-child{display:block}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+.tw{overflow-x:auto}
+.quiz{border-top:2px solid var(--ink);margin-top:20px;padding-top:12px}
+.quiz h3{margin-top:0}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.q{margin-bottom:8px}
+.n{color:var(--acc);font-weight:700;margin-right:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400}
+.opts button.sel{border:2px solid var(--ink);font-weight:600}
+.fb{margin-top:6px;font-size:15px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.score{font-size:20px;font-weight:700;margin-left:6px}
+u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+body:not(.showprof) .prof{display:none}
+.tree{display:grid;gap:18px;margin:16px 0}
+.br{display:grid;grid-template-columns:minmax(150px,210px) 1fr;align-items:center;gap:0}
+.root{display:flex;gap:10px;align-items:center;padding-right:14px}
+.root b{display:block;line-height:1.2}.root small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.dk{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-weight:700}
+.br ul{list-style:none;margin:0;padding:6px 0 6px 22px;position:relative;border-left:3px solid var(--acc);border-radius:22px 0 0 22px}
+.br li{position:relative;padding:3px 0;line-height:1.35;display:flex;gap:6px;align-items:baseline}.br li a{flex:none}
+.br li::before{content:"";position:absolute;left:-22px;top:.95em;width:15px;border-top:2px solid var(--line)}
+.br li code{display:inline-block;min-width:80px;color:var(--acc)}
+.br li a{text-decoration:none}.br li a:hover code,.br li a:focus-visible code{text-decoration:underline}
+@media (max-width:600px){.br{grid-template-columns:1fr}.root{padding:0 0 8px}.br ul{margin-left:17px}}
+.back{font-size:15px;margin:0 0 6px}
+.series{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0}.series span{font-weight:600;margin-right:4px}.series button{min-width:44px;padding:0 10px}.series button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}.back a{color:var(--acc);font-weight:600}
+footer{max-width:860px;margin:0 auto 40px;padding:0 18px;color:var(--mute);font-size:14px}
+</style>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/questions.js"></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<script src="shared/sommaire.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Vérifier mes acquis</h1>
+<p>Des questions corrigées pour chaque partie des <a href="bases.html">Bases de la grammaire</a> : dix séries de six questions par partie. Choisissez une série, répondez, puis cliquez sur « Vérifier ». Le bilan final tire dix questions au hasard dans toutes les parties.</p>
+<ul class="toc"><li><a href="#s1">1. Nature et fonction</a></li><li><a href="#s2">2. Les classes de mots</a></li><li><a href="#s3">3. Le groupe de mots</a></li><li><a href="#s4">4. Les fonctions dans la proposition</a></li><li><a href="#s5">5. Le groupe verbal</a></li><li><a href="#s6">6. La proposition et la phrase</a></li><li><a href="#s7">7. Des bases aux marqueurs d'erreurs</a></li><li><a href="#bilan">Bilan</a></li></ul>
+</header>
+<main data-sommaire>
+
+<section class="s" id="s1">
+<h2>1. Nature et fonction</h2>
+<p class="back"><a href="bases.html#s1">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s1"></div>
+</section>
+
+<section class="s" id="s2">
+<h2>2. Les classes de mots</h2>
+<p class="back"><a href="bases.html#s2">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s2"></div>
+</section>
+
+<section class="s" id="s3">
+<h2>3. Le groupe de mots</h2>
+<p class="back"><a href="bases.html#s3">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s3"></div>
+</section>
+
+<section class="s" id="s4">
+<h2>4. Les fonctions dans la proposition</h2>
+<p class="back"><a href="bases.html#s4">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s4"></div>
+</section>
+
+<section class="s" id="s5">
+<h2>5. Le groupe verbal</h2>
+<p class="back"><a href="bases.html#s5">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s5"></div>
+</section>
+
+<section class="s" id="s6">
+<h2>6. La proposition et la phrase</h2>
+<p class="back"><a href="bases.html#s6">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s6"></div>
+</section>
+
+<section class="s" id="s7">
+<h2>7. Des bases aux marqueurs d'erreurs</h2>
+<p class="back"><a href="bases.html#s7">Revoir cette partie dans les Bases</a></p>
+<div class="quiz" data-s="s7"></div>
+</section>
+
+<section class="s" id="bilan">
+<h2>Bilan</h2>
+<p>Dix questions tirées au hasard parmi les 420 questions de toutes les parties. Un nouveau tirage donne d'autres questions.</p>
+<div class="bar"><button id="newBilan">Nouveau bilan</button></div>
+<div class="quiz" data-s="bilan"></div>
+</section>
+</main>
+<footer>Questions construites à partir des mêmes sources que les Bases (voir la <a href="bibliographie.html">bibliographie</a>).</footer>
+<script>
+{
+const Q={};for(const k in window.QA)Q[k]=window.QA[k].map(x=>[x[0],[x[1]].concat(x[2]),x[1],x[3]]);
+const N=6;
+const all=Object.keys(Q).flatMap(k=>Q[k]);
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function build(box,list){
+ box.innerHTML=`<h3>${box.dataset.s=="bilan"?"Questions":"Série "+(((box._serie)||0)+1)}</h3>`+list.map((x,i)=>`<div class="item" data-i="${i}"><div class="q"><span class="n">${i+1}.</span>${x[0]}</div><div class="opts">${shuf(x[1]).map(o=>`<button type="button" data-v="${esc(o)}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("")+`<div class="bar"><button type="button" class="chk">Vérifier</button><button type="button" class="ghost rst">Recommencer</button><span class="score" aria-live="polite"></span></div>`;
+ box._list=list;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".opts button");
+ if(b){b.parentElement.querySelectorAll("button").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false")});b.classList.add("sel");b.setAttribute("aria-pressed","true");return}
+ const quiz=e.target.closest(".quiz");if(!quiz)return;
+ if(e.target.closest(".chk")){let ok=0;quiz.querySelectorAll(".item").forEach(it=>{const x=quiz._list[+it.dataset.i];const s=it.querySelector(".sel");const good=s&&s.dataset.v===x[2];if(good)ok++;it.querySelector(".fb").innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">${s?"À revoir.":"Pas de réponse."}</span> Réponse : ${x[2]}. `)+x[3]});quiz.querySelector(".score").textContent=`${ok} / ${quiz._list.length}`}
+ if(e.target.closest(".rst"))build(quiz,quiz._list);
+});
+document.querySelectorAll(".quiz").forEach(q=>{if(q.dataset.s=="bilan")return;const k=q.dataset.s,n=Math.ceil(Q[k].length/N);
+ const bar=document.createElement("div");bar.className="series";bar.setAttribute("role","group");bar.setAttribute("aria-label","Choisir une série de questions");
+ bar.innerHTML=`<span>Série :</span>`+Array.from({length:n},(_,i)=>`<button type="button" class="ghost" data-k="${k}" data-n="${i}" aria-pressed="${i?"false":"true"}">${i+1}</button>`).join("");
+ q.parentNode.insertBefore(bar,q);build(q,Q[k].slice(0,N));q._serie=0});
+document.addEventListener("click",e=>{const b=e.target.closest(".series button");if(!b)return;const k=b.dataset.k,i=+b.dataset.n;
+ b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+ const q=document.querySelector(`.quiz[data-s="${k}"]`);q._serie=i;build(q,Q[k].slice(i*N,i*N+N))});
+const bil=document.querySelector('.quiz[data-s="bilan"]');const nb=()=>build(bil,shuf(all).slice(0,10));nb();
+document.getElementById("newBilan").addEventListener("click",nb);
+}
+</script>
+</body>
+</html>
