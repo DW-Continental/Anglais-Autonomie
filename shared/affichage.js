@@ -29,8 +29,8 @@
   }
   appliquer();
 
-  var CLAIR = "--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#c8371e;--ok:#1d6b3a;--bad:#b42318;--ex:#1b4f8a";
-  var SOMBRE = "--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#e0573c;--ok:#6fcf97;--bad:#ff8a7a;--ex:#9cc8ff";
+  var CLAIR = "--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#b02e17;--on-acc:#fff;--ok:#1d6b3a;--bad:#b42318;--ex:#1b4f8a";
+  var SOMBRE = "--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a;--ex:#9cc8ff";
   var L = ":root[data-lecture=on]";
   var css =
     /* Jour / nuit : le choix de l'élève l'emporte sur le réglage du système */
@@ -98,4 +98,30 @@
   /* Un réglage changé dans un autre onglet s'applique aussi ici */
   if (window.STOCK) window.STOCK.surChange(function (c) { if (c.indexOf(KEY) >= 0) { reglages = lire(); appliquer(); } });
   window.addEventListener("storage", function (e) { if (e.key === KEY) { reglages = lire(); appliquer(); } });
+})();
+(function(g){
+var FR="le la les des est une un pour avec du au aux et que qui dans sur ce ces ne pas il elle ils elles nous vous je tu mon ma mes son sa ses leur leurs cette sont être avoir fait faire par mais ou où donc ni comme très jamais toujours souvent sauf selon puis encore voir cf ex ici surtout parfois mot-outil sinon aussi même tout tous toute sans entre après avant chez vers quand dont se lui y à de peu sens nom langue anglais anglaise officiel bulletin linguistique musique sujet cod coi attribut adjectif adverbe verbe verbal verbale groupe complément nominal pronom déterminant auxiliaire passif préposition conjonction subordonnée proposition fonction singulier pluriel dénombrable indénombrable prétérit participe présent passé futur conditionnel temps accord orthographe ponctuation majuscule minuscule virgule aucun aucune rien seul seule seulement oui non vrai faux erreur correcte inutile obligatoire mot mots sens ordre genre nombre fautif fautive simples composé suivi suivie suivant devant derrière avoir être aussi alors donc ici voir marqueur domaine calque registre faux-ami faux-amis certaine pronominal soutenu familier deux trois quatre premier première dernier pronoms adjectifs conjonctions adverbes relatifs relatif modaux modal verbes lexicaux lexical sept intransitif transitif direct radicale moyenne impersonnelle exclamative complexe explicative interrogative impérative déclarative passive active proche valeur exemple faute".split(" ");
+var S={};FR.forEach(function(w){S[w]=1});
+var NOMS=/\b(Léa|Zoé|Chloé|Noé|Hélène|José|Gaëlle|Inès|Loïc|Maël|café|cafés|résumé|naïve|déjà vu|Mégane|Valérie|Amélie|Thérèse|Sébastien|Jérôme)\b/g;
+function texte(t){return String(t).replace(/<[^>]+>/g," ").replace(/&[a-z]+;|&#\d+;/g," ")}
+function en(t){t=texte(t).replace(NOMS,"").trim();if(/^[A-Z]-[A-Z]+$/.test(t))return false;if(!/[A-Za-z]/.test(t))return false;
+ if(/[éèêëàâçùûôîïœÉÈÊÀÇÔ«»]/.test(t))return false;
+ var w=t.toLowerCase().match(/[a-zà-ÿ]+(?:['’][a-zà-ÿ]+)?/g)||[];
+ for(var i=0;i<w.length;i++){var x=w[i];if(S[x])return false;if(/^(l|d|qu|n|c|j|s|m|t)['’]/.test(x)&&!/^(?:[a-z])['’](?:s|t|ll|re|ve|d|m)$/.test(x))return false}
+ return true}
+g.LANGUE={en:en,attr:function(t){return en(t)?' lang="en"':''}};
+})(typeof window!="undefined"?window:globalThis);
+(function(g){var L=g.LANGUE;
+L.marquer=function(t,esc){esc=esc||function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ return String(t==null?"":t).split(/([;:,()«»—]|\.\s|\s\/\s)/).map(function(s,i){if(i%2)return esc(s);var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  var w=(m[2].match(/[A-Za-z'’-]+/g)||[]).length;return w>=2&&/\b(the|a|an|is|are|was|were|you|he|she|it|we|they|our|my|your|his|her|their|its|to|of|in|on|at|have|has|had|do|does|did|will|would|can|could|being|this|that|these|those|who|which|and|not|there|me|him|them|us)\b|['’](s|re|ve|ll|t|m|d)\b/i.test(m[2])&&L.en(m[2])?m[1]+'<span lang="en">'+esc(m[2])+'</span>'+m[3]:esc(s)}).join("")};
+})(typeof window!="undefined"?window:globalThis);
+(function(){var L=window.LANGUE;if(!L)return;
+var FW=/\b(the|a|an|is|are|was|were|you|he|she|it|we|they|our|my|your|his|her|their|its|to|of|in|on|at|have|has|had|do|does|did|will|would|can|could|this|that|and|not|there|for|with)\b|[a-z]['’](s|re|ve|ll|t|m|d)\b/i;
+function passe(){var els=document.querySelectorAll("main td,main th,main li,main strong,main b,main i,main em,main span,main p,main dd,main dt,main .q");
+ for(var i=0;i<els.length;i++){var e=els[i];if(e.closest("[lang]")!==document.documentElement&&e.closest("[lang]"))continue;
+  var t=(e.textContent||"").replace(/\s+/g," ").trim();if(t.split(" ").length<3)continue;
+  if(FW.test(t)&&L.en(t))e.setAttribute("lang","en")}}
+L.passe=passe;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",passe);else passe();
 })();

@@ -41,7 +41,7 @@ P["A2"] = [
   ("V-NF","He enjoys ___ comics.",["reading","to read","read","reads"],"enjoy est suivi de la forme en -ing.")],
  [("N-QT","How ___ money do you need?",["much","many","a lot","few"],"money est indénombrable : much."),
   ("N-QT","There aren't ___ students in the library today.",["many","much","a lot","little"],"students est un pluriel dénombrable : many.")],
- [("N-DET","___ dogs are loyal animals.",["Ø (rien)","The","A","Some"],"Généralité avec un pluriel : article zéro."),
+ [("N-DET","___ dogs are loyal animals.",["Ø (rien)","The","A","Much"],"Généralité avec un pluriel : article zéro."),
   ("N-DET","I love ___ music, especially jazz.",["Ø (rien)","the","a","an"],"La musique en général, nom indénombrable : article zéro.")],
  [("O-HOM","The students left ___ bags in the classroom.",["their","there","they're","the're"],"Possessif : their. there = là ; they're = they are."),
   ("O-HOM","___ going to the cinema tonight.",["They're","Their","There","Theyre"],"They're = they are (sujet + verbe), avec apostrophe.")],

@@ -8,11 +8,11 @@
     ".appnav div{width:100%;max-width:1240px;margin:0 auto;padding:0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;min-height:48px}" +
     ".appnav a{color:#ece8e2;text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}" +
     ".appnav a:hover{color:#fff;border-bottom-color:#8a817a}" +
-    ".appnav a[aria-current=page]{border-bottom-color:#c8371e}" +
+    ".appnav a[aria-current=page]{border-bottom-color:#ff8a70}" +
     ".appnav .brand{font-weight:700;margin-right:auto}" +
-    ".appnav .profil-lien{border:2px solid #c8371e;border-radius:18px;padding:6px 12px;margin:6px 0}" +
+    ".appnav .profil-lien{border:2px solid #ff8a70;border-radius:18px;padding:6px 12px;margin:6px 0}" +
     "@media (max-width:700px){.appnav{position:static}}" +
-    ".lessonlink{display:inline-block;margin-top:8px;font-weight:600;color:#c8371e}";
+    ".lessonlink{display:inline-block;margin-top:8px;font-weight:600;color:var(--acc)}";
   document.head.appendChild(css);
   var links = [["index.html", "Accueil"]].concat(A.modules.map(function (m) { return [m.href, m.titre]; }));
   if (A.lecons.length) links.push(["index.html#lecons", "Leçons"]);

@@ -13,6 +13,7 @@
 <script src="shared/stockage.js"></script>
 <script src="shared/affichage.js"></script>
 <script src="shared/progression.js" defer></script>
+<style>#leconsList h3.dom{font-size:26px;line-height:1.2;margin:30px 0 4px}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c8371e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -39,7 +40,7 @@
 <section class="s" id="lecons">
 <h2>Leçons</h2>
 <p>Une leçon détaillée par marqueur d'erreur, avec questions de vérification et lien vers les exercices. D'autres leçons arriveront au fur et à mesure.</p>
-<div class="cards" id="leconsList"></div>
+<div id="leconsList"></div>
 </section>
 <section class="s">
 <h2>Ressources</h2>
@@ -51,7 +52,9 @@
 {
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 document.getElementById("modules").innerHTML=APP.modules.map(m=>`<a class="card" href="${esc(m.href)}"><b>${esc(m.titre)}</b><span>${esc(m.desc)}</span></a>`).join("");
-document.getElementById("leconsList").innerHTML=APP.lecons.map(l=>`<a class="card" href="${esc(l.href)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b></a>`).join("");
+{const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
+const carte=l=>`<a class="card" href="${esc(l.href)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b></a>`;
+document.getElementById("leconsList").innerHTML=DOM.map(([k,n])=>{const ls=APP.lecons.filter(l=>l.code[0]===k);return ls.length?`<h3 class="dom" id="lecons-${k}">${k} · ${esc(n)}</h3><div class="cards">${ls.map(carte).join("")}</div>`:""}).join("")+(()=>{const r=APP.lecons.filter(l=>!DOM.some(([k])=>l.code[0]===k));return r.length?`<h3 class="dom">Autres</h3><div class="cards">${r.map(carte).join("")}</div>`:""})();}
 document.getElementById("ressources").innerHTML=APP.ressources.map(r=>`<a class="card" href="${esc(r.href)}"><b>${esc(r.titre)}</b><span>${esc(r.desc)}</span></a>`).join("");
 }
 </script>

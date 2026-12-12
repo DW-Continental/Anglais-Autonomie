@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#c8371e;--ok:#1d6b3a;--bad:#b42318}
-@media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--ok:#6fcf97;--bad:#ff8a7a}}
+:root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#b02e17;--on-acc:#fff;--ok:#1d6b3a;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 header,main{max-width:860px;margin:0 auto;padding:0 18px}
@@ -20,7 +20,7 @@ h3{font-size:19px;margin:22px 0 6px}
 header p{margin:0;color:var(--mute)}
 header p a{color:var(--acc);font-weight:600}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
-button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:var(--on-acc);font-weight:600;cursor:pointer}
 button.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:10px 0 0;padding:0;list-style:none}
@@ -148,14 +148,14 @@ const all=Object.keys(Q).flatMap(k=>Q[k]);
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function build(box,list){
- box.innerHTML=`<h3>${box.dataset.s=="bilan"?"Questions":"Série "+(((box._serie)||0)+1)}</h3>`+list.map((x,i)=>`<div class="item" data-i="${i}"><div class="q"><span class="n">${i+1}.</span>${x[0]}</div><div class="opts">${shuf(x[1]).map(o=>`<button type="button" data-v="${esc(o)}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("")+`<div class="bar"><button type="button" class="chk">Vérifier</button><button type="button" class="ghost rst">Recommencer</button><span class="score" aria-live="polite"></span></div>`;
+ box.innerHTML=`<h3>${box.dataset.s=="bilan"?"Questions":"Série "+(((box._serie)||0)+1)}</h3>`+list.map((x,i)=>`<div class="item" data-i="${i}"><div class="q"><span class="n">${i+1}.</span><span${LANGUE.attr(x[0])}>${x[0]}</span></div><div class="opts">${shuf(x[1]).map(o=>`<button type="button"${LANGUE.attr(o)} data-v="${esc(o)}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("")+`<div class="bar"><button type="button" class="chk">Vérifier</button><button type="button" class="ghost rst">Recommencer</button><span class="score" aria-live="polite"></span></div>`;
  box._list=list;
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest(".opts button");
  if(b){b.parentElement.querySelectorAll("button").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false")});b.classList.add("sel");b.setAttribute("aria-pressed","true");return}
  const quiz=e.target.closest(".quiz");if(!quiz)return;
- if(e.target.closest(".chk")){let ok=0;quiz.querySelectorAll(".item").forEach(it=>{const x=quiz._list[+it.dataset.i];const s=it.querySelector(".sel");const good=s&&s.dataset.v===x[2];if(good)ok++;it.querySelector(".fb").innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">${s?"À revoir.":"Pas de réponse."}</span> Réponse : ${x[2]}. `)+x[3]});quiz.querySelector(".score").textContent=`${ok} / ${quiz._list.length}`}
+ if(e.target.closest(".chk")){let ok=0;quiz.querySelectorAll(".item").forEach(it=>{const x=quiz._list[+it.dataset.i];const s=it.querySelector(".sel");const good=s&&s.dataset.v===x[2];if(good)ok++;it.querySelector(".fb").innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">${s?"À revoir.":"Pas de réponse."}</span> Réponse : <span${LANGUE.attr(x[2])}>${x[2]}</span>. `)+`<span${LANGUE.attr(x[3])}>${x[3]}</span>`});quiz.querySelector(".score").textContent=`${ok} / ${quiz._list.length}`}
  if(e.target.closest(".rst"))build(quiz,quiz._list);
 });
 document.querySelectorAll(".quiz").forEach(q=>{if(q.dataset.s=="bilan")return;const k=q.dataset.s,n=Math.ceil(Q[k].length/N);
