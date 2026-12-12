@@ -3751,5 +3751,6 @@ window.addEventListener("hashchange",sync);sync();
 document.addEventListener("click",e=>{const b=e.target.closest(".tog");if(!b)return;const k=b.parentElement.querySelector(".blk");const on=k.classList.toggle("show");b.setAttribute("aria-pressed",on);b.textContent=on?b.textContent.replace("Afficher","Masquer"):b.textContent.replace("Masquer","Afficher")});
 })();
 </script>
+<script>window.addEventListener("beforeunload",function(e){if([].some.call(document.querySelectorAll("textarea[id^='wr-']"),function(t){return t.value.trim()})){e.preventDefault();e.returnValue="";}});</script>
 </body>
 </html>

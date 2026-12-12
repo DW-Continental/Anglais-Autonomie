@@ -82,8 +82,11 @@
       liste: function () {
         var p = profils();
         return Object.keys(p).filter(function (id) { return id !== "majLe" && p[id]; }).map(function (id) {
-          var d = mem["ga-diagnostic@" + id];
-          return { id: id, pseudo: p[id].pseudo, niveau: d ? d.niveau : null, date: d ? d.date : null };
+          var d = mem["ga-diagnostic@" + id], g = mem["ga-progression@" + id];
+          var PALS = ["A1", "A2", "B1", "B2", "C1"], best = g && typeof g.meilleur === "number" && g.meilleur >= 0 ? PALS[g.meilleur] : null;
+          var niv = d ? d.niveau : null;
+          if (best && d && PALS.indexOf(d.palierAtteint) < g.meilleur) niv = best + " (meilleur résultat)";
+          return { id: id, pseudo: p[id].pseudo, niveau: niv, date: d ? d.date : null };
         }).sort(function (a, b) { return a.pseudo.localeCompare(b.pseudo, "fr"); });
       },
       actif: function () { var p = profils(); return actif && p[actif] ? { id: actif, pseudo: p[actif].pseudo } : null; },

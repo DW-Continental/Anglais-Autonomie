@@ -92,7 +92,7 @@
     }
     caches = [];
     document.querySelectorAll(".pv-cache").forEach(function (e) { e.classList.remove("pv-cache"); });
-    document.querySelectorAll(".verrou").forEach(function (e) { e.classList.remove("verrou"); e.removeAttribute("data-verrou"); e.removeAttribute("aria-disabled"); });
+    document.querySelectorAll(".verrou").forEach(function (e) { e.classList.remove("verrou"); e.removeAttribute("data-verrou"); e.removeAttribute("aria-disabled"); if (e.hasAttribute("data-href")) { e.setAttribute("href", e.getAttribute("data-href")); e.removeAttribute("data-href"); e.removeAttribute("role"); e.removeAttribute("tabindex"); } });
     document.querySelectorAll("[data-pv-texte]").forEach(function (o) { o.textContent = o.getAttribute("data-pv-texte"); o.removeAttribute("data-pv-texte"); o.disabled = false; });
     document.querySelectorAll(".sommaire .lock").forEach(function (e) { e.remove(); });
   }
@@ -126,7 +126,7 @@
 
     var profil = S.profils ? S.profils.actif() : { pseudo: "" };
     if (!profil && main && (LIBRES.indexOf(page) < 0 || page === "diagnostic.html")) {
-      pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. <a href=\"profil.html\">Créer ou choisir mon profil</a>");
+      pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. Dans un nouvel onglet ou une nouvelle fenêtre, il faut le choisir à nouveau : c'est voulu, pour que plusieurs élèves puissent utiliser le même ordinateur. <a href=\"profil.html\">Créer ou choisir mon profil</a>");
       return;
     }
     if (!d && LIBRES.indexOf(page) < 0 && main) {
@@ -200,7 +200,7 @@
     if (page === "index.html" || page === "") {
       document.querySelectorAll("#leconsList .card").forEach(function (a) {
         var m = /([VNSCLOT]-[A-Z]+)/.exec(a.textContent); if (!m || ouvert(m[1])) return;
-        a.classList.add("verrou"); a.setAttribute("aria-disabled", "true");
+        a.classList.add("verrou"); a.setAttribute("aria-disabled", "true"); a.setAttribute("data-href", a.getAttribute("href")); a.removeAttribute("href"); a.setAttribute("role", "link"); a.tabIndex = 0;
         var sp = a.querySelector(".code"); if (sp) sp.setAttribute("data-niv", d ? niveauDe(m[1]) : "après le test");
         a.title = d ? "Se débloque au niveau " + niveauDe(m[1]) : "Passez d'abord le test diagnostic";
       });
@@ -244,5 +244,5 @@
   }
   S.surChange(function (cles) { if (cles.indexOf("ga-diagnostic") >= 0 || cles.indexOf("ga-progression") >= 0) reconstruire(); });
   /* Un test passé dans un autre onglet */
-  window.addEventListener("storage", function (e) { if (e.key === "ga-diagnostic") location.reload(); });
+  window.addEventListener("storage", function (e) { if (e.key && e.key.indexOf("ga-diagnostic") === 0) location.reload(); });
 })();

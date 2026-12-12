@@ -84,7 +84,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:8px;fon
  <div class="panel">
   <div class="rule" id="rule"></div>
   <div id="list"></div>
-  <div class="row" id="endrow" hidden><button id="check">Corriger</button><span class="score" id="score"></span></div>
+  <div class="row" id="endrow" hidden><button id="check">Corriger</button><span class="score" id="score" role="status" aria-live="polite"></span></div>
  </div>
 </section>
 <section id="viewP" class="grid" hidden>
@@ -114,7 +114,7 @@ const R={
 "N-DET":["Articles et déterminants","Ø : la notion en général (indénombrable ou pluriel). a/an : un élément extrait, selon le son. the : élément identifié. Un dénombrable singulier ne reste jamais seul."],
 "N-NB":["Dénombrable ou indénombrable","information, advice, furniture, luck, software : jamais de -s ni de a. On isole avec a piece of."],
 "N-GEN":["Génitif","'s au singulier, s' au pluriel régulier ; surtout pour un être animé, une durée, une institution. Nom composé : le premier nom reste au singulier (a shoe shop, a toothbrush)."],
-"N-ADJ":["Adjectif","Avant le nom, invariable. Nombre avant adjectif. Une syllabe : -er/-est ; trois et plus : more/most. fewer + dénombrable, less + indénombrable. The + adjectif (the rich) : invariable."],
+"N-ADJ":["Adjectif","Avant le nom, invariable. Nombre avant adjectif. Une syllabe : -er/-est ; deux syllabes en -y : -ier/-iest (happier) ; autres adjectifs de deux syllabes et trois et plus : more/most (more careful, more beautiful). fewer + dénombrable, less + indénombrable. The + adjectif (the rich) : invariable."],
 "N-PRO":["Pronoms","my (déterminant) / mine (pronom). Le possessif s'accorde avec le possesseur (Mary and her brother). who pour les personnes, which pour les choses."],
 "N-QT":["Quantifieurs","many/few avec dénombrables, much/little avec indénombrables. some pose l'existence, any parcourt toutes les possibilités. every/each + singulier. few/little : peu (insuffisant) ; a few/a little : quelques-uns, un peu."],
 "S-ORD":["Ordre des mots","Sujet + verbe + complément, sans adverbe entre verbe et objet. Adverbe de fréquence avant le verbe lexical, après be. Pas d'inversion dans une question indirecte. Adverbe restrictif en tête (never, rarely, not only, no sooner) : inversion auxiliaire + sujet."],
@@ -197,7 +197,7 @@ const PV=[["call","called","up"],["turn","turned","off"],["pick","picked","up"],
 const PVO={up:["her","him","them"],off:["it"],back:["it","them"],on:["it"],away:["it","them"]};
 const ING=[["enjoy","enjoys"],["avoid","avoids"],["finish","finishes"],["can't stand","can't stand"],["gave up","gave up"],["doesn't mind","doesn't mind"]];
 const TOV=[["want","wants"],["hope","hopes"],["decide","decides"],["plan","plans"],["refuse","refuses"]];
-const MON=["January","February","March","April","May","June","July","September","October","November","December"];
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAY=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const LANG=["English","Spanish","German","Italian","French"];
 const PLACE=["street","park","station","library","square","museum"];
@@ -286,7 +286,7 @@ const T={
  ()=>{const c=rnd([["a ___ shop (a shop that sells shoes)","shoe",["shoe","shoes'","shoe's"]],["a ten-___ walk","minute",["minutes","minute","minute's"]],["a ___ brush (a brush for your teeth)","tooth",["teeth","tooth","tooth's"]]]);return mcq(`Complete: ${c[0]}`,c[2],c[1],"Nom composé : le premier nom (complément) reste au singulier et sans 's.")}])()},
 "N-ADJ":lv=>{const a=rnd(ADJ),s=rnd(SNO3.filter(x=>x.p==6));return opt([
  ()=>{const j=rnd(["different","important","expensive","interesting"]);return fix(`They are ${j}s.`,`They are ${j}.`,"L'adjectif est invariable.")},
- ()=>{const n=rnd(["two","three","five"]),j=rnd(["large","old","red","small"]),nn=rnd(["watermelons","boxes","cars"]);return fix(`${cap(s.w)} bought ${j} ${n} ${nn}.`,`${cap(s.w)} bought ${n} ${j} ${nn}.`,"Le nombre se place avant l'adjectif.")},
+ ()=>{const n=rnd(["two","three","five"]),j=rnd(["large","old","small","new"]),nn=rnd(["boxes","chairs","books"]);return fix(`${cap(s.w)} bought ${j} ${n} ${nn}.`,`${cap(s.w)} bought ${n} ${j} ${nn}.`,"Le nombre se place avant l'adjectif.")},
  ()=>gap(`This one is ___ (${a[0]}) than the other.`,a[1],a[1].startsWith("more")?"Adjectif long : more.":"Adjectif court : -er (consonne doublée ou y → i si besoin)."),
  ()=>{const x=rnd([["car","red"],["dress","blue"],["house","big"],["cat","black"]]);return fix(`She has a ${x[0]} ${x[1]}.`,`She has a ${x[1]} ${x[0]}.`,"L'adjectif épithète se place avant le nom.")},
  ()=>{const x=rnd([["cars","fewer"],["traffic","less"],["students","fewer"],["money","less"]]);return mcq(`There is ${x[1]=="fewer"?"":""}___ ${x[0]} than last year.`.replace("There is ___ cars","There are ___ cars").replace("There is ___ students","There are ___ students"),["fewer","less"],x[1],"fewer + dénombrable pluriel ; less + indénombrable.")}])()},
@@ -313,9 +313,9 @@ const T={
 "S-SUJ":lv=>{const v=rnd(vs(lv)),o=rnd(v.o),p=rnd(PLACE);return opt([
  ()=>fix(`Is ${rnd(["important","difficult","easy"])} to ${v.b} ${o}.`,null,""),
  ()=>fix(`Have many people in the ${p}.`,`There are many people in the ${p}.`,"Il y a : there is / there are."),
- ()=>fix(`Is raining today.`,["It is raining today.","It's raining today."],"Sujet grammatical obligatoire : it.")].map((f,i)=>i==0?()=>{const j=rnd(["important","difficult","easy"]);return fix(`Is ${j} to ${v.b} ${o}.`,[`It is ${j} to ${v.b} ${o}.`,`It's ${j} to ${v.b} ${o}.`],"Sujet obligatoire : it.")}:f))()},
+ ()=>fix(`Is raining today.`,["It is raining today.","It's raining today."],"Sujet grammatical obligatoire : it.")].map((f,i)=>i==0?()=>{const x=rnd([["important","drink water every day"],["difficult","learn a new language"],["easy","make mistakes"],["important","do your homework"],["difficult","find a cheap flat"],["easy","take the bus here"],["important","get enough sleep"],["difficult","wake up early in winter"]]);return fix(`Is ${x[0]} to ${x[1]}.`,[`It is ${x[0]} to ${x[1]}.`,`It's ${x[0]} to ${x[1]}.`],"Sujet obligatoire : it.")}:f))()},
 "S-PREP":lv=>opt([
- ()=>{const m=rnd(MON),d=1+Math.floor(Math.random()*28);return fix(`I was born in ${m} ${d}.`,`I was born on ${m} ${d}.`,"on + date précise.")},
+ ()=>{const m=rnd(MON),d=1+Math.floor(Math.random()*28);return fix(`I was born in ${d} ${m}.`,[`I was born on ${d} ${m}.`,`I was born on the ${d}${d%10==1&&d!=11?"st":d%10==2&&d!=12?"nd":d%10==3&&d!=13?"rd":"th"} of ${m}.`,`I was born on ${m} ${d}.`],"on + date précise (anglais britannique : on 17 July).")},
  ()=>{const d=rnd(DAY);return mcq(`See you ___ ${d}!`,["in","on","at"],"on","on + jour.")},
  ()=>{const h=rnd(["six","eight","noon","midnight"]);return mcq(`The film starts ___ ${h}.`,["in","on","at"],"at","at + heure.")},
  ()=>{const d=rnd(["two hours","three days","a week"]);return mcq(`I arrived ${d} ___.`,["ago","since","for"],"ago","ago se place après la durée.")},
@@ -401,20 +401,20 @@ const pt=x=>{x=String(x==null?"":x);return esc(x)+(/[.!?…»”"]$/.test(x)?"":
 const STRICT=new Set(["O-MAJ","O-PONC"]);
 $("mk").innerHTML=G.map(([k,n])=>`<optgroup label="${n}">${Object.keys(R).filter(c=>c[0]==k).map(c=>`<option value="${c}">${c} · ${R[c][0]}</option>`).join("")}</optgroup>`).join("");
 let items=[];
-const showRule=()=>{const c=$("mk").value,r=R[c];const L=window.APP&&APP.leconPour?APP.leconPour(c):null;$("rule").innerHTML=`<b>${esc(c)} · ${esc(r[0])}</b>${LANGUE.marquer(r[1],esc)}`+`<br>`+(L?`<a class="lessonlink" href="${esc(L.href)}">Leçon : ${esc(L.titre)}</a> · `:"")+`<a class="lessonlink" href="marqueurs.html#${esc(c)}">Exercices corrigés et production</a> · `+`<a class="lessonlink" href="regles.html#${esc(c)}">Fiche complète</a>`};
+const showRule=()=>{if(!$("mk")||!$("rule"))return;const c=$("mk").value,r=R[c];const L=window.APP&&APP.leconPour?APP.leconPour(c):null;$("rule").innerHTML=`<b>${esc(c)} · ${esc(r[0])}</b>${LANGUE.marquer(r[1],esc)}`+`<br>`+(L?`<a class="lessonlink" href="${esc(L.href)}">Leçon : ${esc(L.titre)}</a> · `:"")+`<a class="lessonlink" href="marqueurs.html#${esc(c)}">Exercices corrigés et production</a> · `+`<a class="lessonlink" href="regles.html#${esc(c)}">Fiche complète</a>`};
 const render=()=>{
  $("list").innerHTML=items.map((it,i)=>{
   const head=`<div class="q"><span class="n">${i+1}.</span>${it.t=="fix"?"Corrigez : ":""}<span${LANGUE.attr(it.q)}>${esc(it.q)}</span></div>`;
-  const body=it.t=="mcq"?`<div class="opts" data-i="${i}">${(it.o||[]).map(o=>`<button type="button"${LANGUE.attr(o)} data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:`<input id="in${i}" lang="en" aria-label="Réponse ${i+1}" autocomplete="off" spellcheck="false">`;
+  const body=it.t=="mcq"?`<div class="opts" data-i="${i}">${(it.o||[]).map(o=>`<button type="button" aria-pressed="false"${LANGUE.attr(o)} data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:`<input id="in${i}" lang="en" aria-label="Réponse ${i+1}" autocomplete="off" spellcheck="false">`;
   return `<div class="item">${head}${body}<div class="fb" id="fb${i}"></div></div>`}).join("");
  $("endrow").hidden=!items.length;$("score").textContent="";
 };
-$("list").addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const w=b.parentElement;w.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");items[+w.dataset.i].pick=b.dataset.v});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const w=b.parentElement;w.querySelectorAll("button").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false")});b.classList.add("sel");b.setAttribute("aria-pressed","true");items[+w.dataset.i].pick=b.dataset.v});
 $("check").addEventListener("click",()=>{let ok=0,cmpN=0;items.forEach((it,i)=>{const v=it.t=="mcq"?(it.pick||""):$("in"+i).value;const cmp=STRICT.has($("mk").value)?strict:norm;const good=(it.a||[]).some(a=>cmp(a)==cmp(v));if(good)ok++;
  /* réécriture libre : une réponse différente du modèle n'est pas forcément fausse ; on la fait comparer, sans la compter */
  if(!good&&it.open&&norm(v)&&norm(v)!=norm(it.q)){cmpN++;$("fb"+i).innerHTML=`<span class="cmp">Comparez avec ce modèle :</span> <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `+LANGUE.marquer(it.w||"",esc);return}
  $("fb"+i).innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `)+LANGUE.marquer(it.w||"",esc)});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"")});
-const run=()=>{items=make($("mk").value,$("lv").value,$("ty").value,+$("nb").value);$("st").textContent=items.length?`${items.length} phrases tirées.`+(items.length<+$("nb").value?" La banque de ce marqueur est encore petite.":""):"Pas d'exercice pour ce marqueur à ce niveau : ce point relève d'un niveau CECRL plus avancé.";render()};
+const run=()=>{items=make($("mk").value,$("lv").value,$("ty").value,+$("nb").value);$("st").textContent=items.length?`${items.length} phrases tirées.`+(items.length<+$("nb").value?" La banque de ce marqueur est encore petite.":"")+($("ty").value!="mix"&&items.some(it=>it.t!=$("ty").value)?" Ce marqueur n'a pas assez d'exercices du type choisi : d'autres types sont mélangés à la série.":""):"Pas d'exercice pour ce marqueur à ce niveau : ce point relève d'un niveau CECRL plus avancé.";render()};
 $("gen").addEventListener("click",run);
 $("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEach(x=>$(x).addEventListener("change",run));{const h=decodeURIComponent(location.hash.slice(1));if(R[h])$("mk").value=h}showRule();run();window.addEventListener("DOMContentLoaded",showRule);
 const tab=p=>{$("tabE").setAttribute("aria-pressed",!p);$("tabP").setAttribute("aria-pressed",p);$("viewE").hidden=p;$("viewP").hidden=!p};
