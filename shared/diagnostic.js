@@ -91,6 +91,8 @@ function terminer(){
   const res={v:1,date:new Date().toISOString(),niveau,phrase,palierAtteint:atteint,palierEnCours:encours,paliers,autoEval:S.auto,marqueurs:mk,
     reponses:S.reponses.map(r=>({id:r.id,palier:r.palier,m:r.m,t:r.t,bonne:r.bonne,choix:r.choix,ok:r.ok,e:r.e}))};
   const ok=ecrire(res);
+  if(window.STOCK&&STOCK.stats){STOCK.stats.noter({s:"test",niv:niveau,n:atteint||""});
+    Object.entries(mk).forEach(([m,x])=>STOCK.stats.noter({s:"diag",m,ok:x.ok,tot:x.total}))}
   /* Questions déjà vues par ce profil : on les évite au prochain passage (une case dont toutes les versions ont été vues repart de zéro) */
   if(window.STOCK){const vus=new Set(STOCK.get("ga-vus")||[]);S.reponses.forEach(r=>vus.add(r.id));
     D.paliers.forEach(lv=>D.P[lv].forEach(cases=>{if(cases.every(x=>vus.has(x.id)))cases.forEach(x=>{if(!S.reponses.some(r=>r.id===x.id))vus.delete(x.id)})}));

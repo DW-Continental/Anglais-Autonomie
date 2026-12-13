@@ -4,8 +4,18 @@
   /* Mélange de Fisher-Yates : chaque ordre a la même probabilité (contrairement à sort + Math.random). */
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  /* Marqueur d'un questionnaire : data-q (« V-S »), sinon la leçon ou la fiche qui le contient */
+  function marqueur(q) {
+    if (/^[A-Z]-[A-Z]+$/.test(q.dataset.q || "")) return q.dataset.q;
+    var m = /^lecon-([a-z])-([a-z]+)\.html$/.exec(location.pathname.split("/").pop() || "");
+    if (m) return (m[1] + "-" + m[2]).toUpperCase();
+    var art = q.closest("[id^=mk-]");
+    return art ? art.id.slice(3) : null;
+  }
+  function source() { return /^lecon-/.test(location.pathname.split("/").pop() || "") ? "lecon" : "fiche"; }
+  function stats() { return window.STOCK && window.STOCK.stats; }
   function build(box, list) {
-    box._list = list;
+    box._list = list; box._note = false;
     box.innerHTML = "<h3>Vérifiez vos acquis</h3>" + list.map(function (x, i) {
       return '<div class="item" data-i="' + i + '"><div class="q"><span class="n">' + (i + 1) + ".</span><span" + LANGUE.attr(x[0]) + ">" + x[0] + "</span>" + '</div><div class="opts">' +
         shuf(x[1]).map(function (o) { return '<button type="button" aria-pressed="false"' + LANGUE.attr(o) + ' data-v="' + esc(o) + '">' + o + "</button>"; }).join("") +
@@ -24,13 +34,15 @@
         it.querySelector(".fb").innerHTML = (good ? '<span class="ok">Juste.</span> ' : '<span class="bad">' + (s ? "À revoir." : "Pas de réponse.") + "</span> Réponse : <span" + LANGUE.attr(x[2]) + ">" + x[2] + "</span>. ") + "<span" + LANGUE.attr(x[3]) + ">" + x[3] + "</span>";
       });
       q.querySelector(".score").textContent = ok + " / " + q._list.length;
+      /* Statistiques : une série compte une fois, à la première correction avec au moins une réponse */
+      if (!q._note && stats() && q.querySelector(".opts .sel")) { q._note = true; stats().noter({ s: source(), m: marqueur(q), ok: ok, tot: q._list.length }); }
     }
     if (e.target.closest(".rst")) build(q, q._list);
   });
   /* Construit les questionnaires présents dans racine (toute la page par défaut) ;
      appelé aussi après le chargement d'un contenu (fiches de marqueurs). */
   window.QUIZ_RENDRE = function (racine) {
-    (racine || document).querySelectorAll(".quiz[data-q]").forEach(function (q) { var l = (window.QUIZ || {})[q.dataset.q]; if (l && !q._list) build(q, l); });
+    (racine || document).querySelectorAll(".quiz[data-q]").forEach(function (q) { var l = (window.QUIZ || {})[q.dataset.q]; if (l && !q._list) { build(q, l); if (stats() && marqueur(q)) stats().noter({ s: "vue", m: marqueur(q), k: source() }); } });
   };
   window.addEventListener("DOMContentLoaded", function () { window.QUIZ_RENDRE(); });
 })();

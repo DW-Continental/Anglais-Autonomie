@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon profil</title>
-<meta name="claude:search" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic et ses déblocages.">
+<meta name="claude:search" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic, ses déblocages et ses statistiques.">
 <link rel="stylesheet" href="shared/style.css">
 <style>
 [hidden]{display:none!important}
@@ -41,13 +41,13 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <body>
 <header>
 <h1>Mon profil</h1>
-<p>Chaque élève a son profil : il garde le résultat du test diagnostic, les leçons débloquées et les réglages d'affichage. Plusieurs élèves peuvent ainsi utiliser le même ordinateur.</p>
+<p>Chaque élève a son profil : il garde le résultat du test diagnostic, les leçons débloquées, ses statistiques de travail et les réglages d'affichage. Plusieurs élèves peuvent ainsi utiliser le même ordinateur.</p>
 </header>
 <main>
 <section class="s">
 <h2 id="titreActif">Qui êtes-vous ?</h2>
 <p id="etatActif"></p>
-<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
+<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="stats.html">📊 Mes statistiques</a><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
 <h3>Profils sur cet appareil</h3>
 <ul class="profils" id="liste"></ul>
 <p class="note" id="vide" hidden>Aucun profil pour l'instant. Créez le vôtre ci-dessous.</p>
@@ -70,7 +70,7 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <div class="bar"><button type="button" class="ghost" id="importer">Reprendre ce code</button></div>
 </section>
 <details><summary><b>Ce qui est enregistré</b></summary>
-<p class="note">Seulement le pseudo, la date de création, le résultat du test diagnostic, le niveau débloqué et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat.</p>
+<p class="note">Seulement le pseudo, la date de création, le résultat du test diagnostic, le niveau débloqué, le journal des exercices corrigés (marqueur, date, nombre de bonnes réponses, pour la page « Mes statistiques ») et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat et ses statistiques.</p>
 </details>
 </section>
 </main>

@@ -10,9 +10,24 @@
      dans l'application en ligne sur claude.ai, un espace privé par compte (capacité db).
    STOCK.get(cle) / STOCK.set(cle, valeur) lisent et écrivent dans le profil actif.
    STOCK.profils : liste(), actif(), choisir(id), creer(pseudo), renommer(id, pseudo), supprimer(id), quitter(),
-                   exporter(id) et importer(sauvegarde) : sauvegarde d'un profil pour le garder ou le changer d'appareil. */
+                   exporter(id) et importer(sauvegarde) : sauvegarde d'un profil pour le garder ou le changer d'appareil.
+   STOCK.stats : noter(entrée) ajoute une activité au journal du profil actif ; journal() le relit (page stats.html). */
 (function () {
-  var PAR_PROFIL = ["ga-diagnostic", "ga-progression", "ga-affichage", "ga-vus"];
+  var PAR_PROFIL = ["ga-diagnostic", "ga-progression", "ga-affichage", "ga-vus", "ga-stats"];
+  /* Journal d'activité (« ga-stats ») : { v, majLe, j: [entrées] }, une entrée par série corrigée,
+     leçon ou fiche ouverte, test passé ou copie analysée. t : date (ms) ; s : source ; m : marqueur ;
+     k : précision (partie des Bases, page) ; n : niveau ; ok / tot : bonnes réponses / questions. */
+  var MAX_JOURNAL = 3000;
+  function idEntree(e) { return [e.t, e.s, e.m || "", e.k || ""].join("|"); }
+  function fusionStats(a, b) {
+    var vu = {}, j = [];
+    [a, b].forEach(function (x) {
+      ((x && x.j) || []).forEach(function (e) { var id = idEntree(e); if (!vu[id]) { vu[id] = 1; j.push(e); } });
+    });
+    j.sort(function (x, y) { return x.t - y.t; });
+    if (j.length > MAX_JOURNAL) j = j.slice(j.length - MAX_JOURNAL);
+    return { v: 1, majLe: new Date().toISOString(), j: j };
+  }
   var mem = {};          /* toutes les clés « ga-… » connues */
   var LS = null, SS = null;
   try { localStorage.setItem("ga-test", "1"); localStorage.removeItem("ga-test"); LS = localStorage; } catch (e) {}
@@ -31,6 +46,8 @@
   }
   function court(k, v) {
     if (v && k.indexOf("ga-diagnostic") === 0) return { v: v.v, date: v.date, niveau: v.niveau, phrase: v.phrase, palierAtteint: v.palierAtteint, palierEnCours: v.palierEnCours, paliers: v.paliers, autoEval: v.autoEval, marqueurs: v.marqueurs };
+    /* Le nom de l'onglet (secours sans localStorage) ne garde que la fin du journal */
+    if (v && k.indexOf("ga-stats") === 0 && v.j && v.j.length > 200) return { v: v.v, majLe: v.majLe, j: v.j.slice(-200) };
     return v;
   }
   function memoNom() { var o = {}; Object.keys(mem).forEach(function (k) { if (mem[k] != null) o[k] = court(k, mem[k]); }); ecrireNom("gst", o); }
@@ -175,10 +192,38 @@
           if (local == null) ecrireUne(c, v);
           else if (k === "ga-diagnostic") { if (date(v) > date(local)) ecrireUne(c, v); }
           else if (k === "ga-progression") { if ((v.meilleur == null ? -1 : v.meilleur) > (local.meilleur == null ? -1 : local.meilleur)) ecrireUne(c, v); }
+          else if (k === "ga-stats") ecrireUne(c, fusionStats(local, v));
           else if (k === "ga-vus" && Array.isArray(v) && Array.isArray(local)) ecrireUne(c, local.concat(v.filter(function (x) { return local.indexOf(x) < 0; })));
         });
         memoNom(); sauverEnLigne();
         return { id: r.id, pseudo: profils()[r.id].pseudo, fusion: r.existe };
+      }
+    },
+    stats: {
+      /* Ajoute une entrée au journal du profil actif (rien sans profil). */
+      noter: function (e) {
+        if (!actif || !e || !e.s) return false;
+        var c = "ga-stats@" + actif, cur = mem[c] && Array.isArray(mem[c].j) ? mem[c].j : [];
+        var o = { t: Date.now() };
+        ["s", "m", "k", "n", "ok", "tot", "niv"].forEach(function (x) { if (e[x] != null && e[x] !== "") o[x] = e[x]; });
+        /* Une leçon ou une fiche rouverte dans la demi-heure ne compte qu'une fois */
+        if (o.s === "vue") for (var i = cur.length - 1; i >= 0 && o.t - cur[i].t < 1800000; i--) if (cur[i].s === "vue" && cur[i].m === o.m && cur[i].k === o.k) return false;
+        var j = cur.concat([o]); if (j.length > MAX_JOURNAL) j = j.slice(j.length - MAX_JOURNAL);
+        ecrireUne(c, { v: 1, majLe: new Date().toISOString(), j: j }); memoNom(); sauverEnLigne();
+        return true;
+      },
+      /* Journal du profil actif, du plus ancien au plus récent. Un test diagnostic passé avant
+         l'arrivée du journal y figure quand même, d'après le résultat gardé dans le profil. */
+      journal: function () {
+        if (!actif) return [];
+        var s = mem["ga-stats@" + actif], j = s && Array.isArray(s.j) ? s.j.slice() : [];
+        var d = mem["ga-diagnostic@" + actif], td = d && Date.parse(d.date);
+        if (td && !j.some(function (e) { return e.s === "test" && Math.abs(e.t - td) < 60000; })) {
+          j.push({ t: td, s: "test", niv: d.niveau, n: d.palierAtteint || "" });
+          Object.keys(d.marqueurs || {}).forEach(function (m) { var x = d.marqueurs[m]; j.push({ t: td, s: "diag", m: m, ok: x.ok, tot: x.total }); });
+          j.sort(function (a, b) { return a.t - b.t; });
+        }
+        return j;
       }
     },
     pret: null
@@ -206,6 +251,11 @@
             if (lv == null) plusRecent = true;
             else if (k.indexOf("ga-progression") === 0) plusRecent = (dv.meilleur == null ? -1 : dv.meilleur) > (lv.meilleur == null ? -1 : lv.meilleur);
             else if (k === "ga-profils") plusRecent = false; /* fusion ci-dessous */
+            else if (k.indexOf("ga-stats") === 0) {
+              plusRecent = false;
+              var fs = fusionStats(lv, dv);
+              if (fs.j.length !== ((lv && lv.j) || []).length) { ecrireUne(k, fs); change.push(k); }
+            }
             else plusRecent = date(dv) > date(lv);
             if (plusRecent) { ecrireUne(k, dv); change.push(k); }
           });

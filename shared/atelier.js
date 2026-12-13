@@ -313,7 +313,9 @@ $("list").addEventListener("click",e=>{const b=e.target.closest(".opts button");
 $("check").addEventListener("click",()=>{let ok=0,cmpN=0;items.forEach((it,i)=>{const v=it.t=="mcq"?(it.pick||""):$("in"+i).value;const cmp=STRICT.has($("mk").value)?strict:norm;const good=(it.a||[]).some(a=>cmp(a)==cmp(v));if(good)ok++;
  /* réécriture libre : une réponse différente du modèle n'est pas forcément fausse ; on la fait comparer, sans la compter */
  if(!good&&it.open&&norm(v)&&norm(v)!=norm(it.q)){cmpN++;$("fb"+i).innerHTML=`<span class="cmp">Comparez avec ce modèle :</span> <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `+LANGUE.marquer(it.w||"",esc);return}
- $("fb"+i).innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `)+LANGUE.marquer(it.w||"",esc)});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"")});
+ $("fb"+i).innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `)+LANGUE.marquer(it.w||"",esc)});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"");
+ /* Statistiques : la série compte une fois (les réponses « à comparer » n'entrent pas dans le taux) */
+ if(!items._note&&window.STOCK&&STOCK.stats&&items.length>cmpN){items._note=true;STOCK.stats.noter({s:"atelier",m:$("mk").value,n:$("lv").value,ok,tot:items.length-cmpN})}});
 const run=()=>{items=make($("mk").value,$("lv").value,$("ty").value,+$("nb").value);$("st").textContent=items.length?`${items.length} phrases tirées.`+(items.length<+$("nb").value?" La banque de ce marqueur est encore petite.":"")+($("ty").value!="mix"&&items.some(it=>it.t!=$("ty").value)?" Ce marqueur n'a pas assez d'exercices du type choisi : d'autres types sont mélangés à la série.":""):"Pas d'exercice pour ce marqueur à ce niveau : ce point relève d'un niveau CECRL plus avancé.";render()};
 $("gen").addEventListener("click",run);
 $("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEach(x=>$(x).addEventListener("change",run));{const h=decodeURIComponent(location.hash.slice(1));if(R[h])$("mk").value=h}showRule();run();window.addEventListener("DOMContentLoaded",showRule);
@@ -331,6 +333,8 @@ $("mkSheet").addEventListener("click",async()=>{
   ex.forEach(it=>{n++;h+=`  ${n}. ${it.t=="fix"?"Corrigez : ":""}${en(it.q)}${it.t=="mcq"&&it.o?"  ["+it.o.map(en).join(" / ")+"]":""}\n`;hk+=`${n}. ${en((it.a||[])[0]||"")}${it.w?" ("+LANGUE.marquer(it.w,esc)+")":""}\n`;txt+=`  ${n}. ${it.t=="fix"?"Corrigez : ":""}${it.q}${it.t=="mcq"&&it.o?"  ["+it.o.join(" / ")+"]":""}\n`;key+=`${n}. ${(it.a||[])[0]||""}${it.w?" ("+it.w+")":""}\n`});
   if(!ex.length){txt+="  (Pas d'exercice à ce niveau : point relevant d'un niveau CECRL plus avancé.)\n";h+="  (Pas d'exercice à ce niveau : point relevant d'un niveau CECRL plus avancé.)\n"}
   txt+="\n";h+="\n"}
- $("sheet").innerHTML=h+hk;$("cp").disabled=false;$("st2").textContent="Fiche prête. Un nouveau clic tire d'autres phrases.";b.disabled=false});
+ $("sheet").innerHTML=h+hk;
+ /* Statistiques : erreurs relevées dans une copie (une fois par liste saisie) */
+ {const sig=list.map(o=>o.c+o.k).join(",");if(window.STOCK&&STOCK.stats&&sig!==window._copieNotee){window._copieNotee=sig;list.forEach(({c,k})=>STOCK.stats.noter({s:"copie",m:c,tot:k,n:$("lv2").value}))}}$("cp").disabled=false;$("st2").textContent="Fiche prête. Un nouveau clic tire d'autres phrases.";b.disabled=false});
 $("cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("sheet").textContent);$("st2").textContent="Fiche copiée."}catch(e){$("st2").textContent="Copie refusée : sélectionnez le texte à la main."}});
 }
