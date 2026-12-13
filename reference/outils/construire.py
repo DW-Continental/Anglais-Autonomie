@@ -92,7 +92,7 @@ def construire(commit):
                 if cle in J:
                     raise SystemExit(f"Clé JSON « {cle} » produite par deux sections")
                 J[cle] = val
-    md = "\n".join(lignes).replace("\n\n\n", "\n\n").replace(" Cliquez sur un marqueur pour ouvrir sa règle.", "")
+    md = "\n".join(lignes).replace("\n\n\n", "\n\n")
     return md, json.dumps(J, ensure_ascii=False, indent=2)
 
 
@@ -112,6 +112,11 @@ def main():
                 print("  -", p)
             sys.exit(1)
         print("OK : référentiel à jour.")
+        # Avertissement seulement : un clone sans historique (GitHub Actions) ne connaît pas le commit des pages.
+        actuel = commit_des_pages()
+        if actuel and commit and actuel != commit:
+            print(f"Attention : l'en-tête nomme le commit des pages {commit}, le dernier est {actuel}. "
+                  "Après avoir commité les pages, relancez construire.py et commitez le référentiel.")
         return
     md, js = construire(commit_des_pages())
     SORTIE_MD.write_text(md, encoding="utf-8")

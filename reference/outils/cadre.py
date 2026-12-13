@@ -8,6 +8,7 @@ DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 # Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
 # de la version est dans reference/journal/).
 VERSION = '2026-12-13-2'
+DATE_VERSION = "2026-12-13"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
 VERSION_NOTE = (
     "Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase "
     '(Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par '
@@ -169,6 +170,9 @@ NOTATIONS = [
     ("*", "devant un énoncé : énoncé incorrect", "ungrammatical"),
     ("→", "sépare l'énoncé fautif de sa correction", ""),
     ("NP: Subj", "étiquette de Munro : nature (groupe nominal) puis fonction (sujet)", ""),
+    ("e.g. :", "introduit un exemple dans les fiches", ""),
+    ("[A1] … [C1]", "niveau CECRL d'un exercice ou d'une partie de leçon", "CEFR level"),
+    # Ajoutées en version 2026-12-13-2, à la fin pour garder les positions des notations existantes.
     ('Clause: OC',
      "étiquette de Munro pour une proposition (ici non finie) en fonction d'attribut du COD ; Clause: DO, "
      'Clause: Adv… pour les autres fonctions',
@@ -176,8 +180,6 @@ NOTATIONS = [
     ('NP: Voc, NP: App',
      "étiquettes de l'outil, sur le modèle de Munro : apostrophe (vocatif), apposition",
      'vocative, appositive'),
-    ("e.g. :", "introduit un exemple dans les fiches", ""),
-    ("[A1] … [C1]", "niveau CECRL d'un exercice ou d'une partie de leçon", "CEFR level"),
 ]
 
 ANNOTATION = {

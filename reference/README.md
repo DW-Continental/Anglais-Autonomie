@@ -31,7 +31,9 @@ python3 reference/outils/construire.py
 
 Il faut Python 3, `beautifulsoup4` et `pandoc`. `python3 reference/outils/construire.py --verifier` signale un référentiel qui n'est pas à jour ; GitHub Actions lance cette vérification à chaque push.
 
-Pour publier une nouvelle version : changer `VERSION` et `VERSION_NOTE` dans `cadre.py`, déposer le journal dans `journal/`, reconstruire.
+Pour publier une nouvelle version : changer `VERSION`, `DATE_VERSION` et `VERSION_NOTE` dans `cadre.py`, déposer le journal dans `journal/`, reconstruire.
+
+L'en-tête nomme le dernier commit des pages (`pages_au_commit`). Il ne peut nommer qu'un commit qui existe déjà : quand on modifie des pages, on les commite, puis on relance `construire.py` et on commite le référentiel. `--verifier` signale un en-tête en retard, sans échouer.
 
 ## Ajouter un module
 

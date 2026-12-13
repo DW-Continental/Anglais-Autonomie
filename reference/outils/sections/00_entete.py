@@ -20,6 +20,8 @@ def markdown(R):
 def donnees(R):
     C = R.C
     J = dict(titre=C["TITRE"], version=R.version)
+    if C.get("DATE_VERSION"):
+        J["date_version"] = C["DATE_VERSION"]
     if R.version_note:
         J["version_note"] = R.version_note
     J.update(source_application=C["SITE"], depot=C["DEPOT"], pages_au_commit=R.commit,

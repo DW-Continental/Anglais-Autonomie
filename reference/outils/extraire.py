@@ -38,6 +38,8 @@ def nettoyer(el):
         if dk and b:
             n = BeautifulSoup(f"<p><strong>{dk.get_text()} · {b.get_text()}</strong> ({sm.get_text() if sm else ''})</p>", "html.parser")
             r.replace_with(n)
+    for u in el.find_all("u"):                     # élément souligné d'un exemple -> gras (pas d'italique imbriqué)
+        u.name = "strong"
     for sp in el.select("span.ex, span[lang=en], td.ex"):   # exemples anglais -> italique
         if sp.name == "td":
             inner = BeautifulSoup("", "html.parser").new_tag("em"); inner.extend(list(sp.contents)); sp.clear(); sp.append(inner)
@@ -94,7 +96,9 @@ def extraire():
         cecrl = ""
         if lv and lv.get_text().startswith(("Repère", "Pour tous")):
             cecrl = lv.get_text(strip=True).replace("Repère CECRL :", "").strip(); lv.decompose()
-        parties_bases.append(dict(titre=titre, cecrl=cecrl, contenu=md(str(sec), 1)))
+        # « Cliquez sur un marqueur… » n'a de sens que sur le site
+        contenu = md(str(sec), 1).replace(" Cliquez sur un marqueur pour ouvrir sa règle.", "")
+        parties_bases.append(dict(titre=titre, cecrl=cecrl, contenu=contenu))
 
     # ---------- Règles ----------
     regles = soupe("regles.html")

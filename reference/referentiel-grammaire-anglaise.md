@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : e11dbf7 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
+Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : de54b5a 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -343,10 +343,10 @@ Une même nature peut avoir plusieurs fonctions, car la fonction dépend des aut
 
 | Phrase | Nature de *the child* | Fonction |
 |---|---|---|
-| **The child* rode a bike.* | groupe nominal | sujet |
-| *The police officer questioned *the child*.* | groupe nominal | COD |
+| ***The child** rode a bike.* | groupe nominal | sujet |
+| *The police officer questioned **the child**.* | groupe nominal | COD |
 
-De même, dans *The child is *healthy**, *healthy* est un adjectif en fonction d'attribut du sujet : il suit le verbe *is* et décrit le sujet.
+De même, dans *The child is **healthy***, *healthy* est un adjectif en fonction d'attribut du sujet : il suit le verbe *is* et décrit le sujet.
 
 > **Deux visions :** La tradition grammaticale française dit **nature** et **fonction** ; Meyer dit *form* et *function*. Munro note les deux dans ses étiquettes : *NP: Subj* veut dire « nature : groupe nominal ; fonction : sujet ». Les mots changent, l'idée reste la même.
 
@@ -385,7 +385,7 @@ On n'y ajoute presque jamais de mots. Ils servent surtout à relier et organiser
 | particule (adverbiale) | *up dans *He got up** |
 | adverbe de degré | *very dans *very dark** |
 
-**Un même mot peut changer de classe.** *a *fast* car* (adjectif) / *He runs *fast** (adverbe). *I *run** (verbe) / *a long *run** (nom). Seule la place dans la phrase permet de trancher.
+**Un même mot peut changer de classe.** *a **fast** car* (adjectif) / *He runs **fast*** (adverbe). *I **run*** (verbe) / *a long **run*** (nom). Seule la place dans la phrase permet de trancher.
 
 > **Deux visions :** Munro range *all, some, neither* parmi les *prearticles* ; Meyer range *all, every, many* parmi les *determinatives* ; Gardelle et Sitayeb parlent de **quantifieurs**. Pour *my, your*, Gardelle dit « déterminant possessif », Grellet « adjectif possessif » et Munro *possessive pronoun determiner*. C'est le même mot, rangé dans une boîte différente.
 
@@ -399,11 +399,11 @@ Les mots ne se suivent pas en vrac : ils forment des groupes, appelés aussi **s
 
 | Groupe | Noyau | Exemple |
 |---|---|---|
-| groupe nominal (GN) | nom ou pronom | *the two old telephone *directories* that we found* |
-| groupe verbal (GV) | verbe lexical | *might have *mattered** |
-| groupe adjectival | adjectif | *very *full* of hope* |
-| groupe adverbial | adverbe | *quite *slowly** |
-| groupe prépositionnel | préposition | **in* the morning* |
+| groupe nominal (GN) | nom ou pronom | *the two old telephone **directories** that we found* |
+| groupe verbal (GV) | verbe lexical | *might have **mattered*** |
+| groupe adjectival | adjectif | *very **full** of hope* |
+| groupe adverbial | adverbe | *quite **slowly*** |
+| groupe prépositionnel | préposition | ***in** the morning* |
 
 Un seul mot peut former un groupe : dans *Necessity is the mother of invention*, *necessity* est à la fois un nom et un groupe nominal.
 
@@ -432,15 +432,15 @@ Dans une proposition, chaque groupe a une fonction. Les noms sont ceux du cours 
 
 | Fonction | Exemple | Comment la reconnaître |
 |---|---|---|
-| sujet | **The wolf* chased the pigs.* | Le verbe s'accorde avec lui ; il passe après l'auxiliaire dans une question (*Did the wolf…?*). |
-| complément d'objet direct (COD) | *Goldilocks tasted *the porridge*.* | Il devient sujet au passif (*The porridge was tasted*). |
-| complément d'objet indirect ou second (COI, COS) | *Mary fed *the lambs* some grain.* | On peut le déplacer avec *to* ou *for* (*fed some grain to the lambs*). Attention : en anglais, il est souvent construit sans préposition. |
-| attribut du sujet | *Tom was *a thief*.* | Après un verbe d'état (*be, seem, become*), il désigne ou décrit le sujet lui-même. |
-| attribut du COD | *The wolf considered grandmother *an old fool*.* | Il décrit le COD. |
-| complément circonstanciel (CC) | **Last night* the geese started an uprising.* | Il situe (temps, lieu, manière…) ; on peut souvent le supprimer ou le déplacer. |
-| complément de la préposition | *The fox climbed over *the fence*.* | Il suit une préposition. |
-| apostrophe (vocatif) | *Let us hit him now he is down, *my beloved young friends*.* | Elle désigne la personne à qui l'on parle ; détachée par des virgules, elle n'a pas de fonction dans la proposition. |
-| apposition | **Edward Waverley*, *the hero of the following pages*, was…* | Un groupe nominal qui renomme le groupe nominal voisin, avec ou sans virgules (*his enemy the corporal*). |
+| sujet | ***The wolf** chased the pigs.* | Le verbe s'accorde avec lui ; il passe après l'auxiliaire dans une question (*Did the wolf…?*). |
+| complément d'objet direct (COD) | *Goldilocks tasted **the porridge**.* | Il devient sujet au passif (*The porridge was tasted*). |
+| complément d'objet indirect ou second (COI, COS) | *Mary fed **the lambs** some grain.* | On peut le déplacer avec *to* ou *for* (*fed some grain to the lambs*). Attention : en anglais, il est souvent construit sans préposition. |
+| attribut du sujet | *Tom was **a thief**.* | Après un verbe d'état (*be, seem, become*), il désigne ou décrit le sujet lui-même. |
+| attribut du COD | *The wolf considered grandmother **an old fool**.* | Il décrit le COD. |
+| complément circonstanciel (CC) | ***Last night** the geese started an uprising.* | Il situe (temps, lieu, manière…) ; on peut souvent le supprimer ou le déplacer. |
+| complément de la préposition | *The fox climbed over **the fence**.* | Il suit une préposition. |
+| apostrophe (vocatif) | *Let us hit him now he is down, **my beloved young friends**.* | Elle désigne la personne à qui l'on parle ; détachée par des virgules, elle n'a pas de fonction dans la proposition. |
+| apposition | ***Edward Waverley**, **the hero of the following pages**, was…* | Un groupe nominal qui renomme le groupe nominal voisin, avec ou sans virgules (*his enemy the corporal*). |
 
 #### Le verbe décide de la construction
 
@@ -532,7 +532,7 @@ Une **proposition** contient un groupe verbal et, le plus souvent, un sujet expr
 - **Proposition non finie** (*non-finite clause*, Meyer, Munro) : son groupe verbal est une forme non conjuguée (to + BV, BV, -ing, EN). Son sujet est le plus souvent implicite.
 
 - **Proposition indépendante** : elle peut exister seule. *The bird sang.*
-- **Proposition subordonnée** : elle dépend d'une autre proposition, la principale. *…*when the bird landed*.*
+- **Proposition subordonnée** : elle dépend d'une autre proposition, la principale. *…**when the bird landed**.*
 
 #### Simple ou complexe ?
 
@@ -540,20 +540,20 @@ On compte les groupes verbaux, conjugués et non finis : un groupe verbal = une 
 
 | Phrase | Groupes verbaux | Type |
 |---|---|---|
-| *The bird *sang* sweetly.* | 1 | simple |
-| *The bird *sang*, and the bee *buzzed*.* | 2, reliés par une conjonction de coordination | complexe (coordination) |
-| *When the bird *landed*, the caterpillar *tried* to run away.* | 3 : *landed*, *tried*, *to run away* (proposition non finie, COD de *tried*) | complexe (subordination) |
+| *The bird **sang** sweetly.* | 1 | simple |
+| *The bird **sang**, and the bee **buzzed**.* | 2, reliés par une conjonction de coordination | complexe (coordination) |
+| *When the bird **landed**, the caterpillar **tried** to run away.* | 3 : *landed*, *tried*, *to run away* (proposition non finie, COD de *tried*) | complexe (subordination) |
 | *Depositing the bag carefully in the small boat, the two men rowed off.* | 2 : *Depositing* (proposition participiale, complément circonstanciel), *rowed off* | complexe |
 
 #### Les trois grandes familles de subordonnées
 
 | Type | Fonction | Exemple |
 |---|---|---|
-| subordonnée complétive (introduite par *that* ou un mot en *wh-*) | joue le rôle d'un groupe nominal (sujet, COD…) | *Mary believed *that her lamb was intelligent*. / *What the troll wanted* was some goat meat.* |
-| subordonnée relative | complète un nom (l'antécédent) | *The person *who gave her the cloak* was her mother.* |
-| subordonnée circonstancielle | joue le rôle d'un complément circonstanciel (temps, cause, condition…) | **After he had his accident*, Humpty couldn't pull himself together.* |
+| subordonnée complétive (introduite par *that* ou un mot en *wh-*) | joue le rôle d'un groupe nominal (sujet, COD…) | *Mary believed **that her lamb was intelligent**. / **What the troll wanted** was some goat meat.* |
+| subordonnée relative | complète un nom (l'antécédent) | *The person **who gave her the cloak** was her mother.* |
+| subordonnée circonstancielle | joue le rôle d'un complément circonstanciel (temps, cause, condition…) | ***After he had his accident**, Humpty couldn't pull himself together.* |
 
-**Relative ou complétive ?** Dans une relative, le pronom relatif remplace un élément manquant de la subordonnée : *the book that I bought \_\_\_*. Dans une complétive, rien ne manque : *I know that he is right.* Et dans *I know *that*.*, *that* est un pronom démonstratif : il n'y a qu'un seul groupe verbal.
+**Relative ou complétive ?** Dans une relative, le pronom relatif remplace un élément manquant de la subordonnée : *the book that I bought \_\_\_*. Dans une complétive, rien ne manque : *I know that he is right.* Et dans *I know **that**.*, *that* est un pronom démonstratif : il n'y a qu'un seul groupe verbal.
 
 **Relatif Ø et conjonction Ø.** La relative sans pronom (*the look he has now*, *the delight he felt*) et la complétive sans *that* (*I think we had better lay-to*, *Do you think you could get up a fit?*) sont des propositions ordinaires, comptées et typées comme si le mot était là : « relative déterminative, relatif Ø (COD de *has*), antécédent *look* » ; « complétive COD de *think*, conjonction Ø ». Le mot absent n'est pas analysé comme un groupe. Une incise peut couper la complétive (*“I think, Mr. Myers,” Lieutenant Simmonds said, “we had better lay-to”*) : la règle du discours direct s'applique (voir plus bas), et la complétive reste COD de *think*. Dans une copie : relatif COD omis, correct (C-REL, partie 2) ; relatif sujet omis (*\*the man called you*), erreur certaine de C-REL.
 
@@ -2555,10 +2555,10 @@ Les règles emploient les termes de la grammaire française, pour faire le lien 
 | `*` | devant un énoncé : énoncé incorrect | ungrammatical |
 | `→` | sépare l'énoncé fautif de sa correction |  |
 | `NP: Subj` | étiquette de Munro : nature (groupe nominal) puis fonction (sujet) |  |
-| `Clause: OC` | étiquette de Munro pour une proposition (ici non finie) en fonction d'attribut du COD ; Clause: DO, Clause: Adv… pour les autres fonctions | clause |
-| `NP: Voc`, `NP: App` | étiquettes de l'outil, sur le modèle de Munro : apostrophe (vocatif), apposition | vocative, appositive |
 | `e.g. :` | introduit un exemple dans les fiches |  |
 | `[A1] … [C1]` | niveau CECRL d'un exercice ou d'une partie de leçon | CEFR level |
+| `Clause: OC` | étiquette de Munro pour une proposition (ici non finie) en fonction d'attribut du COD ; Clause: DO, Clause: Adv… pour les autres fonctions | clause |
+| `NP: Voc`, `NP: App` | étiquettes de l'outil, sur le modèle de Munro : apostrophe (vocatif), apposition | vocative, appositive |
 
 Les autres équivalences sont données dans les encadrés « Termes anglais » des sections 7 et 8.
 
