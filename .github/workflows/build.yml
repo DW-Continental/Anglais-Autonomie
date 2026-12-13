@@ -1,0 +1,15 @@
+# Vérifie que les leçons et sw.js sont bien générés depuis sources-lecons/.
+# Si quelqu'un modifie une source sans relancer le build, la vérification échoue.
+name: Build des leçons
+on:
+  push:
+  pull_request:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 sources-test/build_lecons.py --verifier

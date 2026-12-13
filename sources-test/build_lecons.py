@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Build des leçons et du service worker.
+
+Les 34 fichiers lecon-*.html de la racine restent les pages servies (aucune URL ne change).
+Ils sont générés à partir de :
+  - sources-lecons/template.html  : le gabarit commun (<head>, imports, PWA) ;
+  - sources-lecons/contenus/*.html : le contenu propre à chaque leçon
+    (titre, description, puis tout le <body> : header, main, footer, quiz).
+
+Usage (depuis la racine du dépôt) :
+  python3 sources-test/build_lecons.py --extraire   # migration initiale : leçons -> sources
+  python3 sources-test/build_lecons.py              # sources -> leçons, puis sw.js
+  python3 sources-test/build_lecons.py --verifier   # échoue si un fichier généré n'est pas à jour
+"""
+import glob
+import hashlib
+import os
+import re
+import sys
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GABARIT = os.path.join(RACINE, "sources-lecons", "template.html")
+CONTENUS = os.path.join(RACINE, "sources-lecons", "contenus")
+SW = os.path.join(RACINE, "sw.js")
+
+# Ce qui n'est pas servi aux élèves : jamais mis en cache par le service worker.
+EXCLUS_DOSSIERS = {".git", ".github", "sources-test", "sources-lecons"}
+EXCLUS_FICHIERS = {"sw.js", ".nojekyll", ".gitignore"}
+EXCLUS_EXTENSIONS = (".py", ".md", ".txt", ".yml")
+
+ENTETE = re.compile(r"\A<!-- TITLE: (.*?) -->\n<!-- DESCRIPTION: (.*?) -->\n", re.S)
+
+
+def lire(chemin):
+    with open(chemin, encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def ecrire(chemin, texte):
+    with open(chemin, "w", encoding="utf-8", newline="") as f:
+        f.write(texte)
+
+
+def lecons_racine():
+    return sorted(glob.glob(os.path.join(RACINE, "lecon-*.html")))
+
+
+def decouper(html, nom):
+    """Sépare une leçon en (gabarit, titre, description, corps)."""
+    m_titre = re.search(r"<title>(.*?)</title>", html, re.S)
+    m_desc = re.search(r'<meta name="claude:search" content="(.*?)">', html, re.S)
+    m_corps = re.search(r"<body>\n(.*)</body>\n</html>\n?\Z", html, re.S)
+    if not (m_titre and m_desc and m_corps):
+        raise SystemExit(f"{nom} : structure inattendue (title, meta claude:search ou body introuvable)")
+    gabarit = (html[: m_titre.start(1)] + "{{TITLE}}" + html[m_titre.end(1): m_desc.start(1)]
+               + "{{DESCRIPTION}}" + html[m_desc.end(1): m_corps.start(1)] + "{{BODY}}"
+               + html[m_corps.end(1):])
+    return gabarit, m_titre.group(1), m_desc.group(1), m_corps.group(1)
+
+
+def extraire():
+    """Migration initiale : crée le gabarit et un fichier de contenu par leçon."""
+    os.makedirs(CONTENUS, exist_ok=True)
+    gabarits = set()
+    for chemin in lecons_racine():
+        nom = os.path.basename(chemin)
+        gabarit, titre, desc, corps = decouper(lire(chemin), nom)
+        gabarits.add(gabarit)
+        ecrire(os.path.join(CONTENUS, nom), f"<!-- TITLE: {titre} -->\n<!-- DESCRIPTION: {desc} -->\n{corps}")
+    if len(gabarits) != 1:
+        raise SystemExit(f"Les leçons n'ont pas toutes le même <head> ({len(gabarits)} variantes) : rien n'est factorisable sans perte.")
+    ecrire(GABARIT, gabarits.pop())
+    print(f"Extraction : {len(lecons_racine())} leçons -> {os.path.relpath(CONTENUS, RACINE)}")
+
+
+def generer_lecons():
+    """Retourne {chemin: html} pour chaque leçon reconstruite depuis les sources."""
+    gabarit = lire(GABARIT)
+    sorties = {}
+    for chemin in sorted(glob.glob(os.path.join(CONTENUS, "lecon-*.html"))):
+        brut = lire(chemin)
+        m = ENTETE.match(brut)
+        if not m:
+            raise SystemExit(f"{os.path.basename(chemin)} : en-tête TITLE/DESCRIPTION manquant")
+        html = (gabarit.replace("{{TITLE}}", m.group(1))
+                .replace("{{DESCRIPTION}}", m.group(2))
+                .replace("{{BODY}}", brut[m.end():]))
+        sorties[os.path.join(RACINE, os.path.basename(chemin))] = html
+    return sorties
+
+
+def fichiers_servis():
+    """Tous les fichiers publiés, hors outils de développement (chemins relatifs, triés)."""
+    res = []
+    for dossier, sous, fichiers in os.walk(RACINE):
+        sous[:] = sorted(d for d in sous if d not in EXCLUS_DOSSIERS and not d.startswith("."))
+        for f in fichiers:
+            rel = os.path.relpath(os.path.join(dossier, f), RACINE).replace(os.sep, "/")
+            if rel not in EXCLUS_FICHIERS and not f.startswith(".") and not f.endswith(EXCLUS_EXTENSIONS):
+                res.append(rel)
+    return sorted(res)
+
+
+def generer_sw(lecons):
+    """Met à jour VERSION et FICHIERS dans sw.js.
+
+    La version est une empreinte du contenu publié (et non un horodatage) :
+    elle ne change que si un fichier change vraiment, ce qui évite de faire
+    retélécharger toute l'application aux élèves à chaque build.
+    """
+    fichiers = fichiers_servis()
+    h = hashlib.sha256()
+    for rel in fichiers:
+        chemin = os.path.join(RACINE, rel)
+        contenu = lecons[chemin].encode("utf-8") if chemin in lecons else open(chemin, "rb").read()
+        h.update(rel.encode() + b"\0" + contenu + b"\0")
+    version = "gp-" + h.hexdigest()[:10]
+    sw = lire(SW)
+    sw, n1 = re.subn(r'const VERSION = "[^"]*";', f'const VERSION = "{version}";', sw, count=1)
+    liste = "[\n" + ",\n".join(f'"{f}"' for f in fichiers) + "\n];"
+    sw, n2 = re.subn(r"const FICHIERS = \[.*?\];", lambda _: "const FICHIERS = " + liste, sw, count=1, flags=re.S)
+    if n1 != 1 or n2 != 1:
+        raise SystemExit("sw.js : constantes VERSION ou FICHIERS introuvables")
+    return sw, version, len(fichiers)
+
+
+def main():
+    args = sys.argv[1:]
+    if "--extraire" in args:
+        extraire()
+    lecons = generer_lecons()
+    sw, version, nb = generer_sw(lecons)
+    cibles = dict(lecons)
+    cibles[SW] = sw
+    perimes = [c for c, t in cibles.items() if not os.path.exists(c) or lire(c) != t]
+    if "--verifier" in args:
+        if perimes:
+            print("Fichiers générés pas à jour (lancer : python3 sources-test/build_lecons.py) :")
+            for c in perimes:
+                print("  -", os.path.relpath(c, RACINE))
+            sys.exit(1)
+        print(f"OK : {len(lecons)} leçons et sw.js à jour ({version}, {nb} fichiers en cache).")
+        return
+    for c in perimes:
+        ecrire(c, cibles[c])
+    print(f"{len(lecons)} leçons générées, {len(perimes)} fichier(s) modifié(s). sw.js : {version}, {nb} fichiers en cache.")
+
+
+if __name__ == "__main__":
+    main()

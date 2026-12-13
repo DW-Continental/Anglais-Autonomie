@@ -1,5 +1,5 @@
 /* Service worker : met toute l'application en cache pour l'usage hors ligne. */
-const VERSION = "gp-a0dffb8e08";
+const VERSION = "gp-d7ccde4697";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
@@ -61,10 +61,7 @@ const FICHIERS = [
 "shared/registre.js",
 "shared/sommaire.js",
 "shared/stockage.js",
-"shared/style.css",
-"sources-test/items.py",
-"sources-test/items2.py",
-"sources-test/merge.py"
+"shared/style.css"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(["./", ...FICHIERS])).then(() => self.skipWaiting()));
@@ -82,7 +79,10 @@ self.addEventListener("fetch", e => {
   }
   if (url.origin !== location.origin) return;
   e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true }).then(r => {
-    const reseau = fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; }).catch(() => r);
+    /* Stale-while-revalidate : on sert le cache tout de suite et on le rafraîchit en arrière-plan. */
+    const reseau = fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; })
+      /* Hors ligne et page absente du cache : on affiche l'accueil plutôt qu'une erreur du navigateur. */
+      .catch(() => r || (req.mode === "navigate" ? c.match("index.html") : Response.error()));
     return r || reseau;
   })));
 });
