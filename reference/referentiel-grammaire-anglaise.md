@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : de54b5a 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
+Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : c17b726 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -281,7 +281,7 @@ Répartition des parties de leçon par niveau : voir le « Repère CECRL » de c
 | Dialecte et langue populaire écrite | Bases 6, « Dialecte et langue populaire écrite » | — (signalement L-REG) | B2 | aucune source |
 | *but* = sauf, *but for*, *cannot but* | Bases 6, « but autre que conjonction » | — | B2 | aucune source |
 
-Les niveaux EGP viennent de la base complète (1 239 points, version publiée sur GitHub par ninja33/EGP) ; la comparaison détaillée avec le programme est dans le document « Niveaux CECRL : programmes officiels et English Grammar Profile ».
+Les niveaux EGP viennent de la base complète (1 239 points, version publiée sur GitHub par ninja33/EGP). Présentation de l'English Grammar Profile et de ses catégories : https://englishprofile.org/?menu=english-grammar-profile
 
 ## 6. Formats des contenus
 
@@ -2627,7 +2627,7 @@ Ces documents faisaient partie du corpus fourni. Ils n'ont pas servi directement
 Pages consultées en 2026 pour vérifier un usage, un niveau ou une liste d'erreurs fréquentes.
 
 - BRITISH COUNCIL. *LearnEnglish*, fiches de grammaire : « Capital letters and apostrophes » ; « Verbs followed by -ing or infinitive » (A1-A2) ; « Present perfect simple and continuous » (B1-B2). learnenglish.britishcouncil.org.
-- CAMBRIDGE ENGLISH. *English Grammar Profile* (EGP), présentation « Grammar Spotlight ». Cambridge University Press & Assessment. Niveau CECRL d'apparition de certaines structures (passif, expression du futur). Base complète (1 239 points, tirés du Cambridge Learner Corpus) consultée le 13 décembre 2026 dans sa copie publiée sur GitHub (ninja33/EGP), le site englishprofile.org ne servant plus la base en ligne : source des niveaux des règles d'analyse (section 5).
+- CAMBRIDGE ENGLISH. *English Grammar Profile* (EGP), présentation « Grammar Spotlight ». Cambridge University Press & Assessment. Niveau CECRL d'apparition de certaines structures (passif, expression du futur). Base complète (1 239 points, tirés du Cambridge Learner Corpus) consultée le 13 décembre 2026 dans sa copie publiée sur GitHub (ninja33/EGP), le site englishprofile.org ne servant plus la base en ligne : source des niveaux des règles d'analyse (section 5). Présentation : englishprofile.org/?menu=english-grammar-profile.
 - CAMBRIDGE UNIVERSITY PRESS. « Common English errors when a learner's first language is French ». Fiches *in Use*, 2020. Orthographe (wich, compagny, tomorow), confusions lexicales (travel/trip, job/work).
 - CAMBRIDGE NETWORK. « Research highlights the most misspelled words globally by people learning English », 20 mai 2013 (données du Cambridge English Corpus). Cité « Cambridge English 2013 ».
 - CAMBRIDGE ENGLISH. Liste de fautes fréquentes d'apprenants néerlandophones (document PDF « common mistakes »). Utilisée avec réserve : elle ne concerne pas les francophones.
