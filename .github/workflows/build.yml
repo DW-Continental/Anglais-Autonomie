@@ -5,6 +5,9 @@ name: Build des leçons
 on:
   push:
   pull_request:
+permissions:
+  contents: write  # publication automatique de la banque d'exemples (voir l'étape « Publier »)
+  pages: write
 jobs:
   verifier:
     runs-on: ubuntu-latest
@@ -13,6 +16,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Sur main seulement : quand exemples.csv a été déposé sur GitHub sans build (outil « Banque d'exemples »),
+      # le build régénère exemples/*.json et sw.js, les commite, puis relance la publication du site.
+      # Tout autre fichier pas à jour (une leçon modifiée sans build) reste une erreur, signalée à l'étape suivante.
+      - name: Publier la banque d'exemples
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 sources-test/build_lecons.py
+          changes=$(git status --porcelain --untracked-files=all | cut -c4-)
+          if [ -z "$changes" ]; then echo "Rien à publier."; exit 0; fi
+          autres=$(echo "$changes" | grep -vE '^(exemples/[a-z-]+\.json|sw\.js)$' || true)
+          if [ -n "$autres" ]; then git checkout -- . && git clean -fdq exemples; echo "Pas de publication automatique : $autres"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add exemples sw.js
+          git commit -m "Banque d'exemples : publication automatique"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Relance du site non disponible : le site se mettra à jour au prochain envoi."
       - run: python3 sources-test/build_lecons.py --verifier
       - run: python3 -m unittest discover -s sources-test -v
       - run: sudo apt-get update && sudo apt-get install -y pandoc

@@ -230,5 +230,26 @@ class Extraction(Base):
         self.assertIn("C-COND", r.stdout)
 
 
+
+class OutilWindows(Base):
+    """La partie de l'outil qui ne dépend pas de la fenêtre."""
+
+    def test_marqueurs_du_registre_et_verification(self):
+        sys.path.insert(0, self.chemin("sources-exemples"))
+        import outil_exemples as o
+        reg = o.marqueurs(self.lire("shared/registre.js"))
+        self.assertGreaterEqual(len(reg), 30)
+        self.assertIn(("C-COND", "L'hypothèse en if"), reg)
+        self.assertGreaterEqual(len(o.ex.lire_motifs(self.chemin("sources-exemples/motifs.csv"))), 30)
+        b = o.Banque(self.tmp)
+        self.assertIn("cherchez d'abord", b.verifier([c for c, _ in reg])[0])
+        os.makedirs(b.dossier)
+        shutil.copy(self.chemin("sources-exemples/exemples.csv"), b.csv)
+        self.assertEqual(b.verifier([c for c, _ in reg]), [])
+        with open(b.csv, "w", encoding="utf-8") as f:
+            f.write("id;code;statut\n")
+        self.assertIn("Colonne(s) manquante(s)", b.verifier([c for c, _ in reg])[0])
+
+
 if __name__ == "__main__":
     unittest.main()

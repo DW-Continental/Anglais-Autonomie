@@ -2,6 +2,18 @@
 
 Des phrases authentiques tirées des livres du dossier **Repository** (Project Gutenberg), rangées par marqueur d'erreur et par niveau. Les élèves les voient dans la page **Exemples tirés des textes** (`exemples.html`) et, pour chaque marqueur, dans un encadré « Dans les textes » de la fiche **Travailler un marqueur**.
 
+## Le plus simple : l'outil Windows
+
+1. Téléchargez [Banque-exemples.exe](https://github.com/DW-Continental/Anglais-Autonomie/releases/download/outil-exemples/Banque-exemples.exe) et placez-le dans le dossier **Repository**, à côté de « Gutenberg classiques anglais ».
+2. Double-cliquez dessus. La première fois, Windows peut afficher « Windows a protégé votre ordinateur » : cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
+3. Dans la fenêtre : choisissez un marqueur et un nombre, puis **Chercher**. Les phrases trouvées s'ajoutent au tableau `Banque d'exemples\exemples.csv` (dans le dossier Repository), qui s'ouvre dans Excel.
+4. Dans Excel, mettez `valide` ou `rejete` dans la colonne statut (voir plus bas), enregistrez et fermez.
+5. **Vérifier et publier** : l'outil contrôle le tableau, puis ouvre la page GitHub et le dossier du fichier. Faites glisser `exemples.csv` dans la page et cliquez sur le bouton vert **Commit changes**. GitHub met le site à jour tout seul en 2 à 3 minutes (suivi sur l'onglet [Actions](https://github.com/DW-Continental/Anglais-Autonomie/actions)).
+
+Ni Python ni Git ne sont nécessaires. L'outil prend sur GitHub la dernière version des motifs et de la liste des marqueurs ; **Reprendre la version en ligne** remplace le tableau de l'ordinateur par celui qui est publié. Le .exe est refait par GitHub à chaque modification de l'outil ou des motifs.
+
+## En ligne de commande
+
 Il faut seulement Python 3, sans rien installer. Sous Windows, tapez `py` à la place de `python3`. Toutes les commandes se lancent depuis la racine du dépôt.
 
 ## Ajouter des exemples, en trois étapes
@@ -36,6 +48,8 @@ Ne modifiez pas la colonne **id**. Enregistrez au format CSV, séparateur point-
 python3 sources-test/build_lecons.py
 ```
 
+(Si vous déposez seulement `exemples.csv` sur GitHub, sans lancer le build, GitHub le lance pour vous et publie le résultat.)
+
 Le build vérifie la banque (marqueur connu, niveau, statut, identifiant unique, cible présente dans la phrase) et signale chaque erreur avec son numéro de ligne. Puis il écrit les phrases validées dans `exemples/<marqueur>.json`, que l'application lit. Envoyez ensuite les fichiers modifiés sur GitHub comme d'habitude.
 
 ## Autres commandes
@@ -61,6 +75,7 @@ Un motif trouve une forme, pas un sens : la relecture reste indispensable (coqui
 | `exemples.csv` | la banque : fait foi, se modifie dans un tableur |
 | `motifs.csv` | les motifs de recherche par marqueur |
 | `extraire_exemples.py` | cherche des candidats dans le dossier Repository |
+| `outil_exemples.py` | la fenêtre de l'outil Windows (le .exe est fabriqué par `.github/workflows/outil-windows.yml`) |
 | `banque.py` | lecture, contrôle et conversion de la banque (utilisé par le script et par le build) |
 | `../exemples/*.json` | généré par le build : ne pas modifier à la main |
 | `../shared/exemples.js`, `../exemples.html` | l'affichage dans l'application |
