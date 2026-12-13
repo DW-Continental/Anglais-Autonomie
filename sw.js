@@ -1,5 +1,5 @@
 /* Service worker : met toute l'application en cache pour l'usage hors ligne. */
-const VERSION = "gp-873148fd6b";
+const VERSION = "gp-654e7095e1";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
