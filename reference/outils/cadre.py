@@ -396,8 +396,8 @@ REGLES_ANALYSE = [
 
 REGLES_ANALYSE_NOTE = (
     'Les niveaux EGP viennent de la base complète (1 239 points, version publiée sur GitHub par '
-    'ninja33/EGP) ; la comparaison détaillée avec le programme est dans le document « Niveaux CECRL : '
-    'programmes officiels et English Grammar Profile ».'
+    'ninja33/EGP). Présentation de l\'English Grammar Profile et de ses catégories : '
+    'https://englishprofile.org/?menu=english-grammar-profile'
 )
 
 FORMATS = {
