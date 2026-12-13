@@ -19,4 +19,26 @@ Après une modification, relancez le build depuis la racine du dépôt :
 python3 sources-test/build_lecons.py
 ```
 
-Il régénère les 34 leçons et met à jour `sw.js` : la liste des fichiers mis en cache et la version du cache, calculée à partir du contenu. Les élèves ne retéléchargent donc l'application que si quelque chose a vraiment changé. `python3 sources-test/build_lecons.py --verifier` signale les fichiers qui ne sont pas à jour ; GitHub Actions lance cette vérification à chaque push.
+Il contrôle d'abord la cohérence du contenu (voir plus bas), puis régénère les 34 leçons et met à jour `sw.js` : la liste des fichiers mis en cache et la version du cache, calculée à partir du contenu. Les élèves ne retéléchargent donc l'application que si quelque chose a vraiment changé. `python3 sources-test/build_lecons.py --verifier` signale les fichiers qui ne sont pas à jour ; GitHub Actions lance cette vérification à chaque push.
+
+## Où se trouve quoi
+
+| Contenu | Fichier |
+| --- | --- |
+| Liste des marqueurs et des leçons (fait foi) | `shared/registre.js` |
+| Leçons | `sources-lecons/contenus/lecon-*.html` (puis build) |
+| Fiches « Travailler un marqueur » | `marqueurs/*.html`, une par marqueur, chargée à l'ouverture ; les titres sont dans `marqueurs.html` |
+| Questions du test diagnostic | `shared/diagnostic-donnees.js` (une question par ligne, bonne réponse en premier) |
+| Questions de « Vérifier mes acquis » | `shared/questions.js` |
+| Générateur d'exercices de l'atelier | `shared/atelier.js` |
+| Profils, sauvegarde et reprise d'un profil | `shared/stockage.js`, `profil.html` |
+
+Toutes les questions ont le même format : `[question, [options], bonne réponse, explication]` (sauf le diagnostic, qui a ses identifiants et ses marqueurs).
+
+## Contrôles automatiques
+
+`sources-test/coherence.py` vérifie, à chaque build et sur GitHub à chaque push :
+- que chaque leçon du registre a son fichier, sa règle, sa fiche, ses exercices dans l'atelier et son niveau ;
+- que chaque question a une bonne réponse présente parmi ses options, sans option en double ;
+- que les questions du diagnostic ont 4 options différentes, un identifiant unique et un marqueur connu ;
+- que les liens internes mènent à des pages qui existent.

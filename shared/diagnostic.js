@@ -1,0 +1,131 @@
+/* Test diagnostic : déroulement, calcul du niveau et résultats. Données : shared/diagnostic-donnees.js */
+(function(){
+const D=window.DIAG;
+const PAL=D.paliers, SEUIL=8, ENCOURS=6, KEY="ga-diagnostic";
+const DOM={V:"Domaine verbal",N:"Domaine nominal",S:"Syntaxe",C:"Phrase complexe",L:"Lexique",O:"Orthographe",T:"Texte"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lecon=c=>(window.APP&&APP.leconPour?APP.leconPour(c):null)||(window.APP?APP.lecons.find(l=>l.code===c):null);
+const nomMk=c=>{const l=lecon(c);return l?l.titre:c};
+
+/* Mémorisation : localStorage, à défaut le nom de l'onglet (comme les réglages d'affichage) */
+function lire(){return window.STOCK?STOCK.get(KEY):null}
+function ecrire(v){return window.STOCK?STOCK.set(KEY,v):false}
+function ecran(id){document.querySelectorAll(".ecran").forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0)}
+
+/* État du test */
+let S=null;
+function nouveau(){S={auto:null,pal:0,i:0,questions:[],reponses:[],choix:null}}
+
+/* Écran d'accueil : résultat précédent */
+function accueil(){
+  const r=lire();
+  $("dejaFait").innerHTML=r?`<div class="box"><b>Vous avez déjà passé le test</b>Le ${esc(new Date(r.date).toLocaleDateString("fr-FR"))}, niveau estimé : <b>${esc(r.niveau)}</b>. <a href="#" id="voirRes">Voir ce résultat</a> ou recommencez ci-dessous.</div>`:"";
+  if(r){$("voirRes").onclick=e=>{e.preventDefault();resultats(r)}}
+  ecran("e-intro");
+}
+
+/* Auto-évaluation */
+$("autoForm").innerHTML=D.auto.map(a=>`<label><input type="radio" name="auto" value="${a.n}"><span><b>${a.n}</b>${esc(a.d)}</span></label>`).join("");
+$("autoForm").addEventListener("change",()=>{$("goTest").disabled=false});
+$("goAuto").onclick=()=>{nouveau();$("autoForm").reset();$("goTest").disabled=true;ecran("e-auto")};
+$("goTest").onclick=()=>{const c=$("autoForm").querySelector("input:checked");S.auto=c?c.value:null;debutPalier()};
+$("skipAuto").onclick=()=>{S.auto=null;debutPalier()};
+
+/* Questions : pour chaque case du palier, une des deux variantes au hasard ; ordre des cases et des réponses mélangé */
+function debutPalier(){
+  const lv=PAL[S.pal];
+  const vus=new Set((window.STOCK&&STOCK.get("ga-vus"))||[]);
+  S.questions=shuffle(D.P[lv].map(cases=>{let c=cases.filter(x=>!vus.has(x.id));if(!c.length)c=cases;return c[Math.floor(Math.random()*c.length)]}));
+  S.i=0;question();ecran("e-test");
+}
+function question(){
+  const lv=PAL[S.pal],q=S.questions[S.i];
+  $("palBar").innerHTML=PAL.map((p,k)=>`<span class="${k<S.pal?"fait":k===S.pal?"encours":""}">${p}</span>`).join("");
+  $("qTitre").textContent=`Palier ${lv} · question ${S.i+1} sur ${S.questions.length}`;
+  $("qProg").style.width=(100*S.i/S.questions.length)+"%";
+  const phrase=q.t===""||q.t.startsWith("Dans");
+  $("qConsigne").textContent=phrase?(q.t||"Choisissez la phrase correcte."):"Choisissez ce qui complète correctement la phrase.";
+  $("qTexte").innerHTML=phrase?"":esc(q.t).replace("___",'<span class="trou" aria-label="trou"></span>');
+  $("qTexte").hidden=phrase;
+  const opts=shuffle(q.o).concat(["Je ne sais pas"]);
+  $("qChoix").innerHTML=opts.map((o,k)=>`<button type="button" aria-pressed="false" class="${k===opts.length-1?"nsp":""}"${k===opts.length-1?"":LANGUE.attr(o)} data-v="${esc(o)}">${esc(o)}</button>`).join("");
+  S.choix=null;$("qValider").disabled=true;
+  const first=$("qChoix").querySelector("button");if(first&&S.i>0)first.focus({preventScroll:true});
+}
+$("qChoix").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  $("qChoix").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));S.choix=b.dataset.v;$("qValider").disabled=false});
+$("qValider").onclick=()=>{
+  if(S.choix===null)return;
+  const q=S.questions[S.i];
+  S.reponses.push({id:q.id,palier:PAL[S.pal],m:q.m,t:q.t,bonne:q.o[0],choix:S.choix,ok:S.choix===q.o[0],e:q.e});
+  S.i++;
+  if(S.i<S.questions.length){question();return}
+  finPalier();
+};
+function scorePalier(lv){const r=S.reponses.filter(x=>x.palier===lv);return{ok:r.filter(x=>x.ok).length,total:r.length}}
+function finPalier(){
+  const lv=PAL[S.pal],sc=scorePalier(lv);
+  if(sc.ok>=SEUIL&&S.pal<PAL.length-1){
+    $("pTitre").textContent=`Palier ${lv} terminé`;
+    $("pTexte").textContent=`Bravo, vous passez au palier ${PAL[S.pal+1]}. Les questions vont devenir plus difficiles : prenez votre temps et n'hésitez pas à répondre « Je ne sais pas ».`;
+    S.pal++;ecran("e-pause");$("pSuite").onclick=debutPalier;return;
+  }
+  terminer();
+}
+
+/* Calcul du résultat */
+function terminer(){
+  const paliers={};PAL.forEach(p=>{const s=scorePalier(p);if(s.total)paliers[p]=s});
+  let atteint=null,encours=null;
+  for(const p of PAL){const s=paliers[p];if(!s)break;if(s.ok>=SEUIL)atteint=p;else{if(s.ok>=ENCOURS)encours=p;break}}
+  let niveau,phrase;
+  if(!atteint){niveau=encours?"A1 en cours":"A1 non atteint";
+    phrase=encours?"Le palier A1 est presque réussi : quelques points de base sont encore à fixer.":"Les bases du niveau A1 sont à reprendre : c'est le bon point de départ."}
+  else{niveau=atteint+(encours?"+":"");
+    phrase=`Le palier ${atteint} est réussi`+(encours?`, et le palier ${encours} est en cours d'acquisition.`:atteint==="C1"?" : c'est le palier le plus haut de ce test.":".")}
+  const mk={};
+  S.reponses.forEach(r=>{const m=mk[r.m]||(mk[r.m]={ok:0,total:0,niveaux:[],echecs:[]});m.total++;if(r.ok)m.ok++;else if(!m.echecs.includes(r.palier))m.echecs.push(r.palier);if(!m.niveaux.includes(r.palier))m.niveaux.push(r.palier)});
+  Object.values(mk).forEach(m=>{m.statut=m.ok===m.total?"acquis":m.ok*2>=m.total?"consolider":"travailler"});
+  const res={v:1,date:new Date().toISOString(),niveau,phrase,palierAtteint:atteint,palierEnCours:encours,paliers,autoEval:S.auto,marqueurs:mk,
+    reponses:S.reponses.map(r=>({id:r.id,palier:r.palier,m:r.m,t:r.t,bonne:r.bonne,choix:r.choix,ok:r.ok,e:r.e}))};
+  const ok=ecrire(res);
+  /* Questions déjà vues par ce profil : on les évite au prochain passage (une case dont toutes les versions ont été vues repart de zéro) */
+  if(window.STOCK){const vus=new Set(STOCK.get("ga-vus")||[]);S.reponses.forEach(r=>vus.add(r.id));
+    D.paliers.forEach(lv=>D.P[lv].forEach(cases=>{if(cases.every(x=>vus.has(x.id)))cases.forEach(x=>{if(!S.reponses.some(r=>r.id===x.id))vus.delete(x.id)})}));
+    STOCK.set("ga-vus",[...vus])}
+  resultats(res,ok);
+}
+
+/* Affichage du résultat */
+function badge(st){return{acquis:'<span class="st st-acquis">Acquis</span>',consolider:'<span class="st st-consolider">À consolider</span>',travailler:'<span class="st st-travailler">À travailler</span>'}[st]||'<span class="st st-non">Non évalué</span>'}
+function resultats(r,sauve){
+  const pr=window.STOCK&&STOCK.profils?STOCK.profils.actif():null;
+  $("rDate").textContent=(pr?"Profil « "+pr.pseudo+" » · ":"")+"Test passé le "+new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  $("rNiveau").textContent=r.niveau;
+  $("rPhrase").textContent=r.phrase||"";
+  {const a=r.palierAtteint?PAL.indexOf(r.palierAtteint):-1,t=Math.min(PAL.length-1,a+1);let best=a;{const m=window.STOCK?STOCK.get("ga-progression"):null;if(m&&typeof m.meilleur==="number")best=Math.max(best,m.meilleur)}
+   const tt=Math.min(PAL.length-1,best+1);$("rPhrase").insertAdjacentHTML("beforeend",` <b>Leçons, exercices et règles ouverts jusqu'au niveau ${PAL[tt]}.</b>`+(tt>t?` (votre meilleur résultat précédent est conservé)`:"")+(tt<PAL.length-1?` Le niveau ${PAL[tt+1]} et au-delà se débloqueront quand vous repasserez le test avec un meilleur résultat.`:""));}
+  const ia=PAL.indexOf(r.autoEval),it=r.palierAtteint?PAL.indexOf(r.palierAtteint):-1;
+  $("rAuto").innerHTML=!r.autoEval?"":"Votre auto-évaluation : <b>"+r.autoEval+"</b>. "+(ia===it?"Elle correspond au résultat du test.":ia>it?"Vous vous situez un peu plus haut que le test : la leçon et les exercices des marqueurs ci-dessous aideront à faire le point.":"Vous vous situez plus bas que le test : vous en savez sans doute plus que vous ne le pensez.");
+  $("rPaliers").innerHTML="<tr><th>Palier</th><th>Bonnes réponses</th></tr>"+PAL.map(p=>{const s=r.paliers[p];
+    return `<tr><td><b>${p}</b></td><td>${s?`<span class="barre"><i style="width:${100*s.ok/s.total}%"></i></span>${s.ok} / ${s.total} ${s.ok>=SEUIL?"· réussi":s.ok>=ENCOURS?"· en cours":"· non réussi"}`:'<span class="note">non passé</span>'}</td></tr>`}).join("");
+  const ordre=Object.keys(DOM);
+  const codes=(window.APP?APP.lecons.map(l=>l.code):Object.keys(r.marqueurs));
+  const prio=Object.entries(r.marqueurs).filter(([c,m])=>m.statut!=="acquis")
+    .sort((a,b)=>(a[1].statut===b[1].statut?0:a[1].statut==="travailler"?-1:1)||PAL.indexOf(a[1].echecs[0])-PAL.indexOf(b[1].echecs[0]));
+  $("rPrio").innerHTML=prio.length?prio.slice(0,6).map(([c,m])=>{const l=lecon(c);return `<li><b>${c}</b> ${esc(nomMk(c))} ${badge(m.statut)}<br><span class="note">${l?`<a href="${esc(l.href)}">Leçon</a> · `:""}<a href="marqueurs.html#${c}">Travailler le marqueur</a> · <a href="atelier.html#${c}">Exercices</a></span></li>`}).join(""):"<li>Aucun marqueur en difficulté sur les paliers passés. Continuez avec les leçons du niveau suivant.</li>";
+  $("rMarqueurs").innerHTML=ordre.map(d=>{const cs=codes.filter(c=>c[0]===d);if(!cs.length)return"";
+    return `<h4>${d} · ${DOM[d]}</h4><div class="tw"><table class="mk">`+cs.map(c=>{const m=r.marqueurs[c],l=lecon(c);
+      return `<tr><td>${c}</td><td>${l?`<a href="${esc(l.href)}">${esc(nomMk(c))}</a>`:esc(nomMk(c))}</td><td>${m?m.ok+" / "+m.total:""}</td><td>${badge(m&&m.statut)}</td></tr>`}).join("")+"</table></div>"}).join("");
+  $("rRevue").innerHTML=(r.reponses||[]).filter(x=>!x.ok).map((x,k)=>`<div class="item"><div class="q"><span class="n">${x.palier}</span><b>${x.m}</b> · ${x.t&&!x.t.startsWith("Dans")?`<span${LANGUE.attr(x.t)}>${esc(x.t)}</span>`:"Choisir la phrase correcte"}</div><div>${x.ok?'<span class="ok">Juste</span>':'<span class="bad">'+(x.choix==="Je ne sais pas"?"Je ne sais pas":"Faux")+'</span>'} Bonne réponse : <i${LANGUE.attr(x.bonne)}>${esc(x.bonne)}</i>${!x.ok&&x.choix!=="Je ne sais pas"?` (votre réponse : <i${LANGUE.attr(x.choix)}>${esc(x.choix)}</i>)`:""}</div><div class="fb">${esc(x.e)}</div></div>`).join("")||(r.reponses&&r.reponses.length?'<p class="note">Aucune erreur : rien à revoir.</p>':'<p class="note">Détail des réponses non disponible.</p>');
+  $("rSauve").textContent=sauve===false?"Votre navigateur n'a pas permis d'enregistrer ce résultat durablement : imprimez-le ou enregistrez-le en PDF pour le garder.":"Ce résultat est enregistré dans ce navigateur. Il servira de point de départ à votre progression dans les leçons.";
+  ecran("e-res");
+}
+$("rRefaire").onclick=()=>{nouveau();$("autoForm").reset();$("goTest").disabled=true;ecran("e-auto")};
+
+/* Accès pour les autres pages (future progression) */
+window.DIAGNOSTIC={lire};
+accueil();
+})();

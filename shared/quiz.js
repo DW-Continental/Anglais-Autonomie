@@ -1,7 +1,8 @@
 /* Questions d'auto-vérification réutilisables.
    Dans une page : <div class="quiz" data-q="nom"></div> et window.QUIZ = { nom: [[question, [options], bonne réponse, explication], ...] } */
 (function () {
-  var shuf = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
+  /* Mélange de Fisher-Yates : chaque ordre a la même probabilité (contrairement à sort + Math.random). */
+  var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   function build(box, list) {
     box._list = list;
@@ -26,7 +27,10 @@
     }
     if (e.target.closest(".rst")) build(q, q._list);
   });
-  window.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".quiz[data-q]").forEach(function (q) { var l = (window.QUIZ || {})[q.dataset.q]; if (l) build(q, l); });
-  });
+  /* Construit les questionnaires présents dans racine (toute la page par défaut) ;
+     appelé aussi après le chargement d'un contenu (fiches de marqueurs). */
+  window.QUIZ_RENDRE = function (racine) {
+    (racine || document).querySelectorAll(".quiz[data-q]").forEach(function (q) { var l = (window.QUIZ || {})[q.dataset.q]; if (l && !q._list) build(q, l); });
+  };
+  window.addEventListener("DOMContentLoaded", function () { window.QUIZ_RENDRE(); });
 })();

@@ -11,12 +11,16 @@ Usage (depuis la racine du dépôt) :
   python3 sources-test/build_lecons.py --extraire   # migration initiale : leçons -> sources
   python3 sources-test/build_lecons.py              # sources -> leçons, puis sw.js
   python3 sources-test/build_lecons.py --verifier   # échoue si un fichier généré n'est pas à jour
+Les deux derniers lancent aussi les contrôles de cohérence du contenu (voir coherence.py).
 """
 import glob
 import hashlib
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coherence  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GABARIT = os.path.join(RACINE, "sources-lecons", "template.html")
@@ -133,6 +137,12 @@ def main():
     cibles = dict(lecons)
     cibles[SW] = sw
     perimes = [c for c, t in cibles.items() if not os.path.exists(c) or lire(c) != t]
+    erreurs = coherence.controler(RACINE)
+    if erreurs:
+        print(f"Contenu incohérent ({len(erreurs)} problème(s)) :")
+        for e in erreurs:
+            print("  -", e)
+        sys.exit(1)
     if "--verifier" in args:
         if perimes:
             print("Fichiers générés pas à jour (lancer : python3 sources-test/build_lecons.py) :")
