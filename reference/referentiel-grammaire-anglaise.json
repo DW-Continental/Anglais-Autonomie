@@ -5,7 +5,7 @@
   "version_note": "Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.",
   "source_application": "https://dw-continental.github.io/Anglais-Autonomie/",
   "depot": "https://github.com/DW-Continental/Anglais-Autonomie",
-  "pages_au_commit": "3bf15bc 2026-12-13",
+  "pages_au_commit": "00d75c3 2026-12-13",
   "url_markdown": "https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md",
   "url_json": "https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json",
   "objet": "Ce fichier rassemble en un seul endroit tout ce qui définit l'application « Grammaire anglaise · Parcours » sur le plan grammatical et pédagogique : le cadre théorique et les choix tranchés entre les ouvrages, la terminologie française et anglaise, les notations, le système des 34 marqueurs d'erreur répartis en 7 domaines, la convention d'annotation des copies, le rattachement aux niveaux du CECRL, les règles complètes de chaque marqueur et les formats des contenus. Il est autonome : on peut le fournir à une autre application, à un agent ou à une personne sans fournir l'application elle-même. Tout contenu produit pour enrichir l'application doit employer ces termes, ces codes et ces niveaux, et respecter ces positions.",
