@@ -1,0 +1,42 @@
+[
+{
+"id": "g296-6786bf",
+"niveau": "B2",
+"phrase": "“If I had known you thought of engaging a reader, I would have asked you to engage my nephew.”",
+"cible": [
+"If I had known",
+"I would have asked"
+],
+"titre": "The Cash Boy",
+"auteur": "Horatio Alger Jr.",
+"gutenberg": 296,
+"deces": "1899",
+"note": "Hypothèse irréelle dans le passé : if + had + participe passé, puis would have + participe passé."
+},
+{
+"id": "g3795-e9b483",
+"niveau": "B2",
+"phrase": "\"Ben Brown, I'll never forget what you've done for Celia this day, or say 'bow-legs' again as long as I live.\"",
+"cible": [
+"as long as"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Autres expressions de l'hypothèse"
+},
+{
+"id": "g3795-aa850c",
+"niveau": "C1",
+"phrase": "Like most boys, he hated work, unless it was of a sort which just suited him; then he could toil like a beaver and never tire.",
+"cible": [
+"unless"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Autres expressions de l'hypothèse"
+}
+]

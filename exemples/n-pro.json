@@ -1,0 +1,28 @@
+[
+{
+"id": "g296-764769",
+"niveau": "A2",
+"phrase": "Use them for Grace and yourself.",
+"cible": [
+"yourself"
+],
+"titre": "The Cash Boy",
+"auteur": "Horatio Alger Jr.",
+"gutenberg": 296,
+"deces": "1899",
+"note": "Pronom réfléchi"
+},
+{
+"id": "g3795-3fffa3",
+"niveau": "A2",
+"phrase": "\"I'll promise fast enough if you won't tell anyone about this,\" answered Sam, surveying himself and his surroundings with great disgust.",
+"cible": [
+"himself"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Pronom réfléchi"
+}
+]

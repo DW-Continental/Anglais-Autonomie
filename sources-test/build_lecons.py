@@ -12,23 +12,29 @@ Usage (depuis la racine du dépôt) :
   python3 sources-test/build_lecons.py              # sources -> leçons, puis sw.js
   python3 sources-test/build_lecons.py --verifier   # échoue si un fichier généré n'est pas à jour
 Les deux derniers lancent aussi les contrôles de cohérence du contenu (voir coherence.py).
+
+Le build publie aussi la banque d'exemples : les phrases « valide » de sources-exemples/exemples.csv
+deviennent exemples/<marqueur>.json (une liste par marqueur) et exemples/index.json (le compte).
 """
 import glob
 import hashlib
+import json
 import os
 import re
 import sys
 
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RACINE, "sources-exemples"))
+import banque  # noqa: E402
 import coherence  # noqa: E402
 
-RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GABARIT = os.path.join(RACINE, "sources-lecons", "template.html")
 CONTENUS = os.path.join(RACINE, "sources-lecons", "contenus")
 SW = os.path.join(RACINE, "sw.js")
 
 # Ce qui n'est pas servi aux élèves : jamais mis en cache par le service worker.
-EXCLUS_DOSSIERS = {".git", ".github", "sources-test", "sources-lecons", "reference"}
+EXCLUS_DOSSIERS = {".git", ".github", "sources-test", "sources-lecons", "sources-exemples", "reference"}
 EXCLUS_FICHIERS = {"sw.js", ".nojekyll", ".gitignore"}
 EXCLUS_EXTENSIONS = (".py", ".md", ".txt", ".yml")
 
@@ -101,30 +107,42 @@ def generer_lecons():
     return sorties
 
 
-def fichiers_servis():
+def generer_exemples():
+    """Retourne {chemin: json} pour la banque d'exemples publiée (voir sources-exemples/banque.py)."""
+    try:
+        codes = [c for c, _ in coherence._registre(lire(os.path.join(RACINE, "shared", "registre.js")))]
+    except coherence.Introuvable as e:
+        raise SystemExit(str(e))
+    lignes = banque.lire(os.path.join(RACINE, "sources-exemples", "exemples.csv"))
+    return {os.path.join(RACINE, *rel.split("/")): txt for rel, txt in banque.publier(lignes, codes).items()}
+
+
+def fichiers_servis(generes=()):
     """Tous les fichiers publiés, hors outils de développement (chemins relatifs, triés)."""
-    res = []
+    res = set()
     for dossier, sous, fichiers in os.walk(RACINE):
         sous[:] = sorted(d for d in sous if d not in EXCLUS_DOSSIERS and not d.startswith("."))
         for f in fichiers:
             rel = os.path.relpath(os.path.join(dossier, f), RACINE).replace(os.sep, "/")
             if rel not in EXCLUS_FICHIERS and not f.startswith(".") and not f.endswith(EXCLUS_EXTENSIONS):
-                res.append(rel)
+                res.add(rel)
+    # Fichiers qui vont être créés par ce build (nouvel exemples/*.json) : déjà dans la liste.
+    res.update(os.path.relpath(c, RACINE).replace(os.sep, "/") for c in generes)
     return sorted(res)
 
 
-def generer_sw(lecons):
+def generer_sw(generes):
     """Met à jour VERSION et FICHIERS dans sw.js.
 
     La version est une empreinte du contenu publié (et non un horodatage) :
     elle ne change que si un fichier change vraiment, ce qui évite de faire
     retélécharger toute l'application aux élèves à chaque build.
     """
-    fichiers = fichiers_servis()
+    fichiers = fichiers_servis(generes)
     h = hashlib.sha256()
     for rel in fichiers:
         chemin = os.path.join(RACINE, rel)
-        contenu = lecons[chemin].encode("utf-8") if chemin in lecons else open(chemin, "rb").read()
+        contenu = generes[chemin].encode("utf-8") if chemin in generes else open(chemin, "rb").read()
         h.update(rel.encode() + b"\0" + contenu + b"\0")
     version = "gp-" + h.hexdigest()[:10]
     sw = lire(SW)
@@ -141,8 +159,9 @@ def main():
     if "--extraire" in args:
         extraire()
     lecons = generer_lecons()
-    sw, version, nb = generer_sw(lecons)
-    cibles = dict(lecons)
+    exemples = generer_exemples()
+    sw, version, nb = generer_sw({**lecons, **exemples})
+    cibles = {**lecons, **exemples}
     cibles[SW] = sw
     perimes = [c for c, t in cibles.items() if not os.path.exists(c) or lire(c) != t]
     # Contrôle sur les pages telles qu'elles vont être écrites (et non sur les anciennes versions du disque) ;
@@ -159,11 +178,14 @@ def main():
             for c in perimes:
                 print("  -", os.path.relpath(c, RACINE))
             sys.exit(1)
-        print(f"OK : {len(lecons)} leçons et sw.js à jour ({version}, {nb} fichiers en cache).")
+        print(f"OK : {len(lecons)} leçons, banque d'exemples et sw.js à jour ({version}, {nb} fichiers en cache).")
         return
+    os.makedirs(os.path.join(RACINE, "exemples"), exist_ok=True)
     for c in perimes:
         ecrire(c, cibles[c])
-    print(f"{len(lecons)} leçons générées, {len(perimes)} fichier(s) modifié(s). sw.js : {version}, {nb} fichiers en cache.")
+    publies = sum(len(json.loads(t)) for c, t in exemples.items() if not c.endswith("index.json"))
+    print(f"{len(lecons)} leçons générées, {publies} exemple(s) publié(s), {len(perimes)} fichier(s) modifié(s). "
+          f"sw.js : {version}, {nb} fichiers en cache.")
 
 
 if __name__ == "__main__":

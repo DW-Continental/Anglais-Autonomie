@@ -141,5 +141,94 @@ class Lecture(Base):
         self.assertErreur("regles.html : pas de règle V-T")
 
 
+class Exemples(Base):
+    CSV = "sources-exemples/exemples.csv"
+    ENTETE = "id;code;niveau;statut;phrase;cible;gutenberg;titre;auteur;deces;note\n"
+
+    def banque(self, *lignes):
+        self.ecrire(self.CSV, self.ENTETE + "".join(l + "\n" for l in lignes))
+
+    def test_valide_publie_candidat_non(self):
+        self.banque("a1;C-COND;B2;valide;If I had known, I would have come.;If I had known … I would have come;296;T;A;1899;",
+                    "a2;C-COND;B1;candidat;If I were you, I would stay.;If I were;296;T;A;1899;")
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        publies = json.loads(self.lire("exemples/c-cond.json"))
+        self.assertEqual([e["id"] for e in publies], ["a1"])
+        self.assertEqual(publies[0]["cible"], ["If I had known", "I would have come"])
+        self.assertEqual(json.loads(self.lire("exemples/index.json"))["C-COND"], 1)
+        self.assertIn('"exemples/c-cond.json"', self.lire("sw.js"))
+
+    def test_csv_modifie_sans_build_detecte(self):
+        self.banque("a1;C-COND;B2;valide;If I had known, I would have come.;If I had known;296;T;A;1899;")
+        self.assertNotEqual(self.build("--verifier").returncode, 0)
+
+    def test_cible_absente(self):
+        self.banque("a1;V-ASP;B1;valide;She was reading a book.;is reading;1;T;A;;")
+        self.assertErreur("ligne 2 : la cible « is reading » ne figure pas")
+
+    def test_marqueur_niveau_statut_id(self):
+        self.banque("a1;V-XX;B1;valide;She was reading a book.;was reading;1;T;A;;",
+                    "a1;V-ASP;B3;publie;She was reading a book.;was reading;1;T;A;;")
+        self.assertErreur("ligne 2 : marqueur « V-XX » inconnu")
+        self.assertErreur("ligne 3 : id a1 en double")
+        self.assertErreur("ligne 3 : statut « publie »")
+
+    def test_rejete_non_controle(self):
+        self.banque("a1;V-XX;;rejete;Phrase quelconque.;absente;;;;;")
+        self.assertEqual(self.erreurs(), [])
+
+    def test_csv_enregistre_par_excel(self):
+        # Excel en français : Windows-1252, séparateur « ; », fins de ligne CRLF.
+        texte = (self.ENTETE + "a1;V-ASP;B1;valide;She was reading a book.;was reading;1;T;A;;Be + ing à l'écrit\n")
+        with open(self.chemin(self.CSV), "wb") as f:
+            f.write(texte.replace("\n", "\r\n").encode("cp1252"))
+        self.assertEqual(self.erreurs(), [])
+        self.assertEqual(self.build().returncode, 0)
+        self.assertEqual(json.loads(self.lire("exemples/v-asp.json"))[0]["note"], "Be + ing à l'écrit")
+
+
+class Extraction(Base):
+    """Le script d'extraction, sur un petit corpus factice."""
+    LIVRE = ("*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\n\nCHAPTER I\n\n"
+             "If I had known the truth, I would have told you everything at once. "
+             "Thou art a villain, and if thou had come I would have known thee well.\n\n"
+             "He was sitting by the fire when the old doctor came into the room.\n\n"
+             "*** END OF THE PROJECT GUTENBERG EBOOK TEST ***\n")
+
+    def corpus(self):
+        base = os.path.join(self.tmp, "Repository", "Gutenberg classiques anglais")
+        os.makedirs(os.path.join(base, "Doe John"))
+        with open(os.path.join(base, "Doe John", "1 - Doe - Test.txt"), "w", encoding="utf-8") as f:
+            f.write(self.LIVRE)
+        with open(os.path.join(base, "Inventaire Gutenberg classiques anglais.csv"), "w", encoding="utf-8-sig") as f:
+            f.write("N° Gutenberg;Titre;Auteur(s);Décès du dernier auteur;Étagères;Mis en ligne;Statut;Archive;Dossier;Fichier\n"
+                    "1;Test Book;Doe, John, 1800-1880;1880;;;retenu;x.zip;Doe John;1 - Doe - Test.txt\n")
+        return os.path.dirname(base)
+
+    def extraire(self, *args):
+        return subprocess.run([sys.executable, self.chemin("sources-exemples/extraire_exemples.py"), *args],
+                              capture_output=True, text=True, cwd=self.depot)
+
+    def test_candidats_ajoutes_puis_pas_de_doublon(self):
+        self.ecrire("sources-exemples/exemples.csv", Exemples.ENTETE)
+        r = self.extraire("--corpus", self.corpus(), "--marqueur", "C-COND", "V-ASP", "--nombre", "5")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        sys.path.insert(0, self.chemin("sources-exemples"))
+        import banque
+        lignes = banque.lire(self.chemin("sources-exemples/exemples.csv"))
+        self.assertEqual(sorted(l["code"] for l in lignes), ["C-COND", "V-ASP"])
+        self.assertTrue(all(l["statut"] == "candidat" and l["auteur"] == "John Doe" for l in lignes))
+        self.assertFalse(any("Thou" in l["phrase"] for l in lignes))  # forme ancienne écartée
+        self.assertEqual(self.erreurs(), [])
+        self.extraire("--marqueur", "C-COND", "V-ASP")  # corpus retenu ; rien de nouveau à trouver
+        self.assertEqual(len(banque.lire(self.chemin("sources-exemples/exemples.csv"))), 2)
+
+    def test_motifs_valides(self):
+        r = self.extraire("--liste")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("C-COND", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
