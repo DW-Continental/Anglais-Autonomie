@@ -28,7 +28,7 @@ CONTENUS = os.path.join(RACINE, "sources-lecons", "contenus")
 SW = os.path.join(RACINE, "sw.js")
 
 # Ce qui n'est pas servi aux élèves : jamais mis en cache par le service worker.
-EXCLUS_DOSSIERS = {".git", ".github", "sources-test", "sources-lecons"}
+EXCLUS_DOSSIERS = {".git", ".github", "sources-test", "sources-lecons", "reference"}
 EXCLUS_FICHIERS = {"sw.js", ".nojekyll", ".gitignore"}
 EXCLUS_EXTENSIONS = (".py", ".md", ".txt", ".yml")
 
