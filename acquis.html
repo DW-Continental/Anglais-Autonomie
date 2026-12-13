@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vérifier mes acquis</title>
 <meta name="claude:search" content="Questions d'auto-vérification corrigées sur les bases de la grammaire anglaise, partie par partie, et bilan aléatoire de dix questions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#b02e17;--on-acc:#fff;--ok:#1d6b3a;--bad:#b42318}
 @media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a}}
@@ -142,10 +140,10 @@ footer{max-width:860px;margin:0 auto 40px;padding:0 18px;color:var(--mute);font-
 <footer>Questions construites à partir des mêmes sources que les Bases (voir la <a href="bibliographie.html">bibliographie</a>).</footer>
 <script>
 {
-const Q={};for(const k in window.QA)Q[k]=window.QA[k].map(x=>[x[0],[x[1]].concat(x[2]),x[1],x[3]]);
+const Q=window.QA||{};
 const N=6;
 const all=Object.keys(Q).flatMap(k=>Q[k]);
-const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}; /* Fisher-Yates */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function build(box,list){
  box.innerHTML=`<h3>${box.dataset.s=="bilan"?"Questions":"Série "+(((box._serie)||0)+1)}</h3>`+list.map((x,i)=>`<div class="item" data-i="${i}"><div class="q"><span class="n">${i+1}.</span><span${LANGUE.attr(x[0])}>${x[0]}</span></div><div class="opts">${shuf(x[1]).map(o=>`<button type="button"${LANGUE.attr(o)} data-v="${esc(o)}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("")+`<div class="bar"><button type="button" class="chk">Vérifier</button><button type="button" class="ghost rst">Recommencer</button><span class="score" aria-live="polite"></span></div>`;

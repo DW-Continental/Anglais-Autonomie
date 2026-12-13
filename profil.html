@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon profil</title>
 <meta name="claude:search" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic et ses déblocages.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/style.css">
 <style>
 [hidden]{display:none!important}
@@ -22,6 +20,9 @@
 .petit{font-size:14px;min-height:36px;padding:0 12px}
 button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 .note{font-size:15px;color:var(--mute)}
+.sauvegarde .bar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.sauvegarde textarea{font:inherit;font-size:14px;width:100%;min-height:5em;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.sauvegarde label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 </style>
 <script src="shared/registre.js"></script>
 <script src="shared/nav.js" defer></script>
@@ -56,6 +57,18 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <button type="submit">Créer et utiliser</button>
 </form>
 <p class="msg" id="msg" role="status"></p>
+<section class="sauvegarde" aria-labelledby="titreSauv">
+<h3 id="titreSauv">Sauvegarder ou changer d'appareil</h3>
+<p class="note">Votre progression n'est gardée que dans ce navigateur. Elle peut disparaître si l'on efface les données du navigateur, ou, sur iPhone, après quelques jours sans visite si l'application n'est pas installée sur l'écran d'accueil. Gardez une sauvegarde, et reprenez-la ici sur un autre appareil.</p>
+<div id="exporter" hidden>
+<div class="bar"><button type="button" id="telecharger">Télécharger ma sauvegarde</button><button type="button" class="ghost" id="copier">Copier mon code de sauvegarde</button></div>
+</div>
+<label for="fichier">Reprendre une sauvegarde : choisir le fichier…</label>
+<input type="file" id="fichier" accept=".json,application/json">
+<label for="code">… ou coller le code de sauvegarde</label>
+<textarea id="code" spellcheck="false" autocomplete="off"></textarea>
+<div class="bar"><button type="button" class="ghost" id="importer">Reprendre ce code</button></div>
+</section>
 <details><summary><b>Ce qui est enregistré</b></summary>
 <p class="note">Seulement le pseudo, la date de création, le résultat du test diagnostic, le niveau débloqué et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat.</p>
 </details>
@@ -73,7 +86,7 @@ function rendre(){
   $("titreActif").textContent=a?"Bonjour "+a.pseudo:"Qui êtes-vous ?";
   const d=a?STOCK.get("ga-diagnostic"):null;
   $("etatActif").textContent=a?(d?"Dernier test : niveau "+d.niveau+", le "+new Date(d.date).toLocaleDateString("fr-FR")+".":"Vous n'avez pas encore passé le test diagnostic : il débloque les leçons de votre niveau."):"Choisissez votre profil dans la liste, ou créez-le s'il n'existe pas encore.";
-  $("actionsActif").hidden=!a;
+  $("actionsActif").hidden=!a;$("exporter").hidden=!a;
   $("lienTest").textContent=d?"Repasser le test diagnostic":"Passer le test diagnostic";
   $("vide").hidden=l.length>0;
   const ul=$("liste");ul.textContent="";
@@ -97,6 +110,27 @@ $("form").addEventListener("submit",e=>{e.preventDefault();const v=$("pseudo").v
   if(r.existe){$("msg").textContent="Ce pseudo existe déjà : il est maintenant choisi."}
   location.reload()});
 $("quitter").onclick=()=>{P.quitter();location.reload()};
+/* Sauvegarde : fichier JSON, ou le même contenu en code texte (« GA1. » + base64) à coller ailleurs */
+const versCode=o=>"GA1."+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+const depuisTexte=t=>{t=String(t||"").trim();
+  try{if(t.startsWith("GA1."))return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(4).replace(/\s+/g,"")),c=>c.charCodeAt(0))));return JSON.parse(t)}catch(e){return null}};
+function reprendre(texte){
+  const r=P.importer(depuisTexte(texte));
+  if(!r){$("msg").textContent="Cette sauvegarde n'est pas lisible : vérifiez que le code est complet, ou choisissez le bon fichier.";return}
+  P.choisir(r.id);
+  $("msg").textContent=(r.fusion?"Sauvegarde ajoutée au profil « ":"Profil « ")+r.pseudo+(r.fusion?" » (le meilleur résultat est gardé).":" » repris et choisi.");
+  $("code").value="";$("fichier").value="";rendre();
+}
+$("telecharger").onclick=()=>{const a=P.actif();if(!a)return;const sv=P.exporter(a.id);
+  const url=URL.createObjectURL(new Blob([JSON.stringify(sv,null,1)],{type:"application/json"}));
+  const l=document.createElement("a");l.href=url;l.download="grammaire-"+a.pseudo.replace(/[^\w-]+/g,"_")+"-"+sv.exporteLe.slice(0,10)+".json";
+  document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $("msg").textContent="Sauvegarde téléchargée. Gardez le fichier (clé USB, ENT, courriel à vous-même).";};
+$("copier").onclick=()=>{const a=P.actif();if(!a)return;const c=versCode(P.exporter(a.id));
+  const fini=ok=>{$("msg").textContent=ok?"Code copié : collez-le dans un message à vous-même ou dans un document.":"Copie impossible ici : le code est affiché dans la zone ci-dessous, sélectionnez-le et copiez-le.";if(!ok)$("code").value=c};
+  if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>fini(true),()=>fini(false));else fini(false)};
+$("importer").onclick=()=>reprendre($("code").value);
+$("fichier").onchange=()=>{const f=$("fichier").files[0];if(f)f.text().then(reprendre)};
 STOCK.surChange(rendre);
 rendre();
 })();

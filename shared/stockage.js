@@ -7,7 +7,8 @@
    - Lieux de stockage : le navigateur (localStorage), à défaut le nom de l'onglet (window.name), et,
      dans l'application en ligne sur claude.ai, un espace privé par compte (capacité db).
    STOCK.get(cle) / STOCK.set(cle, valeur) lisent et écrivent dans le profil actif.
-   STOCK.profils : liste(), actif(), choisir(id), creer(pseudo), renommer(id, pseudo), supprimer(id), quitter(). */
+   STOCK.profils : liste(), actif(), choisir(id), creer(pseudo), renommer(id, pseudo), supprimer(id), quitter(),
+                   exporter(id) et importer(sauvegarde) : sauvegarde d'un profil pour le garder ou le changer d'appareil. */
 (function () {
   var PAR_PROFIL = ["ga-diagnostic", "ga-progression", "ga-affichage", "ga-vus"];
   var mem = {};          /* toutes les clés « ga-… » connues */
@@ -55,6 +56,11 @@
   function date(v) { return v && (v.date || v.majLe) ? Date.parse(v.date || v.majLe) || 0 : 0; }
 
   var abonnes = [], docRef = null;
+  var FORMAT_SAUVEGARDE = "grammaire-anglaise-profil";
+
+  /* Demande au navigateur de ne pas effacer ces données de lui-même (Safari les efface sinon après
+     7 jours sans visite, si l'application n'est pas installée sur l'écran d'accueil). */
+  try { if (LS && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
   function ecrireUne(k, v) {
     if (v == null) { delete mem[k]; if (LS) { try { LS.removeItem(k); } catch (e) {} } }
     else { mem[k] = v; if (LS) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} } }
@@ -126,7 +132,30 @@
         memoNom(); sauverEnLigne();
         return true;
       },
-      quitter: function () { window.STOCK.profils.choisir(null); }
+      quitter: function () { window.STOCK.profils.choisir(null); },
+      /* Sauvegarde d'un profil : un objet JSON autonome (pseudo + données du profil). */
+      exporter: function (id) {
+        var p = profils()[id]; if (!p) return null;
+        var donnees = {};
+        PAR_PROFIL.forEach(function (k) { if (mem[k + "@" + id] != null) donnees[k] = mem[k + "@" + id]; });
+        return { format: FORMAT_SAUVEGARDE, version: 1, exporteLe: new Date().toISOString(), pseudo: p.pseudo, donnees: donnees };
+      },
+      /* Reprend une sauvegarde. Si un profil porte déjà ce pseudo, on fusionne en gardant le plus avancé :
+         le test le plus récent, le meilleur niveau atteint, toutes les questions déjà vues. */
+      importer: function (sv) {
+        if (!sv || sv.format !== FORMAT_SAUVEGARDE || typeof sv.pseudo !== "string" || !sv.donnees || typeof sv.donnees !== "object") return null;
+        var r = window.STOCK.profils.creer(sv.pseudo); if (!r) return null;
+        PAR_PROFIL.forEach(function (k) {
+          var v = sv.donnees[k], c = k + "@" + r.id, local = mem[c];
+          if (v == null) return;
+          if (local == null) ecrireUne(c, v);
+          else if (k === "ga-diagnostic") { if (date(v) > date(local)) ecrireUne(c, v); }
+          else if (k === "ga-progression") { if ((v.meilleur == null ? -1 : v.meilleur) > (local.meilleur == null ? -1 : local.meilleur)) ecrireUne(c, v); }
+          else if (k === "ga-vus" && Array.isArray(v) && Array.isArray(local)) ecrireUne(c, local.concat(v.filter(function (x) { return local.indexOf(x) < 0; })));
+        });
+        memoNom(); sauverEnLigne();
+        return { id: r.id, pseudo: profils()[r.id].pseudo, fusion: r.existe };
+      }
     },
     pret: null
   };
