@@ -1,1 +1,41 @@
-[]
+[
+{
+"id": "g296-a6e8a7",
+"niveau": "A1",
+"phrase": "“How do, aunt?” said Thomas Bradley, carelessly, as he entered the housekeeper’s room.",
+"cible": [
+"housekeeper’s room"
+],
+"titre": "The Cash Boy",
+"auteur": "Horatio Alger Jr.",
+"gutenberg": 296,
+"deces": "1899",
+"note": "Génitif en 's"
+},
+{
+"id": "g3795-2ef999",
+"niveau": "A1",
+"phrase": "\"If I can bring one lost lamb into the fold, I shall be the fitter for a shepherd's wife, by-and-by.\"",
+"cible": [
+"shepherd's wife"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Génitif en 's"
+},
+{
+"id": "g3795-0ec3ed",
+"niveau": "A2",
+"phrase": "\"Bab was always teasing me for fireworks, but I guess she has had enough for the present,\" laughed Thorny, who was gallantly escorting Bab's mother up the avenue.",
+"cible": [
+"Bab's mother"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Génitif en 's"
+}
+]

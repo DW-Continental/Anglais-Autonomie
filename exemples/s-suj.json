@@ -1,1 +1,41 @@
-[]
+[
+{
+"id": "g296-3b49d4",
+"niveau": "A1",
+"phrase": "“There is some mistake, I am sure,” he said.",
+"cible": [
+"There is some mistake"
+],
+"titre": "The Cash Boy",
+"auteur": "Horatio Alger Jr.",
+"gutenberg": 296,
+"deces": "1899",
+"note": "Sujet there"
+},
+{
+"id": "g3795-5748b5",
+"niveau": "A1",
+"phrase": "There is a tree, and such an agile boy as Ben could swing in and out easily.",
+"cible": [
+"There is a tree"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Sujet there"
+},
+{
+"id": "g3795-c1c0b0",
+"niveau": "B1",
+"phrase": "\"What shall we do now?\" asked Betty, feeling as if it would be very difficult to settle down to a quiet tea-party after such unusual excitement.",
+"cible": [
+"it would be very difficult to"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Sujet it"
+}
+]

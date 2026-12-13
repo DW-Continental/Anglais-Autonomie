@@ -1,1 +1,41 @@
-[]
+[
+{
+"id": "g296-415281",
+"niveau": "B2",
+"phrase": "You must have enjoyed visiting so many famous cities.",
+"cible": [
+"must have enjoyed"
+],
+"titre": "The Cash Boy",
+"auteur": "Horatio Alger Jr.",
+"gutenberg": 296,
+"deces": "1899",
+"note": "Must have + participe passé : une déduction sur le passé."
+},
+{
+"id": "g296-f346af",
+"niveau": "B2",
+"phrase": "I suppose I ought to feel a patriotic fervor about setting foot once more on my native shore, but I don’t believe in nonsense.",
+"cible": [
+"ought to"
+],
+"titre": "The Cash Boy",
+"auteur": "Horatio Alger Jr.",
+"gutenberg": 296,
+"deces": "1899",
+"note": "Modaux et équivalents"
+},
+{
+"id": "g3795-2f452c",
+"niveau": "C1",
+"phrase": "Again Ben gazed, but the field was full of early flowers; and, if a long pencil had not pointed to a dandelion close by, he would have been lost.",
+"cible": [
+"would have been"
+],
+"titre": "Under the Lilacs",
+"auteur": "Louisa May Alcott",
+"gutenberg": 3795,
+"deces": "1888",
+"note": "Modal + have + participe passé"
+}
+]
