@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version du 2026-12-13, construite à partir de l'application (dernière modification des pages : 486ff08 2026-12-12).  
+Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : 3bf15bc 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -68,7 +68,7 @@ L'application croise une grammaire énonciative (Adamczewski et Delmas), une gra
 | noyau (= tête, head) | « mot principal » sans définition | Terme des fiches ; Gardelle dit « tête ». |
 | quantifieur (some, any, every, each, all…) | « adjectif indéfini » | Terme de Gardelle et de Sitayeb, retenu par l'outil. |
 | déterminant possessif (my, your…) | hésiter entre plusieurs étiquettes sans le signaler | Gardelle dit déterminant possessif, Grellet adjectif possessif, Munro possessive pronoun determiner : l'outil signale la différence dans un encadré « Deux visions ». |
-| phrase complexe = deux groupes verbaux ou plus (les auxiliaires ne comptent pas) | « autant de verbes que de propositions » | Choix conforme à Munro et Meyer (voir Divergences). |
+| phrase complexe = deux propositions ou plus, conjuguées ou non finies ; un groupe verbal par proposition (les auxiliaires ne comptent pas à part) | « autant de verbes que de propositions » en comptant les auxiliaires | Choix conforme à Meyer et Munro (non-finite clauses), validé par l'enseignant (voir Divergences). |
 | subordonnée nominale (complétive) ; relative nominale pour what, whatever | appeler « relative » une subordonnée en that après know | Voir Divergences, « Phrase et proposition ». |
 | subjonctif « mandatif » (The doctor insisted that she take a rest) | parler d'un subjonctif anglais étendu | Le subjonctif anglais est très limité. |
 
@@ -100,7 +100,7 @@ Les grammaires ne disent pas toujours la même chose. Voici les points où elles
 
 #### Phrase et proposition
 
-1.  **Compter les propositions.** Dans « Les subordonnées », Sitayeb écrit qu’il y a « autant de verbes que de propositions » ; dans « Le conditionnel », il précise que les auxiliaires ne comptent pas. C’est la seconde version, conforme à Munro et Meyer, qui est retenue : une phrase est complexe dès qu’elle contient deux groupes verbaux ou plus.
+1.  **Compter les propositions.** Dans « Les subordonnées », Sitayeb écrit qu’il y a « autant de verbes que de propositions » ; dans « Le conditionnel », il précise que les auxiliaires ne comptent pas. C’est la seconde version, conforme à Munro et Meyer, qui est retenue : une phrase est complexe dès qu’elle contient deux groupes verbaux ou plus. Comme Meyer et Munro, l’outil compte aussi les propositions non finies (*to raise him*, *Depositing the bag*, *his voice shaking with anger*) : la grammaire scolaire française, elle, ne parle de proposition participiale que si le participe a son propre sujet.
 2.  **« La subordonnée n’est pas indispensable » (Sitayeb).** C’est faux pour les subordonnées nominales : dans *I know that Janet loves this series*, on ne peut pas supprimer la subordonnée (*\*I know*). La remarque ne vaut que pour les circonstancielles.
 3.  **« Subordonnée relative nominale » (Sitayeb).** Une subordonnée en *that* après *know* est une nominale (complétive), pas une relative. La relative nominale existe, mais pour les relatives sans antécédent en *what, whatever* (voir C-REL).
 4.  **Les prépositions** : règle logique (Grellet, Sitayeb) ou usage en partie imprévisible (Munro). Les deux visions sont présentées dans S-PREP.
@@ -204,6 +204,7 @@ Une erreur relevée dans une copie est notée par le code du marqueur qui l'expl
 - Une erreur qui relève de deux marqueurs reçoit le code principal ; le second peut être ajouté après une barre oblique (V-S/V-MOD), comme le font les corrigés de l'application (« aussi V-MOD »).
 - Dans le texte de la copie, le code suit le mot ou le groupe fautif, entre crochets : « She don't [V-S] like it. » La correction, si elle est donnée, suit une flèche.
 - Pour composer une fiche personnalisée dans l'atelier, on saisit les codes relevés suivis du nombre d'occurrences, séparés par des virgules : « N-DET 3, V-S 2, S-ORD ». La fiche commence par les erreurs les plus fréquentes et place le corrigé à la fin.
+- Rattachements décidés par l'enseignant : la subordonnée complétive se rattache à C-SUB, et aussi à S-SUJ quand *it* l'annonce (extraposition) ; toute inversion du sujet (y compris *there* + verbe + sujet réel postposé) relève de S-ORD, partie 4, plus le marqueur du point en jeu.
 
 ## 5. Niveaux du CECRL
 
@@ -213,6 +214,8 @@ Une erreur relevée dans une copie est notée par le code du marqueur qui l'expl
 - Test diagnostic : par paliers, de A1 à C1, 12 questions par palier, chaque question rattachée à un marqueur. Un palier est réussi à partir de 8 bonnes réponses sur 12 ; de 6 à 7, le niveau est « en cours d'acquisition » et le test s'arrête. Le format reprend les principes du test national Ev@lang (QCM à quatre propositions, phrases à trou contextualisées, option « Je ne sais pas », résultat sur l'échelle du CECRL, aucune note).
 - Statut d'un marqueur après le test : « acquis » si toutes ses questions sont justes, « à consolider » si au moins la moitié le sont, « à travailler » sinon.
 - Progression : sont ouverts les marqueurs et les parties de leçon dont le niveau est inférieur ou égal au niveau atteint + 1 palier. Une leçon s'ouvre dès le niveau le plus bas qu'elle couvre (une leçon « A1-B2 » s'ouvre en A1). Le meilleur niveau atteint est conservé.
+- Règles d'analyse de la phrase (section 7, Bases 4 à 6) : un seul niveau, celui où une erreur est relevée dans une copie. Les structures surtout littéraires, rhétoriques ou figées reçoivent en plus un niveau de reconnaissance, celui où l'élève doit les identifier dans un texte. « — » en production : la structure n'est jamais exigée à l'écrit ; dans une copie, elle est signalée sans être comptée comme erreur (choix de l'enseignant, 13 décembre 2026).
+- Sources des niveaux : le programme du lycée d'abord ; l'English Grammar Profile (Cambridge) quand le programme ne nomme pas le point, ou quand il le place plus bas que le niveau où les apprenants le réussissent selon l'EGP (choix de l'enseignant). Plafond : C1, comme les fiches.
 - L'auto-évaluation reprend les descripteurs « Écrire » de la grille d'auto-évaluation du CECRL (tableau ci-dessous).
 
 | Niveau | Nom | Descripteur « Écrire » (auto-évaluation) |
@@ -224,6 +227,61 @@ Une erreur relevée dans une copie est notée par le code du marqueur qui l'expl
 | C1 | Autonome | Je peux écrire un texte clair et bien structuré en développant mon point de vue, traiter un sujet complexe dans un essai ou un rapport, et adapter mon style au lecteur. |
 
 Répartition des parties de leçon par niveau : voir le « Repère CECRL » de chaque partie en section 8.
+
+### Niveaux des règles d'analyse
+
+| Point | Où dans le référentiel | Niveau (production) | Reconnaissance, si distincte | Appui |
+|---|---|---|---|---|
+| Compter les propositions, non finies comprises | Bases 6, « Simple ou complexe ? » | B1 |  | analyse |
+| Proposition infinitive | Bases 6, « Les propositions non finies » | A2 |  | EGP A2 |
+| Participiale en -ing en tête de phrase | Bases 6, « Les propositions non finies » | B2 |  | EGP B2 (programme : rien) |
+| Participiale en EN en tête de phrase | Bases 6, « Les propositions non finies » | C1 |  | EGP C1 |
+| Proposition gérondive | Bases 6, « Les propositions non finies » | B2 |  | EGP B2 (programme B1+) |
+| Proposition absolue (*his voice shaking with anger*) | Bases 6, « Les propositions non finies » | — | C1 | aucune source |
+| Ellipses : auxiliaire seul, sujet non répété, question tag | Bases 6, « Les ellipses » ; T-REP 3 | B2 |  | EGP A1-B2 ; T-REP 3 |
+| Discours direct et incise | Bases 6, « Discours direct et incise » | B1 |  | programme A2+/B1 ; EGP B1 |
+| Incise inversée (*replied the instructor*) | Bases 6, « Discours direct et incise » ; S-ORD | B2 |  | EGP B2 |
+| Extraposition (*It was fortunate that…*) | Bases 6, « Phrase clivée ou extraposition » ; S-SUJ 3 | B1 |  | EGP B1 |
+| Phrase clivée (*It was on that day that…*) | Bases 6, « Phrase clivée ou extraposition » | C1 | B2 | EGP C2, plafonné à C1 |
+| Apposition | Bases 4, « Apostrophe et apposition » | B1 |  | EGP B1 |
+| Apostrophe (vocatif) | Bases 4, « Apostrophe et apposition » | — (virgules : O-PONC, B1) | A2 | aucune source |
+| Quantifieur flottant | Bases 4, « Le quantifieur flottant » ; N-QT 4, S-ORD 2 | B2 | B1 | aucune source |
+| *make* / *let* + COD + BV | Bases 6, « Verbe de perception ou causatif + COD + BV ou -ing » ; V-NF 3 | B1 |  | programme B1+ ; EGP B1 |
+| Verbe de perception + COD + -ing | Bases 6, « Verbe de perception ou causatif + COD + BV ou -ing » ; V-NF 3 | B2 |  | EGP B2 |
+| Verbe de perception + COD + BV | Bases 6, « Verbe de perception ou causatif + COD + BV ou -ing » ; V-NF 3 | C1 |  | EGP C1 |
+| Participe adjectival ou passif Be + EN | Bases 5, « Participe adjectival ou passif Be + EN ? » | B1 |  | analyse |
+| DO emphatique | V-AUX 4 | B1 |  | programme B1 ; EGP B1 |
+| *have to*, *ought to*, *used to*, *had better*, *would rather* | V-MOD, « Compléments d'analyse » | B1 |  | programme B1+ ; EGP A2-B1 |
+| *be to*, *need* et *dare* semi-modaux | V-MOD, « Compléments d'analyse » | B2 |  | EGP B2 |
+| *could* de capacité passée | V-MOD, « Compléments d'analyse » | B2 |  | programme B2 |
+| *should* hypothétique à la 1re personne | V-MOD, « Compléments d'analyse » | — | C1 | aucune source |
+| Impératif, *let's* | Bases 6, « Impératif et let » | A2 |  | EGP A2 |
+| *let him / her / them* + BV | Bases 6, « Impératif et let » | C1 |  | EGP C1 |
+| Génitif d'un nom propre en -s | N-GEN 1 | A2 |  | EGP A2 |
+| *no* + nom | N-QT 4 | A2 |  | programme A2+ ; EGP A2 |
+| *there is no* + -ing | N-QT 4 ; Bases 6, « Nom verbal ou proposition gérondive » | — | B2 | aucune source |
+| *survey*, faux ami partiel | L-FA 2 | B1-B2 |  | L-FA 2 |
+| Condition sans *if* (*Had it been…*) | Bases 6, « Inversions littéraires » ; C-COND 4, S-ORD 4 | C1 | B2 | EGP C1 (programme B1+ / B2) |
+| Négation ou restriction en tête (*Never had…*, *nor did he*) | Bases 6, « Inversions littéraires » ; S-ORD 4 | C1 | B2 | EGP B2-C2 (programme B2) |
+| *so* + adjectif en tête, adverbe de lieu ou *there* + verbe d'apparition | Bases 6, « Inversions littéraires » ; S-ORD 4 | — | C1 | aucune source |
+| *for* = car | Bases 6, « for = car » | — (signalement L-REG) | B2 | aucune source |
+| *with* + proposition absolue, absolue sans verbe | Bases 6, « with + proposition absolue ; absolue sans verbe » | — | C1 | aucune source |
+| Nom verbal ou proposition gérondive | Bases 6, « Nom verbal ou proposition gérondive » | — | B2 | analyse |
+| Relatif Ø, conjonction Ø | Bases 6, « Relatif Ø et conjonction Ø » ; C-REL 2 | B1 | A2 | EGP A2 ; programme B2 ; C-REL 2 |
+| Participiale complément du nom | Bases 6, « Proposition participiale complément du nom » | C1 | B2 | aucune source |
+| *want / ask sb to* + BV, *for sb to* + BV | Bases 6, « Verbe + COD + to + BV ; for + sujet + to + BV » ; V-NF 1 | B1 |  | programme B1 ; EGP B1 |
+| Conjonction + forme non finie (*after leaving*) | Bases 6, « Conjonction + forme non finie ; as if / as though » | B1 |  | EGP B1 |
+| *if / when* + EN, *although* + forme non finie | Bases 6, « Conjonction + forme non finie ; as if / as though » | C1 |  | EGP C1-C2 |
+| *as if / as though* + proposition conjuguée | Bases 6, « Conjonction + forme non finie ; as if / as though » | B2 |  | EGP B1-B2 |
+| Juxtaposition et parenthèse | Bases 6, « Juxtaposition et parenthèse » | B1 |  | O-PONC 2 |
+| Forme non finie composée à l'actif (*having eaten*) | Bases 5, « Les formes non finies composées » | B2 |  | EGP B2 |
+| Forme non finie composée au passif (*having been refreshed*) | Bases 5, « Les formes non finies composées » | C1 |  | EGP C1-C2 |
+| *as* conjonction de temps ou de cause | Bases 6, « Les emplois de as » | B1 |  | EGP B1 |
+| *the same … as*, *such … as*, *regard … as* | Bases 6, « Les emplois de as » | B2 |  | EGP B2 |
+| Dialecte et langue populaire écrite | Bases 6, « Dialecte et langue populaire écrite » | — (signalement L-REG) | B2 | aucune source |
+| *but* = sauf, *but for*, *cannot but* | Bases 6, « but autre que conjonction » | — | B2 | aucune source |
+
+Les niveaux EGP viennent de la base complète (1 239 points, version publiée sur GitHub par ninja33/EGP). Présentation de l'English Grammar Profile et de ses catégories : https://englishprofile.org/?menu=english-grammar-profile
 
 ## 6. Formats des contenus
 
@@ -285,10 +343,10 @@ Une même nature peut avoir plusieurs fonctions, car la fonction dépend des aut
 
 | Phrase | Nature de *the child* | Fonction |
 |---|---|---|
-| **The child* rode a bike.* | groupe nominal | sujet |
-| *The police officer questioned *the child*.* | groupe nominal | COD |
+| ***The child** rode a bike.* | groupe nominal | sujet |
+| *The police officer questioned **the child**.* | groupe nominal | COD |
 
-De même, dans *The child is *healthy**, *healthy* est un adjectif en fonction d'attribut du sujet : il suit le verbe *is* et décrit le sujet.
+De même, dans *The child is **healthy***, *healthy* est un adjectif en fonction d'attribut du sujet : il suit le verbe *is* et décrit le sujet.
 
 > **Deux visions :** La tradition grammaticale française dit **nature** et **fonction** ; Meyer dit *form* et *function*. Munro note les deux dans ses étiquettes : *NP: Subj* veut dire « nature : groupe nominal ; fonction : sujet ». Les mots changent, l'idée reste la même.
 
@@ -327,7 +385,7 @@ On n'y ajoute presque jamais de mots. Ils servent surtout à relier et organiser
 | particule (adverbiale) | *up dans *He got up** |
 | adverbe de degré | *very dans *very dark** |
 
-**Un même mot peut changer de classe.** *a *fast* car* (adjectif) / *He runs *fast** (adverbe). *I *run** (verbe) / *a long *run** (nom). Seule la place dans la phrase permet de trancher.
+**Un même mot peut changer de classe.** *a **fast** car* (adjectif) / *He runs **fast*** (adverbe). *I **run*** (verbe) / *a long **run*** (nom). Seule la place dans la phrase permet de trancher.
 
 > **Deux visions :** Munro range *all, some, neither* parmi les *prearticles* ; Meyer range *all, every, many* parmi les *determinatives* ; Gardelle et Sitayeb parlent de **quantifieurs**. Pour *my, your*, Gardelle dit « déterminant possessif », Grellet « adjectif possessif » et Munro *possessive pronoun determiner*. C'est le même mot, rangé dans une boîte différente.
 
@@ -341,11 +399,11 @@ Les mots ne se suivent pas en vrac : ils forment des groupes, appelés aussi **s
 
 | Groupe | Noyau | Exemple |
 |---|---|---|
-| groupe nominal (GN) | nom ou pronom | *the two old telephone *directories* that we found* |
-| groupe verbal (GV) | verbe lexical | *might have *mattered** |
-| groupe adjectival | adjectif | *very *full* of hope* |
-| groupe adverbial | adverbe | *quite *slowly** |
-| groupe prépositionnel | préposition | **in* the morning* |
+| groupe nominal (GN) | nom ou pronom | *the two old telephone **directories** that we found* |
+| groupe verbal (GV) | verbe lexical | *might have **mattered*** |
+| groupe adjectival | adjectif | *very **full** of hope* |
+| groupe adverbial | adverbe | *quite **slowly*** |
+| groupe prépositionnel | préposition | ***in** the morning* |
 
 Un seul mot peut former un groupe : dans *Necessity is the mother of invention*, *necessity* est à la fois un nom et un groupe nominal.
 
@@ -368,19 +426,21 @@ EN désigne le participe passé (*written, played*) ; BV désigne la base verbal
 
 ### 4. Les fonctions dans la proposition
 
-*Repère CECRL : A2-B1*
+*Repère CECRL : A2-B1 (quantifieur flottant : B2)*
 
 Dans une proposition, chaque groupe a une fonction. Les noms sont ceux du cours de français.
 
 | Fonction | Exemple | Comment la reconnaître |
 |---|---|---|
-| sujet | **The wolf* chased the pigs.* | Le verbe s'accorde avec lui ; il passe après l'auxiliaire dans une question (*Did the wolf…?*). |
-| complément d'objet direct (COD) | *Goldilocks tasted *the porridge*.* | Il devient sujet au passif (*The porridge was tasted*). |
-| complément d'objet indirect ou second (COI, COS) | *Mary fed *the lambs* some grain.* | On peut le déplacer avec *to* ou *for* (*fed some grain to the lambs*). Attention : en anglais, il est souvent construit sans préposition. |
-| attribut du sujet | *Tom was *a thief*.* | Après un verbe d'état (*be, seem, become*), il désigne ou décrit le sujet lui-même. |
-| attribut du COD | *The wolf considered grandmother *an old fool*.* | Il décrit le COD. |
-| complément circonstanciel (CC) | **Last night* the geese started an uprising.* | Il situe (temps, lieu, manière…) ; on peut souvent le supprimer ou le déplacer. |
-| complément de la préposition | *The fox climbed over *the fence*.* | Il suit une préposition. |
+| sujet | ***The wolf** chased the pigs.* | Le verbe s'accorde avec lui ; il passe après l'auxiliaire dans une question (*Did the wolf…?*). |
+| complément d'objet direct (COD) | *Goldilocks tasted **the porridge**.* | Il devient sujet au passif (*The porridge was tasted*). |
+| complément d'objet indirect ou second (COI, COS) | *Mary fed **the lambs** some grain.* | On peut le déplacer avec *to* ou *for* (*fed some grain to the lambs*). Attention : en anglais, il est souvent construit sans préposition. |
+| attribut du sujet | *Tom was **a thief**.* | Après un verbe d'état (*be, seem, become*), il désigne ou décrit le sujet lui-même. |
+| attribut du COD | *The wolf considered grandmother **an old fool**.* | Il décrit le COD. |
+| complément circonstanciel (CC) | ***Last night** the geese started an uprising.* | Il situe (temps, lieu, manière…) ; on peut souvent le supprimer ou le déplacer. |
+| complément de la préposition | *The fox climbed over **the fence**.* | Il suit une préposition. |
+| apostrophe (vocatif) | *Let us hit him now he is down, **my beloved young friends**.* | Elle désigne la personne à qui l'on parle ; détachée par des virgules, elle n'a pas de fonction dans la proposition. |
+| apposition | ***Edward Waverley**, **the hero of the following pages**, was…* | Un groupe nominal qui renomme le groupe nominal voisin, avec ou sans virgules (*his enemy the corporal*). |
 
 #### Le verbe décide de la construction
 
@@ -391,16 +451,25 @@ Dans une proposition, chaque groupe a une fonction. Les noms sont ceux du cours 
 | verbe d'état (attributif) | \+ attribut du sujet | *The troll seemed ugly.* |
 | à double complément (type *give*) | \+ COI/COS + COD | *The man gave the little pig a bunch of straw.* |
 | à attribut du COD (type *consider*) | \+ COD + attribut du COD | *Little pigs consider wolves dangerous.* |
+| de perception ou causatif (type *see, hear, make, let, have*) | \+ COD + proposition non finie en BV ou -ing, attribut du COD | *Frank saw them coming. The thought made me turn cold.* |
+| d'influence (type *ask, tell, persuade, compel, allow*) | \+ COD + proposition non finie en to + BV, attribut du COD | *This compelled them to hoist sail.* |
+| de volonté ou de sentiment (type *want, wish, like, hate, expect*) | \+ proposition infinitive COD (sujet + to + BV) | *I want you to come.* |
 
 Seuls les verbes qui ont un COD peuvent passer au passif. C'est pourquoi *\*He was died* est impossible.
 
+Les trois dernières lignes du tableau sont détaillées en 6, « Les propositions non finies ». Le passif les sépare : après un verbe d'influence, le COD peut devenir sujet (*They were compelled to hoist sail* ; après un verbe de perception ou un causatif, *to* réapparaît : *He was made to wait*) ; après un verbe de volonté, c'est impossible (*\*You are wanted to come*), car *you* est le sujet de l'infinitive et non le COD de *want*. Dans ces constructions, l'attribut du COD n'est plus un groupe nominal ou adjectival, mais une proposition non finie dont le COD est le sujet implicite (Munro : *Clause: OC*).
+
+**Apostrophe et apposition.** L'apostrophe (vocatif) est le groupe qui désigne la personne à qui l'on parle (*my beloved young friends*, *sir*, *Master Herbert*) ; détachée par des virgules, elle n'a pas de fonction dans la proposition. L'apposition est un groupe nominal qui renomme le groupe nominal voisin (*Edward Waverley, the hero of the following pages* ; *his enemy the corporal*) ; sa fonction s'écrit « apposition à *Edward Waverley* ». Étiquettes : *NP: Voc* et *NP: App*. Ce ne sont pas des étiquettes de Munro, mais des abréviations propres à l'outil, construites sur son modèle. Dans une copie, les virgules oubliées autour d'une apostrophe relèvent de O-PONC.
+
+**Le quantifieur flottant.** *all, both, each* peuvent se détacher du sujet et prendre la place d'un adverbe de fréquence : après *be* conjugué (*We were all in a state of extreme excitement*), après le premier auxiliaire (*These papers have all been burned*) ou devant un verbe lexical seul (*They all agreed*). Le sujet reste *These papers* ; *all* est un « quantifieur flottant, rattaché au sujet » et ne fait pas partie du groupe verbal (*have been burned*). Marqueurs : N-QT, partie 4 (sens) et S-ORD, partie 2 (place). Dans une copie, *all* placé après le second auxiliaire ou après le verbe lexical (*\*They have been all burned*, *\*They went all*) est une erreur probable de S-ORD.
+
 > **Deux visions :** Munro note la fonction après la nature : *NP: Subj*, *NP: DO*… et classe les verbes en VI, VT, VL, Vg, Vc. Meyer regroupe les fonctions en cinq : *subject, predicator* (le verbe), *object*, *complement* et *adverbial*, et dit *monotransitive verb* pour un verbe à un seul objet. Le test du COD est le même chez tous : il peut devenir sujet au passif.
 
-> **Termes anglais :** sujet = *subject* (Subj) ; COD = *direct object* (DO) ; COI / COS = *indirect object* (IO) ; attribut du sujet = *subject complement*, *predicate nominative* (PN) ; attribut du COD = *object complement* (OC) ; complément circonstanciel = *adverbial* (Adv) ; complément de la préposition = *object of a preposition* ; intransitif = *intransitive* (VI) ; transitif = *transitive* (VT) ; verbe d'état = *linking verb* (VL).
+> **Termes anglais :** sujet = *subject* (Subj) ; COD = *direct object* (DO) ; COI / COS = *indirect object* (IO) ; attribut du sujet = *subject complement*, *predicate nominative* (PN) ; attribut du COD = *object complement* (OC) ; complément circonstanciel = *adverbial* (Adv) ; complément de la préposition = *object of a preposition* ; intransitif = *intransitive* (VI) ; transitif = *transitive* (VT) ; verbe d'état = *linking verb* (VL) ; apostrophe = *vocative* (*Voc*, étiquette de l'outil) ; apposition = *appositive* (*App*, étiquette de l'outil) ; quantifieur flottant = *floating quantifier*.
 
 ### 5. Le groupe verbal : temps, aspect, voix, modalité
 
-*Repère CECRL : A1 à B2*
+*Repère CECRL : A1 à C1*
 
 Quatre questions permettent d'analyser n'importe quel groupe verbal.
 
@@ -417,9 +486,13 @@ L'anglais a **deux temps** grammaticaux : le **présent** et le **prétérit**. 
 
 Active ou passive. Passif = **Be + EN**, et le COD de la phrase active devient le sujet : *A law was passed (by the legislature).* Le complément introduit par *by* est le complément d'agent.
 
+**Participe adjectival ou passif Be + EN ?** Un EN après *be* est un adjectif (participe adjectival), et non un passif, si l'un de ces tests est positif : (1) il est modifié par *very, so, too, quite, rather, more, most* (*so absorbed*, *very tired*) ; (2) il suit un verbe d'état autre que *be* (*seemed tired*, *became excited*) ; (3) il est coordonné à un adjectif (*tired and hungry*) ; (4) il porte le préfixe négatif *un-* (*untutored*). Le groupe verbal est alors *be*, verbe d'état, à la voix active ; le participe est attribut du sujet (*AdjP: PN*), et le groupe en *by* ou *with* complète l'adjectif (*absorbed by his bitter grief*) : ce n'est pas un complément d'agent. Sinon, surtout avec un agent qui agit ou un repère de temps (*The papers were burned by the murderers last night*), c'est un passif Be + EN. Cas douteux (*The door was closed* : état ou action ?) : passif par défaut, en signalant l'autre lecture. Marqueur : V-PASS.
+
 #### La modalité
 
 Un modal (*can, may, must, shall, will*…) se place en tête du groupe et impose la base verbale (BV). Il exprime le point de vue de l'énonciateur : obligation, permission, capacité (valeur radicale) ou probabilité (valeur épistémique).
+
+Les locutions modales (*had better, would rather, be to, have to, used to, ought to*, et *need, dare* en phrase négative ou interrogative, *cannot but*) font partie du groupe verbal : la BV qui les suit n'est pas une proposition à part. Leur formule, leur temps et leur valeur sont donnés dans V-MOD, « Compléments d'analyse ».
 
 #### Analyser un groupe verbal
 
@@ -431,46 +504,134 @@ Un modal (*can, may, must, shall, will*…) se place en tête du groupe et impos
 | *she had been driven* | prétérit | Have + EN | passive |
 | *she may have driven* | modal | Have + EN | active |
 
+**L'impératif** est un groupe verbal conjugué sans sujet exprimé (le sujet non exprimé est *you*) : formule « BV (impératif) », pas de temps grammatical (voir 6, « Impératif et let »).
+
+**Les formes non finies composées.** Le groupe verbal d'une proposition non finie (voir 6) n'a pas de temps, mais il peut porter l'aspect et la voix. Sa formule suit l'ordre habituel, et c'est le premier élément qui prend la forme non finie :
+
+| Forme non finie | Formule | Aspect | Voix |
+|---|---|---|---|
+| *to be dignified* | to + Be + EN | aucun | passive |
+| *being taken* | Be + EN à la forme -ing | aucun | passive |
+| *having eaten* | Have + EN à la forme -ing | Have + EN | active |
+| *having been refreshed* | Have + EN + Be + EN à la forme -ing | Have + EN | passive |
+| *to have seen* | to + Have + EN | Have + EN | active |
+
+Dans *the dead wolf having been devoured*, la forme composée est le groupe verbal d'une proposition absolue au passif.
+
 > **Deux visions :** Les manuels scolaires disent souvent « forme progressive » ou « forme continue » pour Be + ing, et « present perfect » pour Have + EN au présent. Adamczewski parle de **phase 2** pour Be + ing : l'action est déjà connue, reprise du contexte, et l'énonciateur la commente. Munro présente *can/could, will/would* comme des paires présent/prétérit ; Adamczewski et Gardelle refusent cette lecture, car *Could you open the window?* ne parle pas du passé.
 
-> **Termes anglais :** temps = *tense* ; présent = *present tense* ; prétérit = *past tense* ; aspect progressif = *progressive* ou *continuous aspect* ; aspect parfait = *perfect* ou *perfective aspect* ; voix = *voice* ; complément d'agent = *by-phrase*, *agent* ; Had + EN = *past perfect* (souvent traduit par un plus-que-parfait).
+> **Termes anglais :** temps = *tense* ; présent = *present tense* ; prétérit = *past tense* ; aspect progressif = *progressive* ou *continuous aspect* ; aspect parfait = *perfect* ou *perfective aspect* ; voix = *voice* ; complément d'agent = *by-phrase*, *agent* ; Had + EN = *past perfect* (souvent traduit par un plus-que-parfait) ; impératif = *imperative* ; participe adjectival = *adjectival participle* ; forme non finie composée = *perfect / passive non-finite form*.
 
 ### 6. La proposition et la phrase
 
-*Repère CECRL : A2 (relatives) à B2 (relatives complexes)*
+*Repère CECRL : A2 (relatives) à C1 (structures littéraires) ; détail en section 5*
 
-Une **proposition** contient un sujet et un groupe verbal. Une **phrase** contient une ou plusieurs propositions.
+Une **proposition** contient un groupe verbal et, le plus souvent, un sujet exprimé. Une **phrase** contient une ou plusieurs propositions.
+
+- **Proposition conjuguée** (*finite clause*) : son groupe verbal porte un temps (présent ou prétérit), un modal, ou la forme de l'impératif.
+- **Proposition non finie** (*non-finite clause*, Meyer, Munro) : son groupe verbal est une forme non conjuguée (to + BV, BV, -ing, EN). Son sujet est le plus souvent implicite.
 
 - **Proposition indépendante** : elle peut exister seule. *The bird sang.*
-- **Proposition subordonnée** : elle dépend d'une autre proposition, la principale. *…*when the bird landed*.*
+- **Proposition subordonnée** : elle dépend d'une autre proposition, la principale. *…**when the bird landed**.*
 
 #### Simple ou complexe ?
 
-On compte les groupes verbaux. Une phrase est **complexe** dès qu'elle contient **deux groupes verbaux ou plus**, c'est-à-dire plusieurs propositions. Auxiliaires et verbe ne forment qu'un seul groupe : *can be read* = un groupe verbal.
+On compte les groupes verbaux, conjugués et non finis : un groupe verbal = une proposition. Une phrase est **complexe** dès qu'elle contient **deux groupes verbaux ou plus**. Auxiliaires et verbe ne forment qu'un seul groupe : *can be read* = un groupe verbal ; de même les locutions modales (*had better come*, *have to leave*, *be going to rain*) : la BV qui les suit appartient au groupe verbal.
 
 | Phrase | Groupes verbaux | Type |
 |---|---|---|
-| *The bird *sang* sweetly.* | 1 | simple |
-| *The bird *sang*, and the bee *buzzed*.* | 2, reliés par une conjonction de coordination | complexe (coordination) |
-| *When the bird *landed*, the caterpillar *tried* to run away.* | 2 (plus un infinitif) | complexe (subordination) |
+| *The bird **sang** sweetly.* | 1 | simple |
+| *The bird **sang**, and the bee **buzzed**.* | 2, reliés par une conjonction de coordination | complexe (coordination) |
+| *When the bird **landed**, the caterpillar **tried** to run away.* | 3 : *landed*, *tried*, *to run away* (proposition non finie, COD de *tried*) | complexe (subordination) |
+| *Depositing the bag carefully in the small boat, the two men rowed off.* | 2 : *Depositing* (proposition participiale, complément circonstanciel), *rowed off* | complexe |
 
 #### Les trois grandes familles de subordonnées
 
 | Type | Fonction | Exemple |
 |---|---|---|
-| subordonnée complétive (introduite par *that* ou un mot en *wh-*) | joue le rôle d'un groupe nominal (sujet, COD…) | *Mary believed *that her lamb was intelligent*. / *What the troll wanted* was some goat meat.* |
-| subordonnée relative | complète un nom (l'antécédent) | *The person *who gave her the cloak* was her mother.* |
-| subordonnée circonstancielle | joue le rôle d'un complément circonstanciel (temps, cause, condition…) | **After he had his accident*, Humpty couldn't pull himself together.* |
+| subordonnée complétive (introduite par *that* ou un mot en *wh-*) | joue le rôle d'un groupe nominal (sujet, COD…) | *Mary believed **that her lamb was intelligent**. / **What the troll wanted** was some goat meat.* |
+| subordonnée relative | complète un nom (l'antécédent) | *The person **who gave her the cloak** was her mother.* |
+| subordonnée circonstancielle | joue le rôle d'un complément circonstanciel (temps, cause, condition…) | ***After he had his accident**, Humpty couldn't pull himself together.* |
 
-**Relative ou complétive ?** Dans une relative, le pronom relatif remplace un élément manquant de la subordonnée : *the book that I bought \_\_\_*. Dans une complétive, rien ne manque : *I know that he is right.* Et dans *I know *that*.*, *that* est un pronom démonstratif : il n'y a qu'un seul groupe verbal.
+**Relative ou complétive ?** Dans une relative, le pronom relatif remplace un élément manquant de la subordonnée : *the book that I bought \_\_\_*. Dans une complétive, rien ne manque : *I know that he is right.* Et dans *I know **that**.*, *that* est un pronom démonstratif : il n'y a qu'un seul groupe verbal.
+
+**Relatif Ø et conjonction Ø.** La relative sans pronom (*the look he has now*, *the delight he felt*) et la complétive sans *that* (*I think we had better lay-to*, *Do you think you could get up a fit?*) sont des propositions ordinaires, comptées et typées comme si le mot était là : « relative déterminative, relatif Ø (COD de *has*), antécédent *look* » ; « complétive COD de *think*, conjonction Ø ». Le mot absent n'est pas analysé comme un groupe. Une incise peut couper la complétive (*“I think, Mr. Myers,” Lieutenant Simmonds said, “we had better lay-to”*) : la règle du discours direct s'applique (voir plus bas), et la complétive reste COD de *think*. Dans une copie : relatif COD omis, correct (C-REL, partie 2) ; relatif sujet omis (*\*the man called you*), erreur certaine de C-REL.
+
+#### Les propositions non finies
+
+Une proposition non finie est comptée comme une proposition : on donne son type, sa fonction et son sujet implicite (« sujet implicite : *the two men* »). Son groupe verbal a la formule to + BV, BV, -ing ou EN (ou une forme composée : voir 5) et ne porte pas de temps. Étiquette Munro : *Clause* suivi de la fonction (*Clause: Adv*, *Clause: DO*, *Clause: OC*…).
+
+- proposition infinitive : *to raise him* (COD de *tried*), *to seek some* (complément circonstanciel de but) ;
+- proposition participiale en -ing : *Depositing the bag carefully in the small boat* (complément circonstanciel de temps) ;
+- proposition participiale en EN : *Irritated by the manner in which the order was given* (complément circonstanciel de cause) ;
+- proposition gérondive : *his saving Festing from the river* (sujet ; *his*, déterminant possessif, est le sujet du gérondif, tour soutenu ; *him saving* est courant) ;
+- proposition absolue, quand le groupe a son propre sujet exprimé : *his voice shaking with anger*, *their bones showing where the cloth had worn away* (complément circonstanciel de manière ou d'accompagnement).
+
+Ne sont pas des propositions : la BV qui suit un modal ou une locution modale (elle appartient au groupe verbal), le participe adjectival (*untutored mind*, *the charred path* ; voir 5, « Participe adjectival ou passif »), le nom en -ing employé seul comme nom (*the meeting*).
+
+**Nom verbal ou proposition gérondive : le critère du complément.** Une forme en -ing précédée d'un déterminant (*the, no, his*) peut être un nom ou un verbe ; on regarde ce qui la suit. Complément en *of*, ou adjectif devant : nom verbal, pas de proposition (*the reading of the will*, *a loud knocking at the door*). Complément direct (COD, complétive, particule) ou adverbe : proposition gérondive, comptée (*there was no mistaking it*, *there is no telling when we shall get any more*, *there was no getting rid of Aunt Letty*). *There is no* + gérondif est un tour figé, « impossible de » : la gérondive est le sujet réel de *there is* ; *no* est un déterminant négatif qui porte sur elle (N-QT, partie 4) ; formule « -ing », sans temps.
+
+**Proposition participiale complément du nom.** Un participe placé après un nom, avec ses compléments, forme une proposition non finie complément du nom (on peut la développer en relative) : *a pencil of light piercing a crack* (= *which pierced*), *a larder stocked with all kinds of provisions*, *Lord Somerville, nearly connected with the Seton family*. Type « proposition non finie (participiale en -ing ou en EN) », fonction « complément du nom *pencil* » ; explicative si elle est entre virgules ; son sujet implicite est le nom complété ; elle compte comme groupe verbal. Munro n'a pas d'étiquette pour le complément du nom : on note la nature seule, *Clause*. À distinguer : après un verbe de perception, c'est un attribut du COD (*saw the esplanade lying in shadow*) ; avec son propre sujet, c'est une proposition absolue. Dans une copie : *\*the man which carrying*, *\*a letter wrote by him* : erreur certaine de V-NF.
+
+**with + proposition absolue ; absolue sans verbe.** *with* (ou *without*) + groupe nominal + forme non finie forme une proposition absolue, dont le groupe nominal est le sujet : *with his fingers playing round the haft of the skinning-knife* (-ing), *with his large cheeks distended*, *with white arms interlaced* (EN postposé). Type « proposition non finie (absolue, introduite par *with*) », fonction complément circonstanciel de manière, d'accompagnement ou de cause (*with the sea driving in thunder…, it was impossible…*) ; Munro *Clause: Adv* ; elle compte comme groupe verbal. Sans verbe, c'est une absolue sans verbe, non comptée (voir « Les ellipses », 1) : *knife in hand*, *with his large hunting-whip under his arm*, *neither able to hurt the other* ; on l'analyse comme un groupe (complément circonstanciel de manière) et on signale *being* sous-entendu. Dans *neither able to hurt the other*, *to hurt the other* reste une proposition non finie, complément de l'adjectif *able*.
+
+**Conjonction + forme non finie ; as if / as though.** Une conjonction de subordination peut introduire une forme non finie, sans sujet ni verbe conjugué : *when compared with him*, *after being repeated*, *while hunting*, *as if to protect it*, *as if frightened by…*, *whether to be pleased or terrified*. Type « proposition non finie introduite par *when* (*as if*…) », fonction circonstancielle (temps, comparaison, concession) ; *whether to* + BV est une interrogative indirecte non finie, COD ; le sujet implicite est celui de la principale ; elle compte comme groupe verbal. *As if / as though* + proposition conjuguée : subordonnée circonstancielle de comparaison hypothétique ; le prétérit y marque l'écart avec la réalité, comme après *if* (*as if he were a curiosity*, *as if the house were being entered by violence*) : C-COND, parties 2 et 4. Dans une copie : *\*as if he is* pour un fait irréel, erreur probable de C-COND ; *\*as if he would*, erreur certaine de C-COND.
+
+**Verbe de perception ou causatif + COD + BV ou -ing.** Après *see, hear, watch, feel, notice* ou *make, let, have*, le COD est le groupe nominal ou le pronom (*them*) ; la forme qui suit forme une proposition non finie dont le COD est le sujet implicite, avec la fonction « attribut du COD » (*Clause: OC*). Sens : BV pour l'action vue en entier (*I saw him fall*), -ing pour l'action vue en cours (*Frank saw them coming*). Au passif, *to* réapparaît (*He was made to wait*, *He was seen to fall*). Marqueur : V-NF, partie 3. Deux visions : la grammaire française parle ici de proposition infinitive (*je les vois venir*).
+
+**Verbe + COD + to + BV ; for + sujet + to + BV.** Le passif sépare deux constructions. Après un verbe d'influence (*ask, tell, order, persuade, compel, force, lead, urge, allow, cause*), le groupe nominal est COD (*them*), et *to* + BV forme une proposition non finie, attribut du COD (*Clause: OC*), comme après un verbe de perception ; le passif est possible (*They were compelled to hoist sail*). Après un verbe de volonté ou de sentiment (*want, wish, like, hate, expect*), *you to come* forme une seule proposition infinitive COD, dont *you* est le sujet ; le passif est impossible (*\*You are wanted to come*). *for* + groupe nominal + *to* + BV : *for* introduit le sujet de l'infinitive (*For a man to kill a half dozen of his own slaves was a sign of…* : proposition infinitive sujet ; *it is impossible for me to say* : extraposition). Ce *for* n'est jamais suivi directement de *to* (*\*I went there for to work* : V-NF, partie 3). Marqueur : V-NF, partie 1 (*\*I want that you come*). Deux visions : la grammaire française parle de proposition infinitive dans les deux cas ; Quirk distingue l'objet + complément (*persuade*) de l'objet propositionnel (*want*).
+
+#### Coordination, juxtaposition, parenthèse
+
+**Deux verbes coordonnés avec un seul sujet** (*Frank saw them coming and met them at the gangway*) font deux propositions ; on précise que la seconde a un sujet non répété.
+
+**for = car.** Après une virgule, un point-virgule ou en début de phrase, *for* suivi d'une proposition conjuguée (sujet + verbe) est une conjonction de coordination de cause, soutenue ou littéraire : *I was uneasy, for I hated being taken from my nice home*. Type : « indépendante coordonnée à P1 par *for* (cause) ». Test : *for* + sujet + verbe conjugué ; sinon *for* est une préposition (*for the first time*) ou introduit le sujet d'une infinitive (voir « Verbe + COD + to + BV »). Différence avec *because* : la proposition en *for* ne peut pas passer en tête (*\*For I hated it, I was uneasy*) et donne une justification après coup. Dans une copie, *for* = car est correct mais soutenu : on le signale (L-REG) ; *For* en tête de phrase pour traduire « Car » est une maladresse à vérifier (T-LIEN). Deux visions : Quirk place *for* entre coordination et subordination ; l'outil retient la coordination, comme les grammaires scolaires.
+
+**Juxtaposition et parenthèse.** Deux propositions sans mot de liaison, séparées par un point-virgule, deux-points, une virgule ou un tiret, sont juxtaposées (*There was a boy's old speckled straw hat on the floor; I took that, too.*) : type « indépendante juxtaposée à P1 » ; la phrase est complexe. Une proposition insérée entre tirets ou parenthèses, sans lien syntaxique (*the advertisements--and they had appeared in every daily…--stated the wages* ; *let's say*), est une parenthèse : type « indépendante en parenthèse », qui coupe P1 ; ses groupes verbaux comptent. Dans un texte littéraire, la juxtaposition par une simple virgule n'est pas une erreur ; dans une copie, c'est la virgule fautive (*comma splice*) : O-PONC, partie 2.
+
+#### Impératif, discours direct, phrase clivée
+
+**Impératif et let.** L'impératif est un groupe verbal conjugué sans sujet exprimé : formule « BV (impératif) », pas de temps grammatical ; on précise le sujet non exprimé (*you*). *Let us / let's* + BV : injonction à la 1re personne du pluriel ; *let him / her / them* + BV : injonction à la 3e personne. Le groupe verbal principal est *let* (impératif), *us* est COD, et la BV qui suit forme une proposition non finie, attribut du COD. La phrase est impérative. Hors de l'impératif (*they might let him know*), *let* est un causatif ordinaire.
+
+**Discours direct et incise.** Les paroles citées et la proposition incise (*said Peter*, *replied the instructor*) sont analysées toutes les deux, et tous leurs groupes verbaux comptent. La citation entière forme un groupe : nature « discours direct », fonction « COD de *replied* », Munro *Clause: DO*. L'incise est la principale. Le type de phrase décrit la phrase-cadre et le type des paroles : « déclarative (discours direct impératif) ». Ordre des mots : *replied the instructor* (nom sujet après le verbe) est l'ordre normal du récit ; *said he* (pronom après le verbe) est vieilli et se signale (S-ORD). Dans une copie, la ponctuation des guillemets relève de O-PONC. Une citation coupée en plusieurs phrases est analysée telle quelle, en signalant la coupure.
+
+**Phrase clivée ou extraposition.** Test : on supprime *It is / It was … that (who)*. Si la phrase qui reste est complète et garde le sens (*Sir Thomas had been driving about … on that day*), c'est une phrase clivée, qui met en relief l'élément encadré : P1 *It was on that day*, principale (« phrase clivée, mise en relief de *on that day* ») ; P2 *that Sir Thomas had been driving about…*, « subordonnée de la clivée », dépend de P1. *that / who* est pronom relatif quand l'élément mis en relief est un groupe nominal (*It was Susan Colkett who spoke*), conjonction quand c'est un complément circonstanciel. Si la suppression est impossible (*It was fortunate that it had not been placed on a stage*), c'est une extraposition : *it* annonce la complétive sujet (S-SUJ, partie 3, et C-SUB). Deux visions : pour *It was then that…*, certaines grammaires voient toujours dans *that* un relatif ; l'outil retient la conjonction pour un complément circonstanciel mis en relief.
+
+#### Les ellipses
+
+1.  Une proposition sans verbe n'est pas comptée : *though untutored*, *the better* dans *The sooner everybody found his or her level the better*, *the three of us now upon the flat top of a tower*. On l'analyse comme un groupe (ici groupe adjectival introduit par *though*, complément circonstanciel de concession) et on signale le verbe sous-entendu (*though [it was] untutored*).
+2.  Une proposition réduite à un auxiliaire compte : *nor did he*, *so did we*, *than he was*, *as busy as they had been*, *but I didn't*, *I do wish you wouldn't*. Formule « auxiliaire seul (ellipse du verbe lexical) », temps lu sur l'auxiliaire. Marqueur : T-REP, partie 3.
+3.  Le question tag (*won't you?*) n'est pas une proposition et ne compte pas : il est noté avec le type de phrase (« déclarative + question tag ») et rattaché à V-AUX, partie 3.
+
+#### Mots à plusieurs emplois : as, but
+
+**Les emplois de as.** Conjonction de temps (simultanéité) : *As he spoke, Home clenched one hand*, souvent avec un verbe d'action ou Be + ing. Conjonction de cause : *As he was but of mean extraction, he met with no respect*, souvent avec un verbe d'état. Cas ambigu (*As it was swept down the current*) : « circonstancielle de temps », en signalant la lecture causale. Relatif après *such* ou *the same* : *such simple remedies as he had at hand*, *the same dress as they wore* (*as* pronom relatif, COD de *had*). Attribut du COD introduit par *as* : *I regard this fact as an indication…* (*PP: OC*) ; au passif, *is regarded as the natural heir* : attribut du sujet. Comparaison (*as busy as they had been*) : voir « Les ellipses », 2. Marqueurs : C-SUB, C-REL.
+
+**but autre que conjonction.** *but* = « sauf » : préposition (*nothing but pain*, *no one but himself* ; *all but gone* = presque). *but for* + groupe nominal = « sans, n'eût été » : locution prépositionnelle, complément circonstanciel de condition (*It was quite dark but for a pencil of light*). *cannot but* + BV = « ne pouvoir s'empêcher de » : locution modale, la BV appartient au groupe verbal (comme *had better*). *but* = *only* (*he was but of mean extraction*) : adverbe vieilli, qu'on signale. Marqueurs : S-PREP, N-QT.
+
+#### Textes littéraires : inversions et dialecte
+
+Dans un texte littéraire (ou écrit par un locuteur expert), les écarts avec la norme scolaire ne sont pas des erreurs : on les signale avec le code qu'ils recevraient dans une copie.
+
+**Inversions littéraires.** Toute inversion relève de S-ORD, partie 4, plus le marqueur du point en jeu.
+
+- Condition sans *if* : *Had it been…, Were I asked…, Should you need…* : C-COND, partie 4, et S-ORD ; type « subordonnée circonstancielle de condition, sans conjonction (inversion) ».
+- Négation ou restriction en tête : *Never had any of them felt so out of place*, *Scarcely had they done so, when…*, *nor did he have…* : S-ORD.
+- *so / such* + adjectif en tête : *So absorbed was he…* : S-ORD.
+- Adverbe de lieu en tête ou *there* + verbe d'apparition : *There lay a dead man*, *There came a cry of almost anguished relief* : S-ORD (sujet réel postposé).
+- Incise : voir « Discours direct et incise ».
+
+Ces inversions ne sont jamais des erreurs dans un texte littéraire ; seules les formes vieillies (*said he*) se signalent.
+
+**Dialecte et langue populaire écrite.** Les formes dialectales ou populaires transcrites (*ain't, warn't, 'em, ye, jest, thet, ther, an', sh'd, joggin'*) sont analysées sur la forme standard qu'elles représentent, que l'on indique : *ain't* = *am / is / are not* ou *have / has not* selon le contexte (*you ain't lifted a hand* = *haven't lifted* : Have + EN au présent) ; *warn't* = *wasn't* ; *'em* = *them* ; *ye* = *you* ; *an'* = *and*. Texte littéraire : pas d'erreur ; un seul signalement par phrase regroupe les formes (L-REG pour le registre, O-ORTH pour l'orthographe dialectale) ; la double négation (*you ain't got no*) se signale aussi (N-QT). Dans une copie, *ain't* est une erreur certaine de L-REG.
 
 #### Les types de phrases
 
 Déclarative (affirmation), interrogative (question), injonctive ou impérative (ordre), exclamative (exclamation).
 
-> **Deux visions :** Munro reprend les quatre types de la grammaire traditionnelle anglaise : *simple, compound* (coordination), *complex* (subordination) et *compound-complex*. Ici, comme dans la tradition française, « complexe » veut dire « plusieurs propositions », coordonnées ou subordonnées. La complétive en *wh-* (*what the troll wanted*) s'appelle aussi « relative nominale » ou « relative sans antécédent ». Sitayeb dit « complétive », Gardelle « subordonnée nominale ».
+> **Deux visions :** Munro reprend les quatre types de la grammaire traditionnelle anglaise : *simple, compound* (coordination), *complex* (subordination) et *compound-complex*. Ici, comme dans la tradition française, « complexe » veut dire « plusieurs propositions », coordonnées ou subordonnées. La complétive en *wh-* (*what the troll wanted*) s'appelle aussi « relative nominale » ou « relative sans antécédent ». Sitayeb dit « complétive », Gardelle « subordonnée nominale ». Pour les propositions non finies, Meyer et Munro parlent de *non-finite clause*, et l'outil suit ce choix ; la grammaire scolaire française ne parle de proposition participiale que si le participe a son propre sujet. Quirk décrit un continuum entre nom verbal et gérondif (*no getting rid of* mêle un déterminant, trait du nom, et un complément direct, trait du verbe) ; l'outil tranche par le complément, critère vérifiable par l'élève.
 
-> **Termes anglais :** proposition = *clause* ; phrase = *sentence* ; indépendante = *independent clause* ; subordonnée = *dependent* ou *subordinate clause* ; complétive = *noun clause* (*that-clause*, *wh-clause*) ; relative = *relative clause* ; circonstancielle = *adverbial clause* ; relative déterminative / explicative = *restrictive / non-restrictive* ; déclarative, interrogative, impérative, exclamative = *declarative, interrogative, imperative, exclamatory*.
+> **Termes anglais :** proposition = *clause* ; phrase = *sentence* ; indépendante = *independent clause* ; subordonnée = *dependent* ou *subordinate clause* ; complétive = *noun clause* (*that-clause*, *wh-clause*) ; relative = *relative clause* ; circonstancielle = *adverbial clause* ; relative déterminative / explicative = *restrictive / non-restrictive* ; déclarative, interrogative, impérative, exclamative = *declarative, interrogative, imperative, exclamatory* ; proposition conjuguée / non finie = *finite / non-finite clause* ; proposition absolue = *absolute clause* ; gérondif = *gerund* ; nom verbal = *verbal noun* ; relatif Ø = *zero relative* ; phrase clivée = *cleft sentence* ; extraposition = *extraposition* ; discours direct = *direct speech* ; incise = *reporting clause* ; juxtaposition = *asyndetic coordination* ; parenthèse = *parenthetical clause* ; question tag = *tag question*.
 
 ### 7. Des bases aux marqueurs d'erreurs
 
@@ -870,6 +1031,29 @@ Un seul modal par groupe verbal : *\*I will can come* → *I'll be able to come.
 
 > **Termes anglais :** modal = *modal verb* ; valeur radicale = *root / deontic* ; valeur épistémique = *epistemic*.
 
+##### Compléments d'analyse : locutions modales, could, should hypothétique
+
+Ces compléments servent à l'analyse d'un énoncé ; ils ne forment pas une partie de leçon. Pour rattacher ces formes à une partie : *had better, have to, ought to, need* à la partie 3 ; *would rather, be to, dare*, *could* et *should* hypothétique à la partie 2 ; *used to* à V-NF, partie 4 ; *be going to* à V-T, partie 4.
+
+Ces locutions font partie du groupe verbal : la BV qui les suit n'est pas une proposition non finie, et l'ensemble compte pour un seul groupe verbal.
+
+Niveaux (voir section 5) : *have to, ought to, used to, had better, would rather* : B1 ; *be to*, *need* et *dare* semi-modaux : B2 ; *could* de capacité passée : B2 ; *should* hypothétique : à reconnaître en C1, jamais exigé à l'écrit.
+
+| Locution | Formule | Temps | Valeur |
+|---|---|---|---|
+| *had better* + BV | locution figée + BV | — (figée ; renvoie au présent ou à l'avenir) | conseil fort (*You had better come*) |
+| *would rather* + BV | modal + *rather* + BV | — (modal) | préférence |
+| *be to* + BV | Be + to + BV | lu sur *be* | arrangement prévu ou ordre (*Miss Rose is to take the bouquet*) |
+| *have to* + BV | Have + to + BV | lu sur *have* | obligation extérieure (*I had to leave*) |
+| *be going to* + BV | Be + going to + BV | lu sur *be* | expression du futur : intention ou indice présent (*It's going to rain*) ; voir V-T, partie 4 |
+| *used to* + BV | *used to* + BV | prétérit | habitude révolue (voir aussi V-NF, partie 4) |
+| *ought to* + BV | modal + to + BV | — (modal) | obligation morale ou probabilité |
+| *need, dare* + BV | modal + BV | — (modal) | seulement en phrase négative ou interrogative (*there need not be*) ; ailleurs, verbes lexicaux (*He needs to go*) |
+
+*could* + BV peut exprimer une capacité générale située dans le passé (*At first she could see no injury*) : « *could* : valeur radicale (capacité), repère passé ». On ne dit pas que *could* est « le passé de *can* » : on décrit sa valeur dans le contexte. Pour une réussite ponctuelle, on attend *managed to* (partie 3).
+
+*should* avec *I* ou *we* peut avoir la valeur hypothétique de *would* (*What I should have done had all gone well I do not know*) : britannique, soutenu et vieilli ; « *should* : valeur hypothétique (= *would*) », signalé en L-REG, jamais une erreur. Ne pas confondre avec le *should* de conseil ou de reproche (*He should have told me*).
+
 *Sources de la leçon : Munro ch. 7 et 9 ; Adamczewski ch. 4 ; Gardelle ; Sitayeb, fiches 11 à 14 ; Grellet 4.3.*
 
 #### V-GV : La construction du verbe
@@ -981,7 +1165,7 @@ Pas de *do* quand le mot interrogatif est sujet : *Who called you? What happened
 
 ##### 4. Do d'insistance et double négation (Repère CECRL : B1-B2)
 
-- *I **did** lock the door!* : *do* accentué insiste sur la vérité de l'énoncé.
+- *I **did** lock the door!* : *do* accentué insiste sur la vérité de l'énoncé. Analyse : formule « DO (emphatique) + BV », temps lu sur DO (*I do wish you wouldn't*, *they did know that…*). Ce n'est jamais une erreur en soi ; seule la forme qui suit peut être fautive (*\*I did went* : V-ED).
 - Une seule négation : *\*I don't never eat meat* → *I never eat meat / I don't ever eat meat.*
 - *do* peut aussi être un verbe lexical : *Did you do your homework?*
 
@@ -1064,13 +1248,13 @@ Certains verbes changent de sens : *stop to smoke* (s’arrêter pour fumer) ≠
 
 **Règle détaillée par niveau**
 
-##### 1. Verbe + to + BV (Repère CECRL : A2)
+##### 1. Verbe + to + BV (Repère CECRL : A2-B1)
 
 Quand l'action est visée, à venir : *want, hope, decide, plan, refuse, promise, learn*.
 
 *I want to leave. She decided to stay.*
 
-Avec un sujet différent : *I want you to come* (jamais *\*I want that you come*).
+Avec un sujet différent (B1) : *I want you to come* (jamais *\*I want that you come*).
 
 ##### 2. Verbe + -ing (Repère CECRL : A2-B1)
 
@@ -1078,9 +1262,11 @@ Après *enjoy, avoid, finish, mind, can't stand, give up, keep* : *I enjoy swimm
 
 Après toute **préposition** : *without saying goodbye, interested in learning, before leaving*. Attention à *to* préposition : *I look forward to seeing you. I'm used to getting up early.*
 
-##### 3. Verbe + COD + BV (Repère CECRL : B1)
+##### 3. Verbe + COD + BV ou -ing (Repère CECRL : B1-C1)
 
-Après *make* et *let* (et *see, hear*) : *She made me laugh. My parents don't let me go out late.*
+Après *make* et *let* (B1) : *She made me laugh. My parents don't let me go out late.*
+
+Après un verbe de perception (*see, hear, watch, feel, notice*) : -ing pour l'action vue en cours (*I saw them coming*, B2), BV pour l'action vue en entier (*I saw him fall*, C1). Au passif, *to* réapparaît : *He was seen to fall.*
 
 But : *to* + BV, jamais *for to* : *I went to the library to work* (Spiers le notait déjà en 1848 : « pour devant un infinitif ne se rend jamais par FOR »).
 
@@ -1326,6 +1512,7 @@ Pour un possesseur **animé** (personne, animal) : *my father's car, the dog's b
 - Pluriel en -s : apostrophe seule. *my parents' house*.
 - Pluriel irrégulier : 's. *the children's room*.
 - Pas d'article devant le possédé : *\*the Tom's bike* → *Tom's bike*.
+- Nom propre singulier en -s : deux graphies correctes, *'s* (*Holmes's, Jacques's, St. James's Street*), la plus courante aujourd'hui, et l'apostrophe seule (*Holmes'*), surtout pour les noms antiques et bibliques (*Jesus', Moses', Socrates'*). Aucune n'est une erreur ; seule l'absence d'apostrophe est fautive (*\*Holmes hand*).
 
 ##### 2. Of pour l'inanimé (Repère CECRL : A2)
 
@@ -1526,6 +1713,8 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 - « tous les jours » : *every day* (pas *\*all the days*).
 - *most* sans *the* ni *of* devant un nom général : *Most people think…* ; avec un déterminant : *most of my friends*.
 - *every one of my friends* ; *\*every of* est impossible.
+- *no* + nom (A2) : quantifieur négatif, équivalent de *not any* (*She could see no injury* = *She couldn't see any injury*), devant un nom singulier ou pluriel, dénombrable ou non ; la phrase est négative. Double négation (*\*I didn't see no one*) : N-QT ; *no* devant un verbe (*\*I no like*) : V-AUX.
+- *there is no* + -ing (*there was no getting rid of Aunt Letty* ; à reconnaître dès B2) : impossibilité (« impossible de… ») ; la proposition gérondive (-ing et ses compléments) est le sujet réel postposé, et *no* porte sur elle (voir les Bases de la grammaire, partie 6, « Nom verbal ou proposition gérondive »).
 
 > **Termes anglais :** quantifieur = *quantifier* ; prédéterminant = *predeterminer* (Munro : *prearticle*).
 
@@ -1569,12 +1758,12 @@ On ne sépare pas le verbe de son COD : *She speaks English very well* (et non *
 
 Le complément de temps peut aussi venir en tête : *Last night, she sang at the concert.*
 
-##### 4. Questions indirectes, exclamatives, enough (Repère CECRL : B1-B2)
+##### 4. Questions indirectes, exclamatives, enough (Repère CECRL : B1-C1)
 
 - Question indirecte : pas d'inversion. *Do you know where she lives?* (et non *\*where does she live*)
 - Exclamative : *How beautiful this place is!*
 - *enough* après l'adjectif : *old enough* ; avant le nom : *enough money*.
-- Inversion après une négation en tête (soutenu) : *Never have I seen such a mess.*
+- Inversion après une négation ou une restriction en tête (soutenu ; à reconnaître dès B2, à produire en C1) : *Never have I seen such a mess.*
 
 > **Termes anglais :** ordre des mots = *word order* ; adverbe de fréquence = *frequency adverb*.
 
@@ -1947,7 +2136,7 @@ Même règle dans une question polie : *Can you tell me where the station is?*
 
 ##### 2. Faux amis partiels (Repère CECRL : B1-B2)
 
-Un sens est commun, l'autre non : *chance* (possibilité, occasion ; « la chance » = *luck*), *important* (pour une quantité : *large, considerable*), *professor* (professeur d'université ; « un professeur » = *a teacher*).
+Un sens est commun, l'autre non : *chance* (possibilité, occasion ; « la chance » = *luck*), *important* (pour une quantité : *large, considerable*), *professor* (professeur d'université ; « un professeur » = *a teacher*), *survey* (examiner du regard, inspecter, passer en revue : *surveyed the house* ; faire une enquête ou un relevé : *a survey of 500 students* ; « surveiller » = *watch, keep an eye on, supervise*).
 
 À l'inverse, certains mots se traduisent bien : *figure* = chiffre, *injury* = blessure.
 
@@ -2368,6 +2557,8 @@ Les règles emploient les termes de la grammaire française, pour faire le lien 
 | `NP: Subj` | étiquette de Munro : nature (groupe nominal) puis fonction (sujet) |  |
 | `e.g. :` | introduit un exemple dans les fiches |  |
 | `[A1] … [C1]` | niveau CECRL d'un exercice ou d'une partie de leçon | CEFR level |
+| `Clause: OC` | étiquette de Munro pour une proposition (ici non finie) en fonction d'attribut du COD ; Clause: DO, Clause: Adv… pour les autres fonctions | clause |
+| `NP: Voc`, `NP: App` | étiquettes de l'outil, sur le modèle de Munro : apostrophe (vocatif), apposition | vocative, appositive |
 
 Les autres équivalences sont données dans les encadrés « Termes anglais » des sections 7 et 8.
 
@@ -2436,7 +2627,7 @@ Ces documents faisaient partie du corpus fourni. Ils n'ont pas servi directement
 Pages consultées en 2026 pour vérifier un usage, un niveau ou une liste d'erreurs fréquentes.
 
 - BRITISH COUNCIL. *LearnEnglish*, fiches de grammaire : « Capital letters and apostrophes » ; « Verbs followed by -ing or infinitive » (A1-A2) ; « Present perfect simple and continuous » (B1-B2). learnenglish.britishcouncil.org.
-- CAMBRIDGE ENGLISH. *English Grammar Profile* (EGP), présentation « Grammar Spotlight ». Cambridge University Press & Assessment. Niveau CECRL d'apparition de certaines structures (passif, expression du futur).
+- CAMBRIDGE ENGLISH. *English Grammar Profile* (EGP), présentation « Grammar Spotlight ». Cambridge University Press & Assessment. Niveau CECRL d'apparition de certaines structures (passif, expression du futur). Base complète (1 239 points, tirés du Cambridge Learner Corpus) consultée le 13 décembre 2026 dans sa copie publiée sur GitHub (ninja33/EGP), le site englishprofile.org ne servant plus la base en ligne : source des niveaux des règles d'analyse (section 5). Présentation : englishprofile.org/?menu=english-grammar-profile.
 - CAMBRIDGE UNIVERSITY PRESS. « Common English errors when a learner's first language is French ». Fiches *in Use*, 2020. Orthographe (wich, compagny, tomorow), confusions lexicales (travel/trip, job/work).
 - CAMBRIDGE NETWORK. « Research highlights the most misspelled words globally by people learning English », 20 mai 2013 (données du Cambridge English Corpus). Cité « Cambridge English 2013 ».
 - CAMBRIDGE ENGLISH. Liste de fautes fréquentes d'apprenants néerlandophones (document PDF « common mistakes »). Utilisée avec réserve : elle ne concerne pas les francophones.

@@ -126,7 +126,7 @@
 
     var profil = S.profils ? S.profils.actif() : { pseudo: "" };
     if (!profil && main && (LIBRES.indexOf(page) < 0 || page === "diagnostic.html")) {
-      pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. Dans un nouvel onglet ou une nouvelle fenêtre, il faut le choisir à nouveau : c'est voulu, pour que plusieurs élèves puissent utiliser le même ordinateur. <a href=\"profil.html\">Créer ou choisir mon profil</a>");
+      pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. Les onglets ouverts depuis un lien de l'application le reprennent ; un onglet ouvert autrement demande de le choisir à nouveau : c'est voulu, pour que plusieurs élèves puissent utiliser le même ordinateur. <a href=\"profil.html\">Créer ou choisir mon profil</a>");
       return;
     }
     if (!d && LIBRES.indexOf(page) < 0 && main) {

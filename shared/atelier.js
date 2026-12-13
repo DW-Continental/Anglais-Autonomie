@@ -80,7 +80,7 @@ let CUR="",CLV=1;
 // niveau CECRL minimal de chaque modèle (ordre des options), d'après le programme de lycée et le CECRL
 const ML={"V-S":[1,1,1,1],"V-ED":[1,2,2,2],"V-T":[2,2,3,3,4,5],"V-ASP":[1,2,2,4,5],"V-MOD":[1,1,1,3,3,4,5],"V-GV":[2,2,1,4,3,3,3],"V-AUX":[1,1,1,2,3],"V-PASS":[2,2,2,4,4,2],"V-NF":[3,2,3,3,3,4,5],
 "N-DET":[1,1,2,2,3,4],"N-NB":[2,1,2,3,1,1,1],"N-GEN":[1,1,3],"N-ADJ":[1,2,2,1,4],"N-PRO":[2,1,2,1,1],"N-QT":[1,1,3,2,3,1,1],
-"S-ORD":[1,3,1,4,5],"S-SUJ":[1,1,1],"S-PREP":[1,1,1,2,2],"C-SUB":[2,3,3,4,2],"C-REL":[2,2,4,4,5,2],"C-COND":[3,4,2,3,3,5,2,2],"C-IND":[3,3,3]};
+"S-ORD":[1,3,1,5,5],"S-SUJ":[1,1,1],"S-PREP":[1,1,1,2,2],"C-SUB":[2,3,3,4,2],"C-REL":[2,2,4,4,5,2],"C-COND":[3,4,2,3,3,5,2,2],"C-IND":[3,3,3]};
 // tire un modèle autorisé au niveau ; aux niveaux hauts, on privilégie les modèles proches du niveau
 const opt=a=>{const m=ML[CUR]||[];let c=a.filter((f,i)=>(m[i]||1)<=CLV);const near=c.filter(f=>(m[a.indexOf(f)]||1)>=CLV-2);if(near.length&&Math.random()<.75)c=near;return c.length?rnd(c):null};
 const mcq=(q,o,a,w)=>({t:"mcq",q,o:shuf(o),a:[a],w}),gap=(q,a,w)=>({t:"gap",q,a:[].concat(a),w}),fix=(q,a,w)=>({t:"fix",q,a:[].concat(a),w});

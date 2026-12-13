@@ -1,5 +1,6 @@
 # Vérifie que les leçons et sw.js sont bien générés depuis sources-lecons/.
 # Si quelqu'un modifie une source sans relancer le build, la vérification échoue.
+# Vérifie aussi que le référentiel (reference/) correspond aux pages et à reference/outils/cadre.py.
 name: Build des leçons
 on:
   push:
@@ -14,3 +15,6 @@ jobs:
           python-version: "3.12"
       - run: python3 sources-test/build_lecons.py --verifier
       - run: python3 -m unittest discover -s sources-test -v
+      - run: sudo apt-get update && sudo apt-get install -y pandoc
+      - run: pip install beautifulsoup4==4.15.0
+      - run: python3 reference/outils/construire.py --verifier
