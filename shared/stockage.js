@@ -17,12 +17,27 @@
   /* Journal d'activité (« ga-stats ») : { v, majLe, j: [entrées] }, une entrée par série corrigée,
      leçon ou fiche ouverte, test passé ou copie analysée. t : date (ms) ; s : source ; m : marqueur ;
      k : précision (partie des Bases, page) ; n : niveau ; ok / tot : bonnes réponses / questions. */
-  var MAX_JOURNAL = 3000;
+  /* 1 500 entrées : environ 100 Ko par profil, pour que trente profils tiennent dans le
+     stockage d'un navigateur partagé (5 Mo en général). */
+  var MAX_JOURNAL = 1500;
+  var SOURCES = ["atelier", "lecon", "fiche", "acquis", "vue", "test", "diag", "copie"];
   function idEntree(e) { return [e.t, e.s, e.m || "", e.k || ""].join("|"); }
+  /* Une entrée venue d'une sauvegarde importée ou de l'espace en ligne n'est pas sûre : on ne garde
+     que des champs du bon type (la page de statistiques les affiche dans du HTML). */
+  function entree(e) {
+    if (!e || typeof e !== "object" || SOURCES.indexOf(e.s) < 0) return null;
+    var t = Number(e.t); if (!isFinite(t) || t <= 0) return null;
+    var o = { t: t, s: e.s };
+    if (typeof e.m === "string" && /^[A-Z]-[A-Z]{1,6}$/.test(e.m)) o.m = e.m;
+    ["k", "n", "niv"].forEach(function (x) { if (typeof e[x] === "string" && /^[\w +.-]{1,20}$/.test(e[x])) o[x] = e[x]; });
+    ["ok", "tot"].forEach(function (x) { var v = Number(e[x]); if (e[x] != null && isFinite(v) && v >= 0 && v <= 1000) o[x] = Math.floor(v); });
+    if (o.ok > o.tot) o.ok = o.tot;
+    return o;
+  }
   function fusionStats(a, b) {
     var vu = {}, j = [];
     [a, b].forEach(function (x) {
-      ((x && x.j) || []).forEach(function (e) { var id = idEntree(e); if (!vu[id]) { vu[id] = 1; j.push(e); } });
+      ((x && Array.isArray(x.j)) ? x.j : []).forEach(function (e) { e = entree(e); if (!e) return; var id = idEntree(e); if (!vu[id]) { vu[id] = 1; j.push(e); } });
     });
     j.sort(function (x, y) { return x.t - y.t; });
     if (j.length > MAX_JOURNAL) j = j.slice(j.length - MAX_JOURNAL);
@@ -46,11 +61,11 @@
   }
   function court(k, v) {
     if (v && k.indexOf("ga-diagnostic") === 0) return { v: v.v, date: v.date, niveau: v.niveau, phrase: v.phrase, palierAtteint: v.palierAtteint, palierEnCours: v.palierEnCours, paliers: v.paliers, autoEval: v.autoEval, marqueurs: v.marqueurs };
-    /* Le nom de l'onglet (secours sans localStorage) ne garde que la fin du journal */
-    if (v && k.indexOf("ga-stats") === 0 && v.j && v.j.length > 200) return { v: v.v, majLe: v.majLe, j: v.j.slice(-200) };
+    /* Le nom de l'onglet ne sert au journal que sans localStorage, et n'en garde que la fin */
+    if (v && k.indexOf("ga-stats") === 0) return LS ? undefined : (v.j && v.j.length > 200 ? { v: v.v, majLe: v.majLe, j: v.j.slice(-200) } : v);
     return v;
   }
-  function memoNom() { var o = {}; Object.keys(mem).forEach(function (k) { if (mem[k] != null) o[k] = court(k, mem[k]); }); ecrireNom("gst", o); }
+  function memoNom() { var o = {}; Object.keys(mem).forEach(function (k) { var c = mem[k] != null ? court(k, mem[k]) : null; if (c != null) o[k] = c; }); ecrireNom("gst", o); }
 
   /* Chargement */
   var nom = lireNom("gst") || {};
@@ -189,10 +204,10 @@
         PAR_PROFIL.forEach(function (k) {
           var v = sv.donnees[k], c = k + "@" + r.id, local = mem[c];
           if (v == null) return;
-          if (local == null) ecrireUne(c, v);
+          if (k === "ga-stats") ecrireUne(c, fusionStats(local, v));
+          else if (local == null) ecrireUne(c, v);
           else if (k === "ga-diagnostic") { if (date(v) > date(local)) ecrireUne(c, v); }
           else if (k === "ga-progression") { if ((v.meilleur == null ? -1 : v.meilleur) > (local.meilleur == null ? -1 : local.meilleur)) ecrireUne(c, v); }
-          else if (k === "ga-stats") ecrireUne(c, fusionStats(local, v));
           else if (k === "ga-vus" && Array.isArray(v) && Array.isArray(local)) ecrireUne(c, local.concat(v.filter(function (x) { return local.indexOf(x) < 0; })));
         });
         memoNom(); sauverEnLigne();
@@ -200,27 +215,40 @@
       }
     },
     stats: {
-      /* Ajoute une entrée au journal du profil actif (rien sans profil). */
-      noter: function (e) {
-        if (!actif || !e || !e.s) return false;
-        var c = "ga-stats@" + actif, cur = mem[c] && Array.isArray(mem[c].j) ? mem[c].j : [];
-        var o = { t: Date.now() };
-        ["s", "m", "k", "n", "ok", "tot", "niv"].forEach(function (x) { if (e[x] != null && e[x] !== "") o[x] = e[x]; });
-        /* Une leçon ou une fiche rouverte dans la demi-heure ne compte qu'une fois */
-        if (o.s === "vue") for (var i = cur.length - 1; i >= 0 && o.t - cur[i].t < 1800000; i--) if (cur[i].s === "vue" && cur[i].m === o.m && cur[i].k === o.k) return false;
-        var j = cur.concat([o]); if (j.length > MAX_JOURNAL) j = j.slice(j.length - MAX_JOURNAL);
-        ecrireUne(c, { v: 1, majLe: new Date().toISOString(), j: j }); memoNom(); sauverEnLigne();
+      /* Ajoute une entrée (ou une liste d'entrées, en une seule écriture) au journal du profil actif.
+         Rien sans profil. */
+      noter: function (liste) {
+        if (!actif || !liste) return false;
+        var c = "ga-stats@" + actif, j = mem[c] && Array.isArray(mem[c].j) ? mem[c].j.slice() : [], t = Date.now(), ajout = 0;
+        [].concat(liste).forEach(function (e) {
+          var o = entree(Object.assign({}, e, { t: t }));
+          if (!o) return;
+          /* Une leçon ou une fiche rouverte dans la demi-heure ne compte qu'une fois */
+          if (o.s === "vue") for (var i = j.length - 1; i >= 0 && t - j[i].t < 1800000; i--) if (j[i].s === "vue" && j[i].m === o.m && j[i].k === o.k) return;
+          j.push(o); ajout++;
+        });
+        if (!ajout) return false;
+        if (j.length > MAX_JOURNAL) j = j.slice(j.length - MAX_JOURNAL);
+        var v = { v: 1, majLe: new Date().toISOString(), j: j };
+        mem[c] = v;
+        /* Stockage plein (poste partagé par beaucoup d'élèves) : on garde la moitié la plus récente
+           du journal plutôt que de ne plus rien enregistrer. */
+        if (LS) for (var essai = 0; essai < 4; essai++) {
+          try { LS.setItem(c, JSON.stringify(v)); break; }
+          catch (x) { v = { v: 1, majLe: v.majLe, j: v.j.slice(Math.floor(v.j.length / 2)) }; mem[c] = v; }
+        }
+        memoNom(); sauverEnLigne();
         return true;
       },
       /* Journal du profil actif, du plus ancien au plus récent. Un test diagnostic passé avant
          l'arrivée du journal y figure quand même, d'après le résultat gardé dans le profil. */
       journal: function () {
         if (!actif) return [];
-        var s = mem["ga-stats@" + actif], j = s && Array.isArray(s.j) ? s.j.slice() : [];
+        var j = fusionStats(mem["ga-stats@" + actif], null).j;
         var d = mem["ga-diagnostic@" + actif], td = d && Date.parse(d.date);
         if (td && !j.some(function (e) { return e.s === "test" && Math.abs(e.t - td) < 60000; })) {
-          j.push({ t: td, s: "test", niv: d.niveau, n: d.palierAtteint || "" });
-          Object.keys(d.marqueurs || {}).forEach(function (m) { var x = d.marqueurs[m]; j.push({ t: td, s: "diag", m: m, ok: x.ok, tot: x.total }); });
+          var e0 = entree({ t: td, s: "test", niv: d.niveau, n: d.palierAtteint }); if (e0) j.push(e0);
+          Object.keys(d.marqueurs || {}).forEach(function (m) { var x = d.marqueurs[m] || {}, e = entree({ t: td, s: "diag", m: m, ok: x.ok, tot: x.total }); if (e) j.push(e); });
           j.sort(function (a, b) { return a.t - b.t; });
         }
         return j;
@@ -248,14 +276,14 @@
           Object.keys(distant).forEach(function (k) {
             var dv = distant[k], lv = mem[k];
             var plusRecent;
-            if (lv == null) plusRecent = true;
-            else if (k.indexOf("ga-progression") === 0) plusRecent = (dv.meilleur == null ? -1 : dv.meilleur) > (lv.meilleur == null ? -1 : lv.meilleur);
-            else if (k === "ga-profils") plusRecent = false; /* fusion ci-dessous */
-            else if (k.indexOf("ga-stats") === 0) {
+            if (k.indexOf("ga-stats") === 0) {
               plusRecent = false;
               var fs = fusionStats(lv, dv);
               if (fs.j.length !== ((lv && lv.j) || []).length) { ecrireUne(k, fs); change.push(k); }
             }
+            else if (lv == null) plusRecent = true;
+            else if (k.indexOf("ga-progression") === 0) plusRecent = (dv.meilleur == null ? -1 : dv.meilleur) > (lv.meilleur == null ? -1 : lv.meilleur);
+            else if (k === "ga-profils") plusRecent = false; /* fusion ci-dessous */
             else plusRecent = date(dv) > date(lv);
             if (plusRecent) { ecrireUne(k, dv); change.push(k); }
           });

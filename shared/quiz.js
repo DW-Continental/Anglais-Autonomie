@@ -34,8 +34,9 @@
         it.querySelector(".fb").innerHTML = (good ? '<span class="ok">Juste.</span> ' : '<span class="bad">' + (s ? "À revoir." : "Pas de réponse.") + "</span> Réponse : <span" + LANGUE.attr(x[2]) + ">" + x[2] + "</span>. ") + "<span" + LANGUE.attr(x[3]) + ">" + x[3] + "</span>";
       });
       q.querySelector(".score").textContent = ok + " / " + q._list.length;
-      /* Statistiques : une série compte une fois, à la première correction avec au moins une réponse */
-      if (!q._note && stats() && q.querySelector(".opts .sel")) { q._note = true; stats().noter({ s: source(), m: marqueur(q), ok: ok, tot: q._list.length }); }
+      /* Statistiques : une série compte une fois, à la première correction, sur les questions répondues */
+      var rep = q.querySelectorAll(".opts .sel").length;
+      if (!q._note && stats() && rep) { q._note = true; stats().noter({ s: source(), m: marqueur(q), ok: ok, tot: rep }); }
     }
     if (e.target.closest(".rst")) build(q, q._list);
   });
