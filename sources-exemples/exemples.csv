@@ -1,55 +1,55 @@
 ﻿id;code;niveau;statut;phrase;cible;gutenberg;titre;auteur;deces;note
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-;;;;;;;;;;
-g58947-6cda71;V-S;A1;candidat;If you have never been in a mangrove swamp, it is difficult to imagine what it looks like.;it looks;58947;Doctor Dolittle's Post Office;Hugh Lofting;1947;-s de la 3e personne au présent
-g58947-ce1129;V-S;A1;candidat;He always seems to be in need of money.;He always seems;58947;Doctor Dolittle's Post Office;Hugh Lofting;1947;-s de la 3e personne au présent
-g7132-432d3f;V-S;A2;candidat;It seems to me that before you are in a position to strike, the enthusiasm and courage of your people will have vanished.;It seems;7132;The Purple Land Being the Narrative of One Richard Lamb's Adventures in The Banda Orientál, in South America, as Told By Himself;W. H. Hudson;1922;-s de la 3e personne au présent
-g7132-d0bf42;V-S;A1;candidat;Only tell me before going that you forgive me, for it makes me very unhappy to think that I have offended you.;it makes;7132;The Purple Land Being the Narrative of One Richard Lamb's Adventures in The Banda Orientál, in South America, as Told By Himself;W. H. Hudson;1922;-s de la 3e personne au présent
-g12509-740754;V-S;A1;candidat;He seems very impulsive and headstrong.;He seems;12509;The Moon Rock;Arthur J. Rees;1942;-s de la 3e personne au présent
-g12509-d123ed;V-S;A1;candidat;It seems to me that I've been kept in the dark.;It seems;12509;The Moon Rock;Arthur J. Rees;1942;-s de la 3e personne au présent
-g42545-9a8880;V-S;A1;candidat;However, it makes little difference what government deals with them, I suppose.;it makes;42545;The Radio Detectives in the Jungle;A. Hyatt Verrill;1954;-s de la 3e personne au présent
-g42545-31ef18;V-S;A1;candidat;It seems to me we’ve come to the end of the trail and might as well go back.;It seems;42545;The Radio Detectives in the Jungle;A. Hyatt Verrill;1954;-s de la 3e personne au présent
-g512-5a0a65;V-S;A1;candidat;Yet hither he comes, year after year, to this gloomy banquet, and sits among the guests like a marble statue.;he comes;512;Mosses from an old manse;Nathaniel Hawthorne;1864;-s de la 3e personne au présent
-g512-6d7a63;V-S;A1;candidat;Now that I have acquired a little common sense, it makes me laugh to think of it.;it makes;512;Mosses from an old manse;Nathaniel Hawthorne;1864;-s de la 3e personne au présent
-g28958-9dfafb;V-S;A1;candidat;A converted Mohawk has been scouting for us, and he says that the Onondagas blame you for that whole galley business.;he says;28958;The Road to Frontenac;Samuel Merwin;1936;-s de la 3e personne au présent
-g28958-645aa1;V-S;A1;candidat;The girl is a spirited little thing, and she takes it hard.;she takes;28958;The Road to Frontenac;Samuel Merwin;1936;-s de la 3e personne au présent
-g29573-358ba5;V-S;A1;candidat;Where, think you, he comes from?;he comes;29573;The O'Ruddy: A Romance;Stephen Crane;1912;-s de la 3e personne au présent
-g29573-c357f5;V-S;A1;candidat;"Then nobody looks at you and demands: ""Who is this fellow?""";nobody looks;29573;The O'Ruddy: A Romance;Stephen Crane;1912;-s de la 3e personne au présent
-g558-19059d;V-S;A1;candidat;It’s Mr ’Eath, and he wants to speak to you personally.;he wants;558;The Thirty-Nine Steps;John Buchan;1940;-s de la 3e personne au présent
-g558-9b89cb;V-S;A1;candidat;It means that they have some deep scheme on foot in London which they reckon is going to win out.;It means;558;The Thirty-Nine Steps;John Buchan;1940;-s de la 3e personne au présent
-g15355-4bd19d;V-S;A1;candidat;I wonder where they stop, or whether it goes through to the other side of the world.;it goes;15355;Nautilus;Laura Elizabeth Howe Richards;1943;-s de la 3e personne au présent
-g15355-3584c4;V-S;A1;candidat;He's some sort of kin to father, and he says he's my guardian by law.;he says;15355;Nautilus;Laura Elizabeth Howe Richards;1943;-s de la 3e personne au présent
-g33846-c7f768;V-S;A1;candidat;"""You got him comin',"" commented Charlie, who, it seems, had been noticing.";it seems;33846;The Tent Dwellers;Albert Bigelow Paine;1937;-s de la 3e personne au présent
-g33846-fa5ff5;V-S;A1;candidat;It seems hardly necessary to say that we expected to do little shooting.;It seems;33846;The Tent Dwellers;Albert Bigelow Paine;1937;-s de la 3e personne au présent
+g3795-f505dd;V-PART;B1;rejete;"I dare say; meantime, we will see how we get on together, and perhaps your father will be willing leave you for the summer if he is away.";get on;3795;Under the Lilacs;Louisa May Alcott;1888;Verbe à particule
+g3795-e9b483;C-COND;B2;valide;"""Ben Brown, I'll never forget what you've done for Celia this day, or say 'bow-legs' again as long as I live.""";as long as;3795;Under the Lilacs;Louisa May Alcott;1888;Autres expressions de l'hypothèse
+g3795-1112a2;V-PART;A2;valide;Come along, and learn right away, and never get into scrapes like most fellows.;get into;3795;Under the Lilacs;Louisa May Alcott;1888;Verbe à particule
+g3795-f22f0e;C-IND;B1;rejete;Miss Celia said I Might do what I pleased, all day.;said I Might;3795;Under the Lilacs;Louisa May Alcott;1888;Discours indirect : concordance des temps
+g3795-59e7e9;C-IND;B1;valide;Yes, he said he might go as far as California, and if he did he'd send for me.;said he might;3795;Under the Lilacs;Louisa May Alcott;1888;Discours indirect : concordance des temps
+g3795-032a38;C-REL;C1;valide;For a mile or more they went, then she paused at a pair of bars, which were let down to allow the carts to pass into the wide hay-fields beyond.;which;3795;Under the Lilacs;Louisa May Alcott;1888;Relative explicative en which (après une virgule)
+g3795-3cd606;V-ASP;B1;rejete;Why, last Fourth at this time, I was rumbling though Boston streets on top of our big car, all in my best toggery.;was rumbling;3795;Under the Lilacs;Louisa May Alcott;1888;Be + ing
+g3795-6a4d18;N-PRO;B1;rejete;"""I'll fix it;"" and Ben went up the pine like a squirrel, tied a stout knot, and swung himself down again before Thorny could get out of the chair.";himself;3795;Under the Lilacs;Louisa May Alcott;1888;Pronom réfléchi
+g3795-c1c0b0;S-SUJ;B1;valide;"""What shall we do now?"" asked Betty, feeling as if it would be very difficult to settle down to a quiet tea-party after such unusual excitement.";it would be very difficult to;3795;Under the Lilacs;Louisa May Alcott;1888;Sujet it
+g3795-2f452c;V-MOD;C1;valide;"Again Ben gazed, but the field was full of early flowers; and, if a long pencil had not pointed to a dandelion close by, he would have been lost.";would have been;3795;Under the Lilacs;Louisa May Alcott;1888;Modal + have + participe passé
+g3795-5b9c94;V-ASP;A2;rejete;"Nobody is going to boss me but Miss Celia; so I'll learn hymns if she wants me to.";is going;3795;Under the Lilacs;Louisa May Alcott;1888;Be + ing
+g3795-3fffa3;N-PRO;A2;valide;"""I'll promise fast enough if you won't tell anyone about this,"" answered Sam, surveying himself and his surroundings with great disgust.";himself;3795;Under the Lilacs;Louisa May Alcott;1888;Pronom réfléchi
+g3795-03a97e;C-REL;C1;valide;Ben was absorbed in his flags, which were sprinkled all down the avenue with a lavish display, suggesting several Fourth of Julys rolled into one.;which;3795;Under the Lilacs;Louisa May Alcott;1888;Relative explicative en which (après une virgule)
+g3795-4c06d2;V-MOD;B1;rejete;"""And Ben said he ought to be in it pigpen.""";ought to;3795;Under the Lilacs;Louisa May Alcott;1888;Modaux et équivalents
+g3795-0ec3ed;N-GEN;A2;valide;"""Bab was always teasing me for fireworks, but I guess she has had enough for the present,"" laughed Thorny, who was gallantly escorting Bab's mother up the avenue.";Bab's mother;3795;Under the Lilacs;Louisa May Alcott;1888;Génitif en 's
+g3795-2ef999;N-GEN;A1;valide;"""If I can bring one lost lamb into the fold, I shall be the fitter for a shepherd's wife, by-and-by.""";shepherd's wife;3795;Under the Lilacs;Louisa May Alcott;1888;Génitif en 's
+g3795-aa850c;C-COND;C1;valide;"Like most boys, he hated work, unless it was of a sort which just suited him; then he could toil like a beaver and never tire.";unless;3795;Under the Lilacs;Louisa May Alcott;1888;Autres expressions de l'hypothèse
+g3795-1a7ac7;V-PASS;B2;valide;Ben was flattered by his interest in the dear dog, and opened out so delightfully that he soon charmed the other by his lively tales of circus-life.;was flattered by;3795;Under the Lilacs;Louisa May Alcott;1888;Voix passive avec by
+g3795-17f62f;V-PASS;B2;valide;The children were much disappointed, but were appeased by a promise that they should all go to pay their respects in the morning.;were appeased by;3795;Under the Lilacs;Louisa May Alcott;1888;Voix passive avec by
+g3795-5748b5;S-SUJ;A1;valide;There is a tree, and such an agile boy as Ben could swing in and out easily.;There is a tree;3795;Under the Lilacs;Louisa May Alcott;1888;Sujet there
+g296-7cff10;V-ASP;A2;valide;Jasper was waiting for him, not wholly without anxiety, for it was very unusual for Frank to be late.;was waiting;296;The Cash Boy;Horatio Alger Jr.;1899;Be + ing
+g296-764769;N-PRO;A2;valide;Use them for Grace and yourself.;yourself;296;The Cash Boy;Horatio Alger Jr.;1899;Pronom réfléchi
+g296-f346af;V-MOD;B2;valide;I suppose I ought to feel a patriotic fervor about setting foot once more on my native shore, but I don’t believe in nonsense.;ought to;296;The Cash Boy;Horatio Alger Jr.;1899;Modaux et équivalents
+g296-748024;V-PART;B1;valide;Our expenses were small, and we got on comfortably, and should have continued to do so, but that Mr. Fowler met with an accident which partially disabled him.;got on;296;The Cash Boy;Horatio Alger Jr.;1899;Verbe à particule
+g296-7106c0;V-PASS;B2;rejete;The conversation was interrupted by the arrival of the coffee and roast beet, which both he and his new friend attacked with vigor.;was interrupted by;296;The Cash Boy;Horatio Alger Jr.;1899;Voix passive avec by
+g296-a6e8a7;N-GEN;A1;valide;“How do, aunt?” said Thomas Bradley, carelessly, as he entered the housekeeper’s room.;housekeeper’s room;296;The Cash Boy;Horatio Alger Jr.;1899;Génitif en 's
+g296-c7b80a;C-COND;C1;rejete;Your hand is good enough for a copyist, but you are correct in supposing that work of that kind is hard to get.;supposing;296;The Cash Boy;Horatio Alger Jr.;1899;Autres expressions de l'hypothèse
+g296-3b49d4;S-SUJ;A1;valide;“There is some mistake, I am sure,” he said.;There is some mistake;296;The Cash Boy;Horatio Alger Jr.;1899;Sujet there
+g296-418e33;C-REL;C1;rejete;He packed his scanty wardrobe into the trunk, which, small as it was he was unable to fill, and had it carried to Mr. Wharton’s house.;which;296;The Cash Boy;Horatio Alger Jr.;1899;Relative explicative en which (après une virgule)
+g296-7eb2e8;C-IND;B1;valide;He said he had the headache.;said he had;296;The Cash Boy;Horatio Alger Jr.;1899;Discours indirect : concordance des temps
+g296-6786bf;C-COND;B2;valide;“If I had known you thought of engaging a reader, I would have asked you to engage my nephew.”;If I had known … I would have asked;296;The Cash Boy;Horatio Alger Jr.;1899;Hypothèse irréelle dans le passé : if + had + participe passé, puis would have + participe passé.
+g296-104bc6;V-ASP;B1;valide;The fact is, I have been trying to recall your last name, but it’s gone from me.;I have been trying;296;The Cash Boy;Horatio Alger Jr.;1899;Have been + ing : une activité commencée dans le passé et toujours en cours.
+g296-415281;V-MOD;B2;valide;You must have enjoyed visiting so many famous cities.;must have enjoyed;296;The Cash Boy;Horatio Alger Jr.;1899;Must have + participe passé : une déduction sur le passé.
+g296-cd4243;C-REL;B1;valide;He wished to inquire the name of the boy whose appearance had so powerfully impressed him but he determined not to do so at present.;whose appearance;296;The Cash Boy;Horatio Alger Jr.;1899;Whose : relatif de possession (le garçon dont l'apparence…).
+g58947-6cda71;V-S;A1;valide;If you have never been in a mangrove swamp, it is difficult to imagine what it looks like.;it looks;58947;Doctor Dolittle's Post Office;Hugh Lofting;1947;-s de la 3e personne au présent
+g58947-ce1129;V-S;A1;valide;He always seems to be in need of money.;He always seems;58947;Doctor Dolittle's Post Office;Hugh Lofting;1947;-s de la 3e personne au présent
+g7132-432d3f;V-S;A2;valide;It seems to me that before you are in a position to strike, the enthusiasm and courage of your people will have vanished.;It seems;7132;The Purple Land Being the Narrative of One Richard Lamb's Adventures in The Banda Orientál, in South America, as Told By Himself;W. H. Hudson;1922;-s de la 3e personne au présent
+g7132-d0bf42;V-S;A1;valide;Only tell me before going that you forgive me, for it makes me very unhappy to think that I have offended you.;it makes;7132;The Purple Land Being the Narrative of One Richard Lamb's Adventures in The Banda Orientál, in South America, as Told By Himself;W. H. Hudson;1922;-s de la 3e personne au présent
+g12509-740754;V-S;A1;valide;He seems very impulsive and headstrong.;He seems;12509;The Moon Rock;Arthur J. Rees;1942;-s de la 3e personne au présent
+g12509-d123ed;V-S;A1;valide;It seems to me that I've been kept in the dark.;It seems;12509;The Moon Rock;Arthur J. Rees;1942;-s de la 3e personne au présent
+g42545-9a8880;V-S;A1;valide;However, it makes little difference what government deals with them, I suppose.;it makes;42545;The Radio Detectives in the Jungle;A. Hyatt Verrill;1954;-s de la 3e personne au présent
+g42545-31ef18;V-S;A1;valide;It seems to me we’ve come to the end of the trail and might as well go back.;It seems;42545;The Radio Detectives in the Jungle;A. Hyatt Verrill;1954;-s de la 3e personne au présent
+g512-5a0a65;V-S;A1;valide;Yet hither he comes, year after year, to this gloomy banquet, and sits among the guests like a marble statue.;he comes;512;Mosses from an old manse;Nathaniel Hawthorne;1864;-s de la 3e personne au présent
+g512-6d7a63;V-S;A1;valide;Now that I have acquired a little common sense, it makes me laugh to think of it.;it makes;512;Mosses from an old manse;Nathaniel Hawthorne;1864;-s de la 3e personne au présent
+g28958-9dfafb;V-S;A1;valide;A converted Mohawk has been scouting for us, and he says that the Onondagas blame you for that whole galley business.;he says;28958;The Road to Frontenac;Samuel Merwin;1936;-s de la 3e personne au présent
+g28958-645aa1;V-S;A1;valide;The girl is a spirited little thing, and she takes it hard.;she takes;28958;The Road to Frontenac;Samuel Merwin;1936;-s de la 3e personne au présent
+g29573-358ba5;V-S;A1;valide;Where, think you, he comes from?;he comes;29573;The O'Ruddy: A Romance;Stephen Crane;1912;-s de la 3e personne au présent
+g29573-c357f5;V-S;A1;valide;"Then nobody looks at you and demands: ""Who is this fellow?""";nobody looks;29573;The O'Ruddy: A Romance;Stephen Crane;1912;-s de la 3e personne au présent
+g558-19059d;V-S;A1;valide;It’s Mr ’Eath, and he wants to speak to you personally.;he wants;558;The Thirty-Nine Steps;John Buchan;1940;-s de la 3e personne au présent
+g558-9b89cb;V-S;A1;valide;It means that they have some deep scheme on foot in London which they reckon is going to win out.;It means;558;The Thirty-Nine Steps;John Buchan;1940;-s de la 3e personne au présent
+g15355-4bd19d;V-S;A1;valide;I wonder where they stop, or whether it goes through to the other side of the world.;it goes;15355;Nautilus;Laura Elizabeth Howe Richards;1943;-s de la 3e personne au présent
+g15355-3584c4;V-S;A1;valide;He's some sort of kin to father, and he says he's my guardian by law.;he says;15355;Nautilus;Laura Elizabeth Howe Richards;1943;-s de la 3e personne au présent
+g33846-c7f768;V-S;A1;valide;"""You got him comin',"" commented Charlie, who, it seems, had been noticing.";it seems;33846;The Tent Dwellers;Albert Bigelow Paine;1937;-s de la 3e personne au présent
+g33846-fa5ff5;V-S;A1;valide;It seems hardly necessary to say that we expected to do little shooting.;It seems;33846;The Tent Dwellers;Albert Bigelow Paine;1937;-s de la 3e personne au présent
