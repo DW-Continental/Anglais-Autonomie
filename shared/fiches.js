@@ -21,6 +21,7 @@
         try { window.QUIZ[s.dataset.quiz] = JSON.parse(s.textContent); } catch (e) {}
       });
       if (window.QUIZ_RENDRE) window.QUIZ_RENDRE(art);
+      if (window.EXEMPLES) window.EXEMPLES.bloc(art, art.dataset.ancre);  /* « Dans les textes », s'il y a des exemples */
       art.dataset.etat = "pret";
     }).catch(function () {
       attente.textContent = "La fiche n'a pas pu être chargée. Vérifiez la connexion, puis rechargez la page.";
