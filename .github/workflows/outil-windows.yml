@@ -1,0 +1,38 @@
+# Fabrique l'outil « Banque d'exemples » pour Windows (un seul .exe, sans Python à installer).
+# Sur main : le .exe est publié dans la version « outil-exemples » du dépôt (page Releases),
+# à l'adresse fixe https://github.com/DW-Continental/Anglais-Autonomie/releases/download/outil-exemples/Banque-exemples.exe
+# Sur une autre branche : publié en préversion « outil-exemples-essai », pour l'essayer avant fusion.
+name: Outil Windows
+on:
+  push:
+    paths:
+      - "sources-exemples/**"
+      - "!sources-exemples/exemples.csv"
+      - "!sources-exemples/README.md"
+      - ".github/workflows/outil-windows.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller==6.11.1
+      - name: Fabriquer le .exe
+        run: pyinstaller --onefile --windowed --name Banque-exemples --add-data "sources-exemples/motifs.csv;." --add-data "shared/registre.js;." sources-exemples/outil_exemples.py
+      - name: Essai rapide (lecture des motifs et du registre embarqués)
+        shell: bash
+        run: python -c "import sys; sys.path.insert(0,'sources-exemples'); import outil_exemples as o; assert len(o.charger_motifs())>=30; assert len(o.marqueurs(open('shared/registre.js',encoding='utf-8').read()))>=30; print('ok')"
+      - name: Publier le .exe
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then tag=outil-exemples; titre="Outil Banque d'exemples (Windows)"; pre=""; else tag=outil-exemples-essai; titre="Outil Banque d'exemples (essai)"; pre="--prerelease"; fi
+          gh release delete "$tag" -y --cleanup-tag || true
+          gh release create "$tag" dist/Banque-exemples.exe --target "$GITHUB_SHA" --title "$titre" $pre --latest=false \
+            --notes "Placez Banque-exemples.exe dans le dossier Repository (à côté de « Gutenberg classiques anglais ») et double-cliquez dessus. Version du commit $GITHUB_SHA."

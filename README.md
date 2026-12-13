@@ -40,7 +40,7 @@ Toutes les questions ont le même format : `[question, [options], bonne réponse
 
 ## Banque d'exemples
 
-Des phrases authentiques tirées des livres du dossier Repository, par marqueur et par niveau. Pour en ajouter : `python3 sources-exemples/extraire_exemples.py --marqueur C-COND` propose des candidates, on les relit dans `sources-exemples/exemples.csv` (statut `valide` ou `rejete`), puis le build les publie. Détails dans [sources-exemples/README.md](sources-exemples/README.md).
+Des phrases authentiques tirées des livres du dossier Repository, par marqueur et par niveau. Pour en ajouter : `python3 sources-exemples/extraire_exemples.py --marqueur C-COND` propose des candidates, on les relit dans `sources-exemples/exemples.csv` (statut `valide` ou `rejete`), puis le build les publie. Sans ligne de commande : l'outil Windows [Banque-exemples.exe](https://github.com/DW-Continental/Anglais-Autonomie/releases/download/outil-exemples/Banque-exemples.exe), à placer dans le dossier Repository ; on dépose ensuite `exemples.csv` sur GitHub et le site se met à jour tout seul. Détails dans [sources-exemples/README.md](sources-exemples/README.md).
 
 ## Contrôles automatiques
 

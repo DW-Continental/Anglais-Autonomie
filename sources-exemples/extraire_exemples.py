@@ -144,9 +144,11 @@ def phrases(texte):
 
 # --- Les motifs -----------------------------------------------------------------------------------
 
-def lire_motifs():
-    with open(MOTIFS, "rb") as f:
-        texte = banque.decoder(f.read())
+def lire_motifs(chemin=MOTIFS, texte=None):
+    """Les motifs, lus dans le fichier donné (ou dans `texte`, le contenu d'un motifs.csv)."""
+    if texte is None:
+        with open(chemin, "rb") as f:
+            texte = banque.decoder(f.read())
     motifs = collections.defaultdict(list)
     for n, l in enumerate(csv.DictReader(io.StringIO(texte, newline=""), delimiter=";"), start=2):
         code, niveau, motif = (l.get("code") or "").strip(), (l.get("niveau") or "").strip(), l.get("motif") or ""
@@ -172,6 +174,65 @@ def niveau_final(niveau, phrase):
 
 def normaliser(phrase):
     return re.sub(r"\W+", " ", phrase.lower()).strip()
+
+
+def chercher(tous, codes, motifs, lignes, nombre, par_livre=2, livres_max=300, anciens=False, graine=None,
+             niveau_impose=None, note_imposee=None, suivi=None):
+    """Cherche jusqu'à `nombre` nouvelles phrases par marqueur dans les livres `tous` (voir livres()).
+    lignes : la banque actuelle (pour ne pas reproposer une phrase). suivi(lus, trouves) : appelé après chaque livre.
+    Renvoie (nouvelles lignes, nombre de livres lus, {code: nombre qui manque encore})."""
+    deja = {normaliser(l["phrase"]) for l in lignes}
+    ids = {l["id"] for l in lignes}
+    reste = {c: nombre for c in codes}
+    nouvelles = []
+    hasard = random.Random(graine)
+    tous = list(tous)
+    hasard.shuffle(tous)
+    lus = 0
+    for livre in tous:
+        if not any(reste.values()) or lus >= livres_max:
+            break
+        if not os.path.isfile(livre["chemin"]):
+            continue
+        with open(livre["chemin"], "rb") as f:
+            texte = f.read().decode("utf-8", errors="replace")
+        lus += 1
+        compte = collections.Counter()
+        candidates = list(phrases(texte))
+        hasard.shuffle(candidates)  # pas toujours les premières pages du livre
+        for s in candidates:
+            if not anciens and ANCIENS.search(s):
+                continue
+            cle = normaliser(s)
+            if cle in deja:
+                continue
+            for code in codes:
+                if not reste[code] or compte[code] >= par_livre:
+                    continue
+                for rx, niveau, description in motifs[code]:
+                    m = rx.search(s)
+                    if not m:
+                        continue
+                    cible = m.group(0).strip().lstrip("“\"‘").strip()
+                    if not cible:
+                        continue
+                    ident = f"g{livre['gutenberg']}-{hashlib.sha1(s.encode('utf-8')).hexdigest()[:6]}"
+                    if ident in ids:
+                        continue
+                    nouvelles.append({"id": ident, "code": code, "niveau": niveau_impose or niveau_final(niveau, s),
+                                      "statut": "candidat", "phrase": s, "cible": cible, "gutenberg": livre["gutenberg"],
+                                      "titre": livre["titre"], "auteur": livre["auteur"], "deces": livre["deces"],
+                                      "note": note_imposee if note_imposee is not None else description[:1].upper() + description[1:]})
+                    ids.add(ident)
+                    deja.add(cle)
+                    reste[code] -= 1
+                    compte[code] += 1
+                    break
+                if cle in deja:
+                    break  # une phrase ne va qu'à un seul marqueur
+        if suivi:
+            suivi(lus, len(nouvelles))
+    return nouvelles, lus, reste
 
 
 # --- Commandes ------------------------------------------------------------------------------------
@@ -207,55 +268,10 @@ def extraire(args, motifs):
                          "Ajoutez une ligne à motifs.csv, ou donnez un motif avec --motif.")
 
     lignes = banque.lire()
-    deja = {normaliser(l["phrase"]) for l in lignes}
-    ids = {l["id"] for l in lignes}
-    reste = {c: args.nombre for c in codes}
-    nouvelles = []
-    hasard = random.Random(args.graine)
     tous = livres(chemin_corpus(args.corpus))
-    hasard.shuffle(tous)
-    lus = 0
-    for livre in tous:
-        if not any(reste.values()) or lus >= args.livres_max:
-            break
-        if not os.path.isfile(livre["chemin"]):
-            continue
-        with open(livre["chemin"], "rb") as f:
-            texte = f.read().decode("utf-8", errors="replace")
-        lus += 1
-        par_livre = collections.Counter()
-        candidates = list(phrases(texte))
-        hasard.shuffle(candidates)  # pas toujours les premières pages du livre
-        for s in candidates:
-            if not args.anciens and ANCIENS.search(s):
-                continue
-            cle = normaliser(s)
-            if cle in deja:
-                continue
-            for code in codes:
-                if not reste[code] or par_livre[code] >= args.par_livre:
-                    continue
-                for rx, niveau, description in motifs[code]:
-                    m = rx.search(s)
-                    if not m:
-                        continue
-                    cible = m.group(0).strip().lstrip("“\"‘").strip()
-                    if not cible:
-                        continue
-                    ident = f"g{livre['gutenberg']}-{hashlib.sha1(s.encode('utf-8')).hexdigest()[:6]}"
-                    if ident in ids:
-                        continue
-                    nouvelles.append({"id": ident, "code": code, "niveau": args.niveau or niveau_final(niveau, s),
-                                      "statut": "candidat", "phrase": s, "cible": cible, "gutenberg": livre["gutenberg"],
-                                      "titre": livre["titre"], "auteur": livre["auteur"], "deces": livre["deces"],
-                                      "note": args.note if args.note is not None else description[:1].upper() + description[1:]})
-                    ids.add(ident)
-                    deja.add(cle)
-                    reste[code] -= 1
-                    par_livre[code] += 1
-                    break
-                if cle in deja:
-                    break  # une phrase ne va qu'à un seul marqueur
+    nouvelles, lus, reste = chercher(tous, codes, motifs, lignes, args.nombre, par_livre=args.par_livre,
+                                     livres_max=args.livres_max, anciens=args.anciens, graine=args.graine,
+                                     niveau_impose=args.niveau, note_imposee=args.note)
 
     for l in nouvelles:
         print(f"  [{l['code']} {l['niveau']}] {l['phrase']}")
