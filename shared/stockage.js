@@ -3,7 +3,9 @@
      rien d'autre) et le choisit en arrivant. Résultat du test, progression et réglages d'affichage
      sont rangés dans le profil actif.
    - Le profil actif est retenu pour l'onglet en cours seulement : sur un poste partagé, l'élève
-     suivant choisit le sien.
+     suivant choisit le sien. Exception : un onglet ouvert depuis un lien de l'application (clic,
+     clic molette, « ouvrir dans un nouvel onglet ») reprend le profil de l'onglet d'origine, grâce à
+     un relais qui ne vaut que quelques secondes (RELAIS_MS).
    - Lieux de stockage : le navigateur (localStorage), à défaut le nom de l'onglet (window.name), et,
      dans l'application en ligne sur claude.ai, un espace privé par compte (capacité db).
    STOCK.get(cle) / STOCK.set(cle, valeur) lisent et écrivent dans le profil actif.
@@ -47,6 +49,28 @@
   if (!actif) actif = lireNom("gpa");
   function profils() { var p = mem["ga-profils"]; return p && typeof p === "object" ? p : {}; }
   if (actif && !profils()[actif]) actif = null;
+
+  /* Relais vers un nouvel onglet : au clic sur un lien interne, l'onglet d'origine note son profil
+     actif avec l'heure ; un onglet qui s'ouvre sans profil le reprend si la note est toute récente.
+     Un onglet ouvert plus tard, à la main, demande toujours de choisir son profil. */
+  var RELAIS = "parcours-relais", RELAIS_MS = 30000;
+  if (!actif && LS) {
+    try {
+      var rel = JSON.parse(LS.getItem(RELAIS) || "null");
+      if (rel && profils()[rel.id] && Date.now() - rel.t >= 0 && Date.now() - rel.t < RELAIS_MS) {
+        actif = rel.id;
+        if (SS) SS.setItem("ga-actif", actif);
+        ecrireNom("gpa", actif);
+      }
+    } catch (e) {}
+  }
+  function noterRelais(e) {
+    if (!actif || !LS) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.origin !== location.origin) return;
+    try { LS.setItem(RELAIS, JSON.stringify({ id: actif, t: Date.now() })); } catch (x) {}
+  }
+  ["click", "auxclick", "contextmenu"].forEach(function (t) { document.addEventListener(t, noterRelais, true); });
 
   function cle(k) {
     if (PAR_PROFIL.indexOf(k) < 0) return k;
