@@ -1,5 +1,5 @@
 /* Service worker : met toute l'application en cache pour l'usage hors ligne. */
-const VERSION = "gp-c304207e01";
+const VERSION = "gp-ea51a21ecc";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
@@ -137,7 +137,8 @@ const FICHIERS = [
 "shared/registre.js",
 "shared/sommaire.js",
 "shared/stockage.js",
-"shared/style.css"
+"shared/style.css",
+"stats.html"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(["./", ...FICHIERS])).then(() => self.skipWaiting()));

@@ -25,7 +25,7 @@
       if (l.code && n >= 0) NIV[l.code] = n;
     });
   }
-  var LIBRES = ["index.html", "diagnostic.html", "bibliographie.html", "profil.html", ""];
+  var LIBRES = ["index.html", "diagnostic.html", "bibliographie.html", "profil.html", "stats.html", ""];
   var page = (location.pathname.split("/").pop() || "index.html");
   var S = window.STOCK || { get: function () { return null; }, set: function () {}, surChange: function () {} };
 

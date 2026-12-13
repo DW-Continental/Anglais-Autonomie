@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes statistiques</title>
+<meta name="claude:search" content="Statistiques du profil d'un élève : marqueurs d'erreur travaillés, fréquence, taux de réussite, évolution, niveau aux tests diagnostics, erreurs relevées dans les copies. Calculées sur l'appareil, rien n'est envoyé.">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+[hidden]{display:none!important}
+.note{font-size:15px;color:var(--mute)}
+.note a,.s p a{color:var(--acc);font-weight:600}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:14px 0 0}
+.tuile{background:var(--bg);border-radius:10px;padding:12px 14px}
+.tuile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tuile span{display:block;font-size:14px;line-height:1.35;color:var(--mute);margin-top:4px}
+.graphe{display:flex;align-items:flex-end;gap:4px;height:150px;margin:12px 0 0;border-bottom:1px solid var(--line);padding-top:8px}
+.graphe button{all:unset;flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:pointer;position:relative}
+.graphe button i{display:block;background:var(--acc);border-radius:4px 4px 0 0;min-height:0}
+.graphe button.vide i{background:none}
+.graphe button[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:1px}
+.graphe button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.graphe button em{font-style:normal;font-size:12px;color:var(--mute);text-align:center;margin-bottom:2px;font-variant-numeric:tabular-nums}
+.axe{display:flex;gap:4px;font-size:12px;color:var(--mute);margin-top:4px}
+.axe span{flex:1 1 0;text-align:center;white-space:nowrap;overflow:visible}
+.legende{min-height:1.5em;font-size:15px;margin:8px 0 0;font-weight:600}
+.mks{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.mks li{padding:12px 2px;border-bottom:1px solid var(--line)}
+.mks .tete{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mks .code{font-weight:700;color:var(--acc);min-width:4.2em}
+.mks .titre{flex:1 1 12em;font-weight:600}
+.jauge{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
+.jauge .fond{flex:1;height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.jauge .fond i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.jauge b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.detail{font-size:14px;color:var(--mute)}
+.detail a{color:var(--acc);font-weight:600}
+.tend{font-size:14px;font-weight:600;white-space:nowrap}
+.tend.up{color:var(--ok)}.tend.down{color:var(--bad)}.tend.eq{color:var(--mute)}
+.st{display:inline-block;font-size:13px;font-weight:600;border-radius:12px;padding:0 8px;border:1px solid var(--line);white-space:nowrap}
+.st-acquis{color:var(--ok);border-color:var(--ok)}.st-consolider{color:var(--ink)}.st-travailler{color:var(--bad);border-color:var(--bad)}
+.tri{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0;font-size:15px}
+.tri button{min-height:38px;font-size:15px;padding:0 12px}
+.tri button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.niveaux{list-style:none;padding:0;margin:10px 0 0}
+.niveaux li{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.niveaux .pal{display:flex;gap:3px}
+.niveaux .pal span{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--bg);color:var(--mute)}
+.niveaux .pal span.ok{background:var(--acc);color:var(--on-acc)}
+.niveaux .d{min-width:6.5em;color:var(--mute);font-size:15px}
+.journal{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.journal li{padding:6px 0;border-bottom:1px solid var(--line)}
+.journal .d{color:var(--mute);margin-right:6px}
+details summary{cursor:pointer;font-weight:600;margin:10px 0 4px}
+.tw{overflow-x:auto}
+</style>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Mes statistiques</h1>
+<p id="intro">Ce que vous avez travaillé, à quelle fréquence, et comment vos résultats évoluent. Tout est calculé sur cet appareil : rien n'est envoyé.</p>
+</header>
+<main>
+<section class="s" id="sansProfil" hidden>
+<h2>Choisissez d'abord votre profil</h2>
+<p>Les statistiques sont rangées dans votre profil. <a href="profil.html">Créer ou choisir mon profil</a></p>
+</section>
+
+<section class="s" id="vide" hidden>
+<h2>Pas encore d'activité</h2>
+<p>Vos statistiques se rempliront au fil du travail : passez le <a href="diagnostic.html">test diagnostic</a>, corrigez une série dans <a href="atelier.html">S'entraîner</a>, répondez aux questions d'une leçon ou de <a href="acquis.html">Vérifier mes acquis</a>.</p>
+<p class="note">Les séries faites avant l'arrivée de cette page n'ont pas été enregistrées : seul le dernier test diagnostic est repris.</p>
+</section>
+
+<div id="contenu" hidden>
+<section class="s">
+<h2>En résumé</h2>
+<div class="tuiles" id="tuiles"></div>
+</section>
+
+<section class="s">
+<h2>Mon activité</h2>
+<p class="note">Les dix dernières semaines. Touchez une colonne pour voir le détail.</p>
+<h3>Questions corrigées par semaine</h3>
+<div class="graphe" id="gQ" role="group" aria-label="Questions corrigées par semaine"></div>
+<div class="axe" id="aQ" aria-hidden="true"></div>
+<h3>Taux de réussite par semaine</h3>
+<div class="graphe" id="gR" role="group" aria-label="Taux de réussite par semaine"></div>
+<div class="axe" id="aR" aria-hidden="true"></div>
+<p class="legende" id="leg" role="status" aria-live="polite"></p>
+<details><summary>Voir le tableau</summary><div class="tw"><table id="tSem"></table></div></details>
+</section>
+
+<section class="s" id="secNiv" hidden>
+<h2>Mon niveau au test diagnostic</h2>
+<ul class="niveaux" id="niveaux"></ul>
+<p class="note">Paliers réussis à chaque passage, du plus récent au plus ancien. <a href="diagnostic.html">Repasser le test</a></p>
+</section>
+
+<section class="s">
+<h2>Mes marqueurs</h2>
+<p class="note">Pour chaque marqueur travaillé : le taux de réussite aux exercices (atelier, leçons, fiches), le nombre de questions et de séances, et la tendance de vos trois dernières séries par rapport aux précédentes. Le badge reprend votre dernier test diagnostic.</p>
+<div class="tri" role="group" aria-label="Classer les marqueurs"><span>Classer :</span>
+<button type="button" class="ghost" data-tri="revoir" aria-pressed="true">À revoir</button>
+<button type="button" class="ghost" data-tri="frequence" aria-pressed="false">Plus travaillés</button>
+<button type="button" class="ghost" data-tri="recent" aria-pressed="false">Récents</button>
+<button type="button" class="ghost" data-tri="domaine" aria-pressed="false">Domaine</button>
+</div>
+<ul class="mks" id="mks"></ul>
+<details id="dPas"><summary id="sPas"></summary><p class="detail" id="pas"></p></details>
+</section>
+
+<section class="s" id="secCopies" hidden>
+<h2>Erreurs relevées dans mes copies</h2>
+<p class="note">D'après les codes saisis dans <a href="atelier.html">S'entraîner › Fiche personnalisée</a>.</p>
+<ul class="mks" id="copies"></ul>
+</section>
+
+<section class="s" id="secBases" hidden>
+<h2>Bases de la grammaire</h2>
+<p class="note">Résultats dans <a href="acquis.html">Vérifier mes acquis</a>.</p>
+<ul class="mks" id="bases"></ul>
+</section>
+
+<section class="s">
+<h2>Dernières activités</h2>
+<ul class="journal" id="journal"></ul>
+</section>
+</div>
+</main>
+<footer>Les statistiques font partie du profil : elles sont incluses dans la sauvegarde (page <a href="profil.html">Mon profil</a>) et effacées avec lui.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const P=window.STOCK&&STOCK.profils;
+const PAL=["A1","A2","B1","B2","C1"];
+const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
+const BASES={s1:"1. Nature et fonction",s2:"2. Les classes de mots",s3:"3. Le groupe de mots",s4:"4. Les fonctions dans la proposition",s5:"5. Le groupe verbal",s6:"6. La proposition et la phrase",s7:"7. Des bases aux marqueurs d'erreurs",bilan:"Bilan"};
+const EXO=new Set(["atelier","lecon","fiche"]);
+const lecons=(window.APP&&APP.lecons)||[];
+const lecon=c=>lecons.find(l=>l.code===c);
+const titre=c=>{const l=lecon(c);return l?l.titre:c};
+const pc=(ok,tot)=>tot?Math.round(100*ok/tot):null;
+const jour=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const lundi=t=>{const d=new Date(jour(t));d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+const fDate=(t,o)=>new Date(t).toLocaleDateString("fr-FR",o||{day:"numeric",month:"short"});
+const pluriel=(n,s,p)=>n+" "+(n>1?(p||s+"s"):s);
+
+let tri="revoir";
+function rendre(){
+  const a=P&&P.actif();
+  $("sansProfil").hidden=!!a;
+  if(!a){$("vide").hidden=true;$("contenu").hidden=true;return}
+  $("intro").textContent="Profil « "+a.pseudo+" » : ce que vous avez travaillé, à quelle fréquence, et comment vos résultats évoluent. Tout est calculé sur cet appareil : rien n'est envoyé.";
+  const J=STOCK.stats.journal();
+  const vide=!J.length;
+  $("vide").hidden=!vide;$("contenu").hidden=vide;
+  if(vide)return;
+
+  /* Séries corrigées (exercices + Bases) : ce qui compte pour l'activité et le taux */
+  const series=J.filter(e=>(EXO.has(e.s)||e.s==="acquis")&&e.tot>0);
+  const travail=J.filter(e=>e.s!=="vue");
+  const qTot=series.reduce((s,e)=>s+e.tot,0),qOk=series.reduce((s,e)=>s+(e.ok||0),0);
+  const jours=new Set(travail.concat(J.filter(e=>e.s==="vue")).map(e=>jour(e.t)));
+  let serie=0;{let d=jour(Date.now());if(!jours.has(d))d-=864e5;while(jours.has(d)){serie++;const x=new Date(d);x.setDate(x.getDate()-1);d=x.getTime()}}
+  const mkTravailles=new Set(J.filter(e=>e.m&&e.s!=="copie"&&e.s!=="diag").map(e=>e.m));
+  const tests=J.filter(e=>e.s==="test");
+  $("tuiles").innerHTML=[
+    [qTot,"questions corrigées"],
+    [qTot?pc(qOk,qTot)+" %":"–","de bonnes réponses"],
+    [jours.size,pluriel(jours.size,"jour")+" d'activité"+(serie?" · série en cours : "+pluriel(serie,"jour"):"")],
+    [mkTravailles.size+" / "+(lecons.length||34),"marqueurs travaillés"],
+    [tests.length?tests[tests.length-1].niv:"–",tests.length?"niveau au dernier test ("+fDate(tests[tests.length-1].t)+")":"test diagnostic pas encore passé"]
+  ].map(([b,s])=>`<div class="tuile"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+  /* Activité par semaine */
+  const S=[];{const l0=lundi(Date.now());for(let i=9;i>=0;i--){const d=new Date(l0);d.setDate(d.getDate()-7*i);S.push({t:d.getTime(),q:0,ok:0,n:0})}}
+  series.forEach(e=>{const w=S.find(s=>s.t===lundi(e.t));if(w){w.q+=e.tot;w.ok+=e.ok||0;w.n++}});
+  const maxQ=Math.max(1,...S.map(s=>s.q));
+  const lib=s=>"Semaine du "+fDate(s.t);
+  const detail=s=>lib(s)+" : "+(s.q?pluriel(s.q,"question")+" en "+pluriel(s.n,"série")+", "+pc(s.ok,s.q)+" % de bonnes réponses.":"pas de série corrigée.");
+  const col=(s,h,txt)=>`<button type="button" class="${h?"":"vide"}" aria-pressed="false" aria-label="${esc(detail(s))}" data-t="${s.t}"><em>${txt}</em><i style="height:${h}%"></i></button>`;
+  $("gQ").innerHTML=S.map(s=>col(s,s.q?Math.max(3,92*s.q/maxQ):0,s.q||"")).join("");
+  $("gR").innerHTML=S.map(s=>{const r=pc(s.ok,s.q);return col(s,r==null?0:Math.max(3,.92*r),r==null?"":r+"%")}).join("");
+  const axe=S.map((s,i)=>`<span>${i%2&&S.length>6?"":fDate(s.t,{day:"numeric",month:"numeric"})}</span>`).join("");
+  $("aQ").innerHTML=axe;$("aR").innerHTML=axe;
+  $("leg").textContent="";
+  $("tSem").innerHTML="<tr><th>Semaine</th><th>Séries</th><th>Questions</th><th>Réussite</th></tr>"+S.slice().reverse().map(s=>`<tr><td>${fDate(s.t)}</td><td>${s.n}</td><td>${s.q}</td><td>${s.q?pc(s.ok,s.q)+" %":"–"}</td></tr>`).join("");
+
+  /* Niveau aux tests */
+  $("secNiv").hidden=!tests.length;
+  $("niveaux").innerHTML=tests.slice().reverse().map(e=>{const k=PAL.indexOf(e.n);
+    return `<li><span class="d">${fDate(e.t,{day:"numeric",month:"short",year:"numeric"})}</span><span class="pal" aria-hidden="true">${PAL.map((p,i)=>`<span class="${i<=k?"ok":""}">${p}</span>`).join("")}</span><b>${esc(e.niv||"")}</b></li>`}).join("");
+
+  /* Marqueurs */
+  const M={};
+  const mk=c=>M[c]||(M[c]={c,q:0,ok:0,seances:[],dernier:0,diag:null,copies:0,vues:0});
+  J.forEach(e=>{if(!e.m)return;const m=mk(e.m);
+    if(EXO.has(e.s)&&e.tot>0){m.q+=e.tot;m.ok+=e.ok||0;m.seances.push(e);m.dernier=Math.max(m.dernier,e.t)}
+    else if(e.s==="vue"){m.vues++;m.dernier=Math.max(m.dernier,e.t)}
+    else if(e.s==="diag")m.diag=e;
+    else if(e.s==="copie")m.copies+=e.tot||1});
+  const tendance=m=>{const s=m.seances;if(s.length<4)return null;
+    const r=a=>a.reduce((x,e)=>x+(e.ok||0),0)/a.reduce((x,e)=>x+e.tot,0);
+    const d=Math.round(100*(r(s.slice(-3))-r(s.slice(0,-3))));
+    return d>=10?`<span class="tend up">▲ en progrès (+${d} pts)</span>`:d<=-10?`<span class="tend down">▼ en baisse (${d} pts)</span>`:`<span class="tend eq">● stable</span>`};
+  const statut=e=>{if(!e||!e.tot)return"";const s=e.ok===e.tot?"acquis":e.ok*2>=e.tot?"consolider":"travailler";
+    return `<span class="st st-${s}" title="Dernier test diagnostic : ${e.ok} / ${e.tot}">Test : ${{acquis:"acquis",consolider:"à consolider",travailler:"à travailler"}[s]}</span>`};
+  const liens=c=>{const l=lecon(c);return (l?`<a href="${esc(l.href)}">Leçon</a> · `:"")+`<a href="atelier.html#${esc(c)}">S'entraîner</a> · <a href="marqueurs.html#${esc(c)}">Fiche</a>`};
+  const travailles=Object.values(M).filter(m=>m.q||m.vues);
+  const prio=m=>{const r=m.q?m.ok/m.q:(m.diag&&m.diag.tot?m.diag.ok/m.diag.tot:1);return r};
+  const ordreDom=c=>{const i=lecons.findIndex(l=>l.code===c);return i<0?999:i};
+  const cmp={revoir:(a,b)=>prio(a)-prio(b)||b.q-a.q,frequence:(a,b)=>b.seances.length-a.seances.length||b.q-a.q||b.vues-a.vues,recent:(a,b)=>b.dernier-a.dernier,domaine:(a,b)=>ordreDom(a.c)-ordreDom(b.c)}[tri];
+  $("mks").innerHTML=travailles.sort(cmp).map(m=>{const r=pc(m.ok,m.q);
+    const info=[m.q?pluriel(m.q,"question"):"",m.seances.length?pluriel(m.seances.length,"série"):"",m.vues?"ouvert "+m.vues+" fois":"",m.copies?pluriel(m.copies,"erreur")+" dans mes copies":"",m.dernier?"dernière fois le "+fDate(m.dernier):""].filter(Boolean).join(" · ");
+    return `<li><div class="tete"><span class="code">${esc(m.c)}</span><span class="titre">${esc(titre(m.c))}</span>${statut(m.diag)}</div>`+
+      (r==null?`<p class="detail">Pas encore de série corrigée pour ce marqueur.</p>`:`<div class="jauge"><span class="fond" role="img" aria-label="${r} % de bonnes réponses"><i style="width:${r}%"></i></span><b>${r} %</b></div>`)+
+      `<div class="detail">${esc(info)} ${tendance(m)||""}</div><div class="detail">${liens(m.c)}</div></li>`}).join("")||'<li class="detail">Aucun marqueur travaillé pour l\'instant : ouvrez une leçon ou corrigez une série dans S\'entraîner.</li>';
+  const pas=lecons.filter(l=>!travailles.some(m=>m.c===l.code));
+  $("dPas").hidden=!pas.length;
+  $("sPas").textContent=pluriel(pas.length,"marqueur")+" pas encore "+(pas.length>1?"travaillés":"travaillé");
+  $("pas").innerHTML=pas.map(l=>`<a href="${esc(l.href)}">${esc(l.code)}</a> ${esc(l.titre)}`).join("<br>");
+
+  /* Copies */
+  const cps=Object.values(M).filter(m=>m.copies).sort((a,b)=>b.copies-a.copies);
+  $("secCopies").hidden=!cps.length;
+  const maxC=Math.max(1,...cps.map(m=>m.copies));
+  $("copies").innerHTML=cps.map(m=>`<li><div class="tete"><span class="code">${esc(m.c)}</span><span class="titre">${esc(titre(m.c))}</span></div><div class="jauge"><span class="fond" aria-hidden="true"><i style="width:${100*m.copies/maxC}%"></i></span><b>${m.copies}</b></div><div class="detail">${liens(m.c)}</div></li>`).join("");
+
+  /* Bases */
+  const B={};J.filter(e=>e.s==="acquis"&&e.tot).forEach(e=>{const b=B[e.k]||(B[e.k]={q:0,ok:0,n:0});b.q+=e.tot;b.ok+=e.ok||0;b.n++});
+  $("secBases").hidden=!Object.keys(B).length;
+  $("bases").innerHTML=Object.keys(BASES).filter(k=>B[k]).map(k=>{const b=B[k],r=pc(b.ok,b.q);
+    return `<li><div class="tete"><span class="titre">${esc(BASES[k])}</span></div><div class="jauge"><span class="fond" role="img" aria-label="${r} % de bonnes réponses"><i style="width:${r}%"></i></span><b>${r} %</b></div><div class="detail">${pluriel(b.q,"question")} · ${pluriel(b.n,"série")}</div></li>`}).join("");
+
+  /* Journal (les marqueurs d'un même test sont regroupés) */
+  const SRC={atelier:"S'entraîner",lecon:"Questions de la leçon",fiche:"Fiche du marqueur",acquis:"Vérifier mes acquis"};
+  const lignes=J.filter(e=>e.s!=="diag").slice(-15).reverse().map(e=>{
+    let t;
+    if(e.s==="test")t=`Test diagnostic : niveau <b>${esc(e.niv||"")}</b>`;
+    else if(e.s==="vue")t=`${e.k==="lecon"?"Leçon":"Fiche"} ouverte : <b>${esc(e.m)}</b> ${esc(titre(e.m))}`;
+    else if(e.s==="copie")t=`Copie : ${pluriel(e.tot||1,"erreur")} <b>${esc(e.m)}</b> relevée${(e.tot||1)>1?"s":""}`;
+    else if(e.s==="acquis")t=`${SRC.acquis} · ${esc(BASES[e.k]||e.k||"")} : <b>${e.ok} / ${e.tot}</b>`;
+    else t=`${SRC[e.s]||e.s} · <b>${esc(e.m||"")}</b>${e.n?" ("+esc(e.n)+")":""} : <b>${e.ok} / ${e.tot}</b>`;
+    return `<li><span class="d">${fDate(e.t)} ${new Date(e.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span>${t}</li>`});
+  $("journal").innerHTML=lignes.join("");
+}
+/* Détail d'une colonne au toucher (les deux graphiques montrent la même semaine) */
+["gQ","gR"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".graphe button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===b.dataset.t?"true":"false"));
+  $("leg").textContent=b.getAttribute("aria-label")}));
+document.querySelector(".tri").addEventListener("click",e=>{const b=e.target.closest("button[data-tri]");if(!b)return;tri=b.dataset.tri;
+  document.querySelectorAll(".tri button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));rendre()});
+if(!P){$("sansProfil").hidden=false;return}
+STOCK.surChange(rendre);
+rendre();
+})();
+</script>
+</body>
+</html>
