@@ -86,9 +86,17 @@ def generer_lecons():
         m = ENTETE.match(brut)
         if not m:
             raise SystemExit(f"{os.path.basename(chemin)} : en-tête TITLE/DESCRIPTION manquant")
-        html = (gabarit.replace("{{TITLE}}", m.group(1))
-                .replace("{{DESCRIPTION}}", m.group(2))
-                .replace("{{BODY}}", brut[m.end():]))
+        nom = os.path.basename(chemin)
+        titre, desc = m.group(1), m.group(2)
+        # Titre et description sont copiés tels quels dans le <head> : ils doivent déjà être
+        # écrits en HTML (é, &#x27;…). On refuse les caractères qui casseraient la balise,
+        # plutôt que de les échapper (ce qui doublerait les entités déjà présentes : &amp;#x27;).
+        for champ, val in (("TITLE", titre), ("DESCRIPTION", desc)):
+            if re.search(r'["<>{}]', val):
+                raise SystemExit(f'{nom} : {champ} contient " < > {{ ou }} ; écrire &quot; &lt; &gt; à la place')
+        valeurs = {"{{TITLE}}": titre, "{{DESCRIPTION}}": desc, "{{BODY}}": brut[m.end():]}
+        # Une seule passe : un texte qui contiendrait « {{BODY}} » n'est jamais remplacé à son tour.
+        html = re.sub(r"\{\{(?:TITLE|DESCRIPTION|BODY)\}\}", lambda x: valeurs[x.group(0)], gabarit)
         sorties[os.path.join(RACINE, os.path.basename(chemin))] = html
     return sorties
 
@@ -137,7 +145,9 @@ def main():
     cibles = dict(lecons)
     cibles[SW] = sw
     perimes = [c for c, t in cibles.items() if not os.path.exists(c) or lire(c) != t]
-    erreurs = coherence.controler(RACINE)
+    # Contrôle sur les pages telles qu'elles vont être écrites (et non sur les anciennes versions du disque) ;
+    # en cas d'erreur, rien n'est écrit.
+    erreurs = coherence.controler(RACINE, remplacements=lecons)
     if erreurs:
         print(f"Contenu incohérent ({len(erreurs)} problème(s)) :")
         for e in erreurs:

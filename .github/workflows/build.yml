@@ -13,3 +13,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 sources-test/build_lecons.py --verifier
+      - run: python3 -m unittest discover -s sources-test -v

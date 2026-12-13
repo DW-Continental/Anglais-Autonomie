@@ -1,5 +1,5 @@
 /* Service worker : met toute l'application en cache pour l'usage hors ligne. */
-const VERSION = "gp-9e9db1f220";
+const VERSION = "gp-dbbe1303c7";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
@@ -92,6 +92,7 @@ const FICHIERS = [
 "shared/nav.js",
 "shared/polices/atkinson-hyperlegible-latin-400-normal.woff2",
 "shared/polices/atkinson-hyperlegible-latin-700-normal.woff2",
+"shared/polices/schibsted-grotesk-latin-variable.woff2",
 "shared/progression.js",
 "shared/pwa.js",
 "shared/questions.js",
@@ -105,16 +106,12 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(["./", ...FICHIERS])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== "polices-web").map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open("polices-web").then(c => c.match(req).then(r => r || fetch(req).then(n => { c.put(req, n.clone()); return n; }))));
-    return;
-  }
   if (url.origin !== location.origin) return;
   e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true }).then(r => {
     /* Stale-while-revalidate : on sert le cache tout de suite et on le rafraîchit en arrière-plan. */

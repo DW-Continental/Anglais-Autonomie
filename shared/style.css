@@ -1,3 +1,6 @@
+/* Police de l'application, hébergée ici (licence OFL, voir polices/OFL-Schibsted-Grotesk.txt) :
+   aucune requête vers Google Fonts, donc aucune adresse IP d'élève transmise à un tiers, et fonctionnement hors ligne dès la première visite. */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(polices/schibsted-grotesk-latin-variable.woff2) format("woff2")}
 
 :root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#b02e17;--on-acc:#fff;--ok:#1d6b3a;--bad:#b42318}
 @media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a}}

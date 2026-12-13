@@ -42,3 +42,16 @@ Toutes les questions ont le même format : `[question, [options], bonne réponse
 - que chaque question a une bonne réponse présente parmi ses options, sans option en double ;
 - que les questions du diagnostic ont 4 options différentes, un identifiant unique et un marqueur connu ;
 - que les liens internes mènent à des pages qui existent.
+- qu'aucune donnée attendue n'est illisible : un contrôle qui ne trouve pas ce qu'il doit vérifier échoue au lieu de passer à vide.
+
+Les fiches `marqueurs/*.html` s'affichent à l'intérieur de `marqueurs.html` : leurs liens s'écrivent depuis la racine (`lecon-v-t.html`, pas `../lecon-v-t.html`).
+
+Les tests du build et des contrôles (bibliothèque standard Python, sans dépendance) :
+
+```bash
+python3 -m unittest discover -s sources-test -v
+```
+
+## Polices
+
+Les polices sont hébergées dans `shared/polices/` (licence OFL) : l'application ne contacte aucun service tiers, et rien ne transmet l'adresse IP des élèves à Google.
