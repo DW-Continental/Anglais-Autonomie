@@ -32,8 +32,13 @@ Il contrôle d'abord la cohérence du contenu (voir plus bas), puis régénère 
 | Questions de « Vérifier mes acquis » | `shared/questions.js` |
 | Générateur d'exercices de l'atelier | `shared/atelier.js` |
 | Profils, sauvegarde et reprise d'un profil | `shared/stockage.js`, `profil.html` |
+| Banque d'exemples tirés des livres (phrases, marqueurs, niveaux) | `sources-exemples/exemples.csv` (puis build) ; mode d'emploi : [sources-exemples/README.md](sources-exemples/README.md) |
 
 Toutes les questions ont le même format : `[question, [options], bonne réponse, explication]` (sauf le diagnostic, qui a ses identifiants et ses marqueurs).
+
+## Banque d'exemples
+
+Des phrases authentiques tirées des livres du dossier Repository, par marqueur et par niveau. Pour en ajouter : `python3 sources-exemples/extraire_exemples.py --marqueur C-COND` propose des candidates, on les relit dans `sources-exemples/exemples.csv` (statut `valide` ou `rejete`), puis le build les publie. Détails dans [sources-exemples/README.md](sources-exemples/README.md).
 
 ## Contrôles automatiques
 
@@ -42,6 +47,7 @@ Toutes les questions ont le même format : `[question, [options], bonne réponse
 - que chaque question a une bonne réponse présente parmi ses options, sans option en double ;
 - que les questions du diagnostic ont 4 options différentes, un identifiant unique et un marqueur connu ;
 - que les liens internes mènent à des pages qui existent.
+- que la banque d'exemples est bien formée (marqueur connu, niveau, statut, identifiant unique, cible présente dans la phrase) ;
 - qu'aucune donnée attendue n'est illisible : un contrôle qui ne trouve pas ce qu'il doit vérifier échoue au lieu de passer à vide.
 
 Les fiches `marqueurs/*.html` s'affichent à l'intérieur de `marqueurs.html` : leurs liens s'écrivent depuis la racine (`lecon-v-t.html`, pas `../lecon-v-t.html`).

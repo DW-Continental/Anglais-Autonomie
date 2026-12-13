@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemples tirés des textes</title>
+<meta name="claude:search" content="Banque de phrases authentiques tirées de romans anglais et américains du domaine public (Project Gutenberg), classées par marqueur d'erreur et par niveau CECRL, avec la partie qui illustre le point surlignée, la source et une note. Recherche, filtre par niveau et mode entraînement où la partie surlignée est cachée.">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;margin:18px 0 6px}
+.filtres label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.filtres select,.filtres input[type=search]{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.filtres .case{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+.filtres .case input{width:20px;height:20px}
+#etat{color:var(--mute);font-size:15px;min-height:24px}
+.ex-groupe{margin-top:22px}
+</style>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<script src="shared/exemples.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Exemples tirés des textes</h1>
+<p>Des phrases authentiques, relevées dans des romans anglais et américains du domaine public. Pour chaque marqueur, elles montrent le point de grammaire employé correctement par un écrivain : la partie qui l'illustre est surlignée.</p>
+</header>
+<main>
+<section class="s">
+<div class="filtres">
+ <div><label for="mk">Marqueur</label><select id="mk"><option value="">Choisir un marqueur…</option></select></div>
+ <div><label for="lv">Niveau</label><select id="lv"><option value="">Tous les niveaux</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></div>
+ <div><label for="q">Rechercher un mot</label><input type="search" id="q" placeholder="ex. would have, library…" autocomplete="off"></div>
+ <div><label class="case"><input type="checkbox" id="cache"> S'entraîner : cacher la partie surlignée</label></div>
+</div>
+<p id="etat" role="status"></p>
+<div id="res"></div>
+<p class="note">Ces textes datent surtout du XIX<sup>e</sup> et du début du XX<sup>e</sup> siècle : l'orthographe et certaines tournures peuvent avoir vieilli. Chaque phrase a été relue avant d'être publiée. En mode entraînement, cliquez sur un trou pour afficher la réponse.</p>
+</section>
+</main>
+<footer>Textes : <a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a>, domaine public.</footer>
+<script>
+(function () {
+  var E = window.EXEMPLES, $ = function (i) { return document.getElementById(i); };
+  var mk = $("mk"), lv = $("lv"), q = $("q"), cache = $("cache"), res = $("res"), etat = $("etat");
+  var NIV = ["A1", "A2", "B1", "B2", "C1"], compte = {};
+  var DOM = [["V", "Domaine verbal"], ["N", "Domaine nominal"], ["S", "Syntaxe"], ["C", "Phrase complexe"], ["L", "Lexique"], ["O", "Orthographe"], ["T", "Texte"]];
+
+  function remplirMenu() {
+    mk.innerHTML = '<option value="">Choisir un marqueur…</option><option value="*">Tous les marqueurs (recherche)</option>' + DOM.map(function (d) {
+      var ls = APP.lecons.filter(function (l) { return l.code[0] === d[0]; });
+      return '<optgroup label="' + d[0] + " · " + d[1] + '">' + ls.map(function (l) {
+        var n = compte[l.code] || 0;
+        return '<option value="' + E.esc(l.code) + '"' + (n ? "" : " disabled") + ">" + E.esc(l.code + " · " + l.titre) + " (" + n + ")</option>";
+      }).join("") + "</optgroup>";
+    }).join("");
+  }
+
+  function filtrer(liste) {
+    var mot = q.value.trim().toLowerCase();
+    return liste.filter(function (ex) {
+      return (!lv.value || ex.niveau === lv.value) && (!mot || ex.phrase.toLowerCase().indexOf(mot) >= 0 || (ex.note || "").toLowerCase().indexOf(mot) >= 0);
+    });
+  }
+
+  var tour = 0;
+  function afficher() {
+    var code = mk.value, n = ++tour;
+    if (code && code !== "*") history.replaceState(null, "", "#" + code);
+    if (!code) { res.innerHTML = ""; etat.textContent = "Choisissez un marqueur pour voir ses exemples."; return; }
+    var codes = code === "*" ? APP.lecons.map(function (l) { return l.code; }).filter(function (c) { return compte[c]; }) : [code];
+    if (code === "*" && !q.value.trim() && !lv.value) { res.innerHTML = ""; etat.textContent = "Tapez un mot ou choisissez un niveau pour chercher dans tous les marqueurs."; return; }
+    etat.textContent = "Chargement…";
+    Promise.all(codes.map(function (c) { return E.charger(c).then(function (l) { return [c, filtrer(l)]; }); })).then(function (groupes) {
+      if (n !== tour) return;
+      var total = 0, opts = { masquer: cache.checked };
+      res.innerHTML = groupes.filter(function (g) { return g[1].length; }).map(function (g) {
+        total += g[1].length;
+        var l = APP.leconPour ? APP.leconPour(g[0]) : null;
+        var titre = codes.length > 1 ? "<h2>" + E.esc(g[0] + (l ? " · " + l.titre : "")) + "</h2>" : "";
+        var liens = '<p class="note"><a href="marqueurs.html#' + g[0] + '">Travailler le marqueur</a>' + (l ? ' · <a href="' + E.esc(l.href) + '">Leçon</a>' : "") + ' · <a href="regles.html#' + g[0] + '">Règle</a></p>';
+        return '<div class="ex-groupe">' + titre + liens + '<ul class="ex-liste">' + g[1].map(function (ex) { return E.carte(ex, opts); }).join("") + "</ul></div>";
+      }).join("");
+      etat.textContent = total ? total + " exemple" + (total > 1 ? "s" : "") + "." : "Aucun exemple ne correspond à ces critères.";
+    }).catch(function () { if (n === tour) etat.textContent = "Les exemples n'ont pas pu être chargés. Vérifiez la connexion, puis rechargez la page."; });
+  }
+
+  [mk, lv, cache].forEach(function (el) { el.addEventListener("change", afficher); });
+  var attente; q.addEventListener("input", function () { clearTimeout(attente); attente = setTimeout(afficher, 200); });
+  window.addEventListener("hashchange", function () { var c = decodeURIComponent(location.hash.slice(1)); if (c && c !== mk.value) { mk.value = c; afficher(); } });
+
+  E.index().then(function (c) { compte = c; }).catch(function () {}).then(function () {
+    remplirMenu();
+    var c = decodeURIComponent(location.hash.slice(1));
+    if (c && compte[c]) mk.value = c;
+    afficher();
+  });
+})();
+</script>
+</body>
+</html>

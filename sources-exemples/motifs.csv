@@ -1,0 +1,54 @@
+﻿code;niveau;motif;description
+V-S;A1;(?i)\b(?:he|she|it|everybody|everyone|nobody|somebody) (?:always |often |never |usually |sometimes |only |still )?(?:knows|wants|likes|says|thinks|seems|looks|needs|lives|works|comes|goes|makes|takes|gives|feels|means|loves|hopes|keeps|tells|believes|understands|wishes)\b;-s de la 3e personne au présent
+V-ED;A2;(?i)\b(?:I|he|she|we|they) (?:went|saw|took|came|bought|thought|brought|caught|taught|wrote|spoke|began|drank|ran|felt|left|found|told|chose|forgot|understood|stood|threw|knew|grew)\b;prétérit des verbes irréguliers
+V-T;B1;(?i)\b(?:have|has) (?:never |always |not |just |already )?(?:been|known|seen|lived|had|wanted|loved|heard|lived|worked|waited|stayed)\b[^.\x3b:!?]{0,30}\b(?:since|for)\b;Have + EN avec since / for
+V-T;A2;(?i)\b(?:a (?:few|couple of) |two |three |many |some |several )?(?:years|months|weeks|days|hours|minutes) ago\b;prétérit avec ago
+V-ASP;A2;(?i)\b(?:am|is|are|was|were) (?!(?:nothing|something|anything|everything|morning|evening|thing|king|ring|spring|during|ceiling|string|wing|sing|bring|darling|being|pudding|building|meeting|clothing|lodging|stocking)\b)[a-z]+ing\b;Be + ing
+V-ASP;B1;(?i)\b(?:have|has|had) been [a-z]+ing\b;Have been + ing
+V-MOD;B2;(?i)\b(?:must|might|may|could|should|ought to|would) (?:not )?have (?:[a-z]+ed|been|seen|known|done|gone|taken|thought|told|given|made|said|found|heard|felt|left|forgotten)\b;modal + have + participe passé
+V-MOD;B1;(?i)\b(?:had better|ought to|needn't|need not|was able to|were able to|will be able to)\b;modaux et équivalents
+V-GV;B1;(?i)\b(?:asked|told|wanted|allowed|advised|ordered|begged|expected|invited|persuaded|warned|would like) (?:him|her|me|them|us|you) (?:not )?to [a-z]+\b;verbe + objet + to + base verbale
+V-AUX;A1;(?i)\b(?:do|does|did) (?:not|n't|n’t) [a-z]+\b;négation avec do
+V-AUX;A1;^[“"]?(?:Do|Does|Did) (?:you|he|she|they|we|I|it) [a-z]+[^.!?]*\?;question avec do
+V-PASS;B1;(?i)\b(?:is|are|was|were|been|be|being) (?:[a-z]+ed|taken|given|seen|made|known|done|written|told|found|built|brought|caught|held|kept|paid|sold|sent|beaten|chosen|driven|eaten|forgotten|shown|spoken|stolen|thrown|worn) by\b;voix passive avec by
+V-NF;B1;(?i)\b(?:enjoy|enjoyed|enjoys|avoid|avoided|avoids|finished|stopped|suggested|mind|minded|kept|keep|gave up|give up|can't help|couldn't help|could not help) [a-z]+ing\b;verbe + -ing
+V-NF;B1;(?i)\b(?:made|let|make|lets|makes|had) (?:him|her|me|them|us|you) [a-z]+\b(?! to\b);make / let + objet + base verbale
+V-NF;B2;(?i)\blook(?:ed|ing|s)? forward to [a-z]+ing\b;look forward to + -ing
+V-PART;A2;(?i)\b(?:gave|give|gives|giving|put|puts|putting|took|take|takes|taking|turned|turn|turns|looked|look|looks|picked|pick|set|carry|carried|brought|bring|found|find|went|go|goes|ran|run|got|get|gets) (?:up|out|off|on|after|over|back|down|away|into)\b;verbe à particule
+N-DET;B1;\b(?:Life|Love|Nature|Society|History|Music|Money|Happiness|Time|Death|Science|Art|Poverty|War) (?:is|was|has|had|seems|makes)\b;nom abstrait générique sans article
+N-DET;B2;(?i)\bthe (?:poor|rich|young|old|sick|dead|wounded|blind|English|French|Irish|Dutch)\b(?! (?:man|woman|men|women|lady|gentleman|boy|girl|fellow|people|house|king|queen)\b);the + adjectif substantivé
+N-NB;A2;(?i)\b(?:some|much|any|little|a little|a piece of|a bit of|a great deal of|no) (?:advice|information|furniture|luggage|baggage|news|knowledge|progress|evidence|bread|homework|equipment|machinery|money)\b;indénombrable avec quantifieur
+N-GEN;A1;(?i)\b[A-Z][a-z]+(?:'|’)s (?:father|mother|house|name|wife|husband|son|daughter|friend|hand|face|life|voice|eyes|room|book|uncle|aunt|cousin|brother|sister|office|store|shop|letter)\b;génitif en 's
+N-ADJ;B1;(?i)\b(?:something|anything|nothing|someone|somebody|anybody|nobody) (?:new|strange|wrong|important|good|better|interesting|special|different|serious|dreadful|remarkable|unusual|extraordinary)\b;something + adjectif
+N-ADJ;A2;(?i)\ba (?:big|little|small|large|beautiful|nice|lovely|great|fine|tall|pretty) (?:old|young|new) [a-z]+\b;ordre des adjectifs
+N-PRO;A2;(?i)\b(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves)\b;pronom réfléchi
+N-PRO;B1;(?i)\b(?:each other|one another)\b;pronom réciproque
+N-QT;A2;(?i)\b(?:too many|too much|so many|so much|a few|a little|very few|very little|plenty of|a great deal of|neither of|either of|each of|none of)\b;quantifieur
+S-ORD;A1;(?i)\b(?:I|he|she|we|they|you) (?:always|never|often|usually|seldom|rarely|sometimes) [a-z]+\b;place de l'adverbe de fréquence
+S-ORD;C1;^[“"]?(?:Never|Rarely|Seldom|Hardly|Not only|Little|Scarcely|Nowhere) (?:had|did|have|has|was|were|do|does|could|would|is|shall|will) (?:I|he|she|we|they|you|it|the)\b;inversion après adverbe négatif
+S-ORD;B1;(?i)\b(?:asked|wondered|did not know|didn't know|could not tell|wanted to know) (?:him |her |me |them |us )?(?:where|what|why|how|when|who) (?:[a-z]+ ){1,3}(?:was|were|had|could|would|lived|meant)\b;ordre de la question indirecte
+S-SUJ;A2;\b(?:It|it) (?:is|was|will be|would be|seems|seemed) (?:[a-z]+ )?(?:easy|hard|difficult|impossible|possible|necessary|important|clear|strange|true|useless|pleasant|natural|plain) (?:to|that)\b;sujet it
+S-SUJ;A1;\bThere (?:is|was|are|were|will be|has been|had been) (?:a|an|no|some|many|nothing|plenty) [a-z]+\b;sujet there
+S-PREP;A2;(?i)\b(?:depend|depends|depended|depending|interested|arrived|married|listen|listened|listening|wait|waited|waiting|afraid|proud|responsible|fond|tired|good|angry) (?:on|in|at|to|for|of|with)\b;préposition après un verbe ou un adjectif
+C-SUB;B1;(?i)\b(?:when|as soon as|until|before|after|once) (?:I|he|she|we|they|you) [a-z]+[^,.\x3b:!?]{0,40}, (?:I|he|she|we|they|you) (?:will|shall)\b;présent dans la subordonnée de temps
+C-SUB;B1;(?i)\b(?:although|even though|so that|unless|whereas|in case)\b;subordonnant
+C-REL;B1;(?i)\b(?:whom|whose)\b;relatif whom / whose
+C-REL;B2;(?<=, )which\b;relative explicative en which (après une virgule)
+C-COND;B1;(?i)\bif (?:I|you|he|she|we|they|it) (?:were|had|knew|could|did|went|lived|was)\b[^.?!\x3b]{0,60}\b(?:would|could|should|might)\b;hypothèse irréelle dans le présent
+C-COND;B2;(?i)\bif (?:I|you|he|she|we|they|it) had (?:not )?[a-z]+[^.?!\x3b]{0,60}\b(?:would|could|might|should) (?:not )?have [a-z]+\b;hypothèse irréelle dans le passé
+C-COND;B2;(?i)\b(?:unless|provided that|as long as|on condition that)\b;autres expressions de l'hypothèse
+C-IND;B1;(?i)\b(?:said|told (?:him|her|me|them|us)|explained|replied|answered|declared) (?:that )?(?:he|she|they|I|we) (?:would|could|had|was|were|should|might)\b;discours indirect : concordance des temps
+C-IND;B1;(?i)\basked (?:him|her|me|them|us) (?:if|whether)\b;question indirecte avec if / whether
+L-FA;B1;(?i)\b(?:actually|eventually|sensible|library|deception|currently|pretend|pretended|sympathetic|attend|attended|assist|assisted|lecture|lectures|resume|resumed|exciting|journey|injury|abuse)\b;faux ami
+L-CALQ;A2;(?i)\bfor (?:two|three|four|five|six|ten|twenty|many|several|some) (?:years|months|weeks|days|hours)\b;for + durée (« depuis » / « pendant »)
+L-MOT;B1;(?i)\b(?:made|make|makes|making) (?:a|the|no|his|her|my|their|any) (?:mistake|decision|effort|noise|promise|fortune|living|speech|fuss)\b;collocation avec make
+L-MOT;B1;(?i)\b(?:did|do|does|doing) (?:[a-z]+ )?(?:best|duty|homework|harm|favour|favor|business|good)\b;collocation avec do
+L-REG;B2;(?i)\b(?:I beg your pardon|be so kind as to|I should be (?:glad|happy|obliged)|would you be so good|I am much obliged|allow me to)\b;registre soutenu
+O-ORTH;A2;(?i)\b(?:necessary|accommodation|separate|definitely|beginning|government|environment|business|beautiful|believe|receive|received|successful|address|occurred|neighbour|neighbor|embarrassed|disappear|disappeared)\b;mot souvent mal orthographié
+O-HOM;A2;(?i)\b(?:whether|weather|quiet|loose|who's|who’s|they're|they’re|it's|it’s)\b;homophone
+O-MAJ;A1;\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|April|June|July|August|September|October|November|December|English|French|German|Spanish|Italian|American|Englishman|Frenchman)\b;majuscule : jours, mois, nationalités
+O-PONC;B2;\x3b (?:however|therefore|nevertheless|besides|otherwise|moreover|indeed),;point-virgule et connecteur
+O-PONC;A2;^[“"]?(?:Firstly|Secondly|Finally|However|Therefore|Moreover|Nevertheless|Meanwhile|Besides|Suddenly|Unfortunately), ;virgule après un connecteur en tête de phrase
+T-LIEN;B1;^[“"]?(?:However|Nevertheless|Moreover|Therefore|Besides|Consequently|Furthermore|On the other hand|Although|Whereas|Thus|Still|Yet)\b;connecteur logique
+T-REF;B2;(?i)\b(?:the former|the latter|the one|the ones|the same|such a|this one|that one)\b;reprise et référence
+T-REP;B2;(?i)\b(?:do so|did so|so did|neither did|nor did|so do|so does|so was|so were|so had|so have|neither had|nor had|so could)\b;éviter la répétition (so did I, did so…)

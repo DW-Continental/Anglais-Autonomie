@@ -16,6 +16,8 @@ window.APP = {
       desc: "Exercices par marqueur d'erreur et par niveau CECRL, nouvelles phrases à chaque série. Fiche personnalisée à partir des erreurs d'une copie." },
     { id: "marqueurs", titre: "Travailler un marqueur", href: "marqueurs.html",
       desc: "Pour chacun des 34 marqueurs : phrases fautives corrigées, exercices corrigés de A1 à C1, questions de vérification et un exercice de production écrite." },
+    { id: "exemples", titre: "Exemples tirés des textes", href: "exemples.html",
+      desc: "Des phrases authentiques tirées de romans en anglais, classées par marqueur et par niveau, avec le point de grammaire surligné. Un mode entraînement cache la partie surlignée." },
     { id: "regles", titre: "Toutes les règles", href: "regles.html",
       desc: "L'ensemble des règles classées par catégorie (verbal, nominal, syntaxe, phrase complexe, lexique, orthographe, texte), avec les termes français et anglais." }
   ],

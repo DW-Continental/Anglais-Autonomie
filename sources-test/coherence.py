@@ -5,7 +5,9 @@ Le registre (shared/registre.js) fait foi pour la liste des marqueurs. On vérif
   - chaque marqueur a sa règle (regles.html), sa fiche (marqueurs.html + marqueurs/*.html),
     ses exercices dans l'atelier (shared/atelier.js) et son niveau de secours (shared/progression.js) ;
   - les questions sont bien formées : leçons, fiches, « Vérifier mes acquis », test diagnostic ;
-  - les liens internes mènent à une page qui existe.
+  - les liens internes mènent à une page qui existe ;
+  - la banque d'exemples (sources-exemples/exemples.csv) est bien formée : marqueur connu, niveau,
+    statut, identifiant unique, cible présente dans la phrase (voir sources-exemples/banque.py).
 
 Les données JS sont lues avec un vrai lecteur JSON (json.JSONDecoder.raw_decode) à partir de
 leur déclaration : la mise en forme (espaces, retours à la ligne, ce qui suit l'objet) importe peu.
@@ -18,6 +20,10 @@ import glob
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sources-exemples"))
+import banque  # noqa: E402
 
 MIN_MARQUEURS = 30  # garde-fou : en dessous, la lecture du registre a sûrement échoué
 
@@ -98,7 +104,7 @@ def controler(racine, remplacements=None):
     except Introuvable as e:
         return [str(e)]
     codes = [c for c, _ in reg]
-    for bloc in (_lecons, _marqueurs, _questions, _diagnostic, _liens):
+    for bloc in (_lecons, _marqueurs, _questions, _diagnostic, _liens, _exemples):
         try:
             err += bloc(racine, lire, existe, reg, codes)
         except Introuvable as e:
@@ -226,3 +232,17 @@ def _liens(racine, lire, existe, reg, codes):
             if os.path.commonpath([chemin, racine]) != racine or not existe(chemin):
                 err.append(f"{rel} : lien vers {cible}, qui n'existe pas")
     return err
+
+
+def _exemples(racine, lire, existe, reg, codes):
+    """La banque d'exemples : le fichier peut manquer (aucun exemple), mais s'il existe il doit être correct."""
+    chemin = os.path.join(racine, "sources-exemples", "exemples.csv")
+    if not os.path.exists(chemin):
+        return []
+    lignes = banque.lire(chemin)
+    with open(chemin, "rb") as f:
+        entete = banque.decoder(f.read()).split("\n", 1)[0].strip()
+    manquantes = [c for c in banque.COLONNES if c not in re.split(r"[;,]", entete)]
+    if manquantes:
+        return [f"sources-exemples/exemples.csv : colonne(s) manquante(s) : {', '.join(manquantes)}"]
+    return banque.controler(lignes, codes)
