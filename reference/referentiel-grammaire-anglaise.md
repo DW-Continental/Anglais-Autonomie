@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : 486ff08 2026-12-12). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
+Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : e11dbf7 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -599,9 +599,9 @@ Ne sont pas des propositions : la BV qui suit un modal ou une locution modale (e
 
 #### Les ellipses
 
-1. Une proposition sans verbe n'est pas comptée : *though untutored*, *the better* dans *The sooner everybody found his or her level the better*, *the three of us now upon the flat top of a tower*. On l'analyse comme un groupe (ici groupe adjectival introduit par *though*, complément circonstanciel de concession) et on signale le verbe sous-entendu (*though [it was] untutored*).
-2. Une proposition réduite à un auxiliaire compte : *nor did he*, *so did we*, *than he was*, *as busy as they had been*, *but I didn't*, *I do wish you wouldn't*. Formule « auxiliaire seul (ellipse du verbe lexical) », temps lu sur l'auxiliaire. Marqueur : T-REP, partie 3.
-3. Le question tag (*won't you?*) n'est pas une proposition et ne compte pas : il est noté avec le type de phrase (« déclarative + question tag ») et rattaché à V-AUX, partie 3.
+1.  Une proposition sans verbe n'est pas comptée : *though untutored*, *the better* dans *The sooner everybody found his or her level the better*, *the three of us now upon the flat top of a tower*. On l'analyse comme un groupe (ici groupe adjectival introduit par *though*, complément circonstanciel de concession) et on signale le verbe sous-entendu (*though [it was] untutored*).
+2.  Une proposition réduite à un auxiliaire compte : *nor did he*, *so did we*, *than he was*, *as busy as they had been*, *but I didn't*, *I do wish you wouldn't*. Formule « auxiliaire seul (ellipse du verbe lexical) », temps lu sur l'auxiliaire. Marqueur : T-REP, partie 3.
+3.  Le question tag (*won't you?*) n'est pas une proposition et ne compte pas : il est noté avec le type de phrase (« déclarative + question tag ») et rattaché à V-AUX, partie 3.
 
 #### Mots à plusieurs emplois : as, but
 
@@ -614,6 +614,7 @@ Ne sont pas des propositions : la BV qui suit un modal ou une locution modale (e
 Dans un texte littéraire (ou écrit par un locuteur expert), les écarts avec la norme scolaire ne sont pas des erreurs : on les signale avec le code qu'ils recevraient dans une copie.
 
 **Inversions littéraires.** Toute inversion relève de S-ORD, partie 4, plus le marqueur du point en jeu.
+
 - Condition sans *if* : *Had it been…, Were I asked…, Should you need…* : C-COND, partie 4, et S-ORD ; type « subordonnée circonstancielle de condition, sans conjonction (inversion) ».
 - Négation ou restriction en tête : *Never had any of them felt so out of place*, *Scarcely had they done so, when…*, *nor did he have…* : S-ORD.
 - *so / such* + adjectif en tête : *So absorbed was he…* : S-ORD.
@@ -1713,7 +1714,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 - *most* sans *the* ni *of* devant un nom général : *Most people think…* ; avec un déterminant : *most of my friends*.
 - *every one of my friends* ; *\*every of* est impossible.
 - *no* + nom (A2) : quantifieur négatif, équivalent de *not any* (*She could see no injury* = *She couldn't see any injury*), devant un nom singulier ou pluriel, dénombrable ou non ; la phrase est négative. Double négation (*\*I didn't see no one*) : N-QT ; *no* devant un verbe (*\*I no like*) : V-AUX.
-- *there is no* + -ing (*there was no getting rid of Aunt Letty* ; à reconnaître dès B2) : impossibilité (« impossible de… ») ; la proposition gérondive (-ing et ses compléments) est le sujet réel postposé, et *no* porte sur elle (voir section 7, Bases 6, « Nom verbal ou proposition gérondive »).
+- *there is no* + -ing (*there was no getting rid of Aunt Letty* ; à reconnaître dès B2) : impossibilité (« impossible de… ») ; la proposition gérondive (-ing et ses compléments) est le sujet réel postposé, et *no* porte sur elle (voir les Bases de la grammaire, partie 6, « Nom verbal ou proposition gérondive »).
 
 > **Termes anglais :** quantifieur = *quantifier* ; prédéterminant = *predeterminer* (Munro : *prearticle*).
 

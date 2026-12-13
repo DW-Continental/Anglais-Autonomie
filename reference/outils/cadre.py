@@ -5,6 +5,16 @@ TITRE = "Référentiel grammatical de l'application « Grammaire anglaise · Par
 SITE = "https://dw-continental.github.io/Anglais-Autonomie/"
 DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 
+# Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
+# de la version est dans reference/journal/).
+VERSION = '2026-12-13-2'
+VERSION_NOTE = (
+    "Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase "
+    '(Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par '
+    "l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English "
+    'Grammar Profile. Détail dans le journal des changements.'
+)
+
 OBJET = (
     "Ce fichier rassemble en un seul endroit tout ce qui définit l'application « Grammaire anglaise · Parcours » "
     "sur le plan grammatical et pédagogique : le cadre théorique et les choix tranchés entre les ouvrages, "
@@ -95,9 +105,10 @@ A_DIRE = [
      "hésiter entre plusieurs étiquettes sans le signaler",
      "Gardelle dit déterminant possessif, Grellet adjectif possessif, Munro possessive pronoun determiner : "
      "l'outil signale la différence dans un encadré « Deux visions »."),
-    ("phrase complexe = deux groupes verbaux ou plus (les auxiliaires ne comptent pas)",
-     "« autant de verbes que de propositions »",
-     "Choix conforme à Munro et Meyer (voir Divergences)."),
+    ('phrase complexe = deux propositions ou plus, conjuguées ou non finies ; un groupe verbal par '
+     'proposition (les auxiliaires ne comptent pas à part)',
+     '« autant de verbes que de propositions » en comptant les auxiliaires',
+     "Choix conforme à Meyer et Munro (non-finite clauses), validé par l'enseignant (voir Divergences)."),
     ("subordonnée nominale (complétive) ; relative nominale pour what, whatever",
      "appeler « relative » une subordonnée en that après know",
      "Voir Divergences, « Phrase et proposition »."),
@@ -158,6 +169,13 @@ NOTATIONS = [
     ("*", "devant un énoncé : énoncé incorrect", "ungrammatical"),
     ("→", "sépare l'énoncé fautif de sa correction", ""),
     ("NP: Subj", "étiquette de Munro : nature (groupe nominal) puis fonction (sujet)", ""),
+    ('Clause: OC',
+     "étiquette de Munro pour une proposition (ici non finie) en fonction d'attribut du COD ; Clause: DO, "
+     'Clause: Adv… pour les autres fonctions',
+     'clause'),
+    ('NP: Voc, NP: App',
+     "étiquettes de l'outil, sur le modèle de Munro : apostrophe (vocatif), apposition",
+     'vocative, appositive'),
     ("e.g. :", "introduit un exemple dans les fiches", ""),
     ("[A1] … [C1]", "niveau CECRL d'un exercice ou d'une partie de leçon", "CEFR level"),
 ]
@@ -181,6 +199,9 @@ ANNOTATION = {
         "Pour composer une fiche personnalisée dans l'atelier, on saisit les codes relevés suivis du nombre "
         "d'occurrences, séparés par des virgules : « N-DET 3, V-S 2, S-ORD ». La fiche commence par les "
         "erreurs les plus fréquentes et place le corrigé à la fin.",
+        "Rattachements décidés par l'enseignant : la subordonnée complétive se rattache à C-SUB, et aussi à "
+        "S-SUJ quand *it* l'annonce (extraposition) ; toute inversion du sujet (y compris *there* + verbe + "
+        'sujet réel postposé) relève de S-ORD, partie 4, plus le marqueur du point en jeu.',
     ],
 }
 
@@ -209,9 +230,173 @@ NIVEAUX_REGLES = [
     "Progression : sont ouverts les marqueurs et les parties de leçon dont le niveau est inférieur ou égal "
     "au niveau atteint + 1 palier. Une leçon s'ouvre dès le niveau le plus bas qu'elle couvre (une leçon "
     "« A1-B2 » s'ouvre en A1). Le meilleur niveau atteint est conservé.",
+    "Règles d'analyse de la phrase (section 7, Bases 4 à 6) : un seul niveau, celui où une erreur est "
+    'relevée dans une copie. Les structures surtout littéraires, rhétoriques ou figées reçoivent en plus '
+    "un niveau de reconnaissance, celui où l'élève doit les identifier dans un texte. « — » en production "
+    ": la structure n'est jamais exigée à l'écrit ; dans une copie, elle est signalée sans être comptée "
+    "comme erreur (choix de l'enseignant, 13 décembre 2026).",
+    "Sources des niveaux : le programme du lycée d'abord ; l'English Grammar Profile (Cambridge) quand le "
+    'programme ne nomme pas le point, ou quand il le place plus bas que le niveau où les apprenants le '
+    "réussissent selon l'EGP (choix de l'enseignant). Plafond : C1, comme les fiches.",
     "L'auto-évaluation reprend les descripteurs « Écrire » de la grille d'auto-évaluation du CECRL "
     "(tableau ci-dessous).",
 ]
+
+# Niveaux des règles d'analyse de la phrase (section 5) : (point, renvoi dans le référentiel,
+# niveau de production, niveau de reconnaissance ou None s'il ne se distingue pas, appui).
+# « — » en production : structure jamais exigée à l'écrit. Validé par l'enseignant le 13 décembre 2026.
+REGLES_ANALYSE = [
+    ('Compter les propositions, non finies comprises',
+     'Bases 6, « Simple ou complexe ? »',
+     'B1', None, 'analyse'),
+    ('Proposition infinitive',
+     'Bases 6, « Les propositions non finies »',
+     'A2', None, 'EGP A2'),
+    ('Participiale en -ing en tête de phrase',
+     'Bases 6, « Les propositions non finies »',
+     'B2', None, 'EGP B2 (programme : rien)'),
+    ('Participiale en EN en tête de phrase',
+     'Bases 6, « Les propositions non finies »',
+     'C1', None, 'EGP C1'),
+    ('Proposition gérondive',
+     'Bases 6, « Les propositions non finies »',
+     'B2', None, 'EGP B2 (programme B1+)'),
+    ('Proposition absolue (*his voice shaking with anger*)',
+     'Bases 6, « Les propositions non finies »',
+     '—', 'C1', 'aucune source'),
+    ('Ellipses : auxiliaire seul, sujet non répété, question tag',
+     'Bases 6, « Les ellipses » ; T-REP 3',
+     'B2', None, 'EGP A1-B2 ; T-REP 3'),
+    ('Discours direct et incise',
+     'Bases 6, « Discours direct et incise »',
+     'B1', None, 'programme A2+/B1 ; EGP B1'),
+    ('Incise inversée (*replied the instructor*)',
+     'Bases 6, « Discours direct et incise » ; S-ORD',
+     'B2', None, 'EGP B2'),
+    ('Extraposition (*It was fortunate that…*)',
+     'Bases 6, « Phrase clivée ou extraposition » ; S-SUJ 3',
+     'B1', None, 'EGP B1'),
+    ('Phrase clivée (*It was on that day that…*)',
+     'Bases 6, « Phrase clivée ou extraposition »',
+     'C1', 'B2', 'EGP C2, plafonné à C1'),
+    ('Apposition',
+     'Bases 4, « Apostrophe et apposition »',
+     'B1', None, 'EGP B1'),
+    ('Apostrophe (vocatif)',
+     'Bases 4, « Apostrophe et apposition »',
+     '— (virgules : O-PONC, B1)', 'A2', 'aucune source'),
+    ('Quantifieur flottant',
+     'Bases 4, « Le quantifieur flottant » ; N-QT 4, S-ORD 2',
+     'B2', 'B1', 'aucune source'),
+    ('*make* / *let* + COD + BV',
+     'Bases 6, « Verbe de perception ou causatif + COD + BV ou -ing » ; V-NF 3',
+     'B1', None, 'programme B1+ ; EGP B1'),
+    ('Verbe de perception + COD + -ing',
+     'Bases 6, « Verbe de perception ou causatif + COD + BV ou -ing » ; V-NF 3',
+     'B2', None, 'EGP B2'),
+    ('Verbe de perception + COD + BV',
+     'Bases 6, « Verbe de perception ou causatif + COD + BV ou -ing » ; V-NF 3',
+     'C1', None, 'EGP C1'),
+    ('Participe adjectival ou passif Be + EN',
+     'Bases 5, « Participe adjectival ou passif Be + EN ? »',
+     'B1', None, 'analyse'),
+    ('DO emphatique',
+     'V-AUX 4',
+     'B1', None, 'programme B1 ; EGP B1'),
+    ('*have to*, *ought to*, *used to*, *had better*, *would rather*',
+     "V-MOD, « Compléments d'analyse »",
+     'B1', None, 'programme B1+ ; EGP A2-B1'),
+    ('*be to*, *need* et *dare* semi-modaux',
+     "V-MOD, « Compléments d'analyse »",
+     'B2', None, 'EGP B2'),
+    ('*could* de capacité passée',
+     "V-MOD, « Compléments d'analyse »",
+     'B2', None, 'programme B2'),
+    ('*should* hypothétique à la 1re personne',
+     "V-MOD, « Compléments d'analyse »",
+     '—', 'C1', 'aucune source'),
+    ("Impératif, *let's*",
+     'Bases 6, « Impératif et let »',
+     'A2', None, 'EGP A2'),
+    ('*let him / her / them* + BV',
+     'Bases 6, « Impératif et let »',
+     'C1', None, 'EGP C1'),
+    ("Génitif d'un nom propre en -s",
+     'N-GEN 1',
+     'A2', None, 'EGP A2'),
+    ('*no* + nom',
+     'N-QT 4',
+     'A2', None, 'programme A2+ ; EGP A2'),
+    ('*there is no* + -ing',
+     'N-QT 4 ; Bases 6, « Nom verbal ou proposition gérondive »',
+     '—', 'B2', 'aucune source'),
+    ('*survey*, faux ami partiel',
+     'L-FA 2',
+     'B1-B2', None, 'L-FA 2'),
+    ('Condition sans *if* (*Had it been…*)',
+     'Bases 6, « Inversions littéraires » ; C-COND 4, S-ORD 4',
+     'C1', 'B2', 'EGP C1 (programme B1+ / B2)'),
+    ('Négation ou restriction en tête (*Never had…*, *nor did he*)',
+     'Bases 6, « Inversions littéraires » ; S-ORD 4',
+     'C1', 'B2', 'EGP B2-C2 (programme B2)'),
+    ("*so* + adjectif en tête, adverbe de lieu ou *there* + verbe d'apparition",
+     'Bases 6, « Inversions littéraires » ; S-ORD 4',
+     '—', 'C1', 'aucune source'),
+    ('*for* = car',
+     'Bases 6, « for = car »',
+     '— (signalement L-REG)', 'B2', 'aucune source'),
+    ('*with* + proposition absolue, absolue sans verbe',
+     'Bases 6, « with + proposition absolue ; absolue sans verbe »',
+     '—', 'C1', 'aucune source'),
+    ('Nom verbal ou proposition gérondive',
+     'Bases 6, « Nom verbal ou proposition gérondive »',
+     '—', 'B2', 'analyse'),
+    ('Relatif Ø, conjonction Ø',
+     'Bases 6, « Relatif Ø et conjonction Ø » ; C-REL 2',
+     'B1', 'A2', 'EGP A2 ; programme B2 ; C-REL 2'),
+    ('Participiale complément du nom',
+     'Bases 6, « Proposition participiale complément du nom »',
+     'C1', 'B2', 'aucune source'),
+    ('*want / ask sb to* + BV, *for sb to* + BV',
+     'Bases 6, « Verbe + COD + to + BV ; for + sujet + to + BV » ; V-NF 1',
+     'B1', None, 'programme B1 ; EGP B1'),
+    ('Conjonction + forme non finie (*after leaving*)',
+     'Bases 6, « Conjonction + forme non finie ; as if / as though »',
+     'B1', None, 'EGP B1'),
+    ('*if / when* + EN, *although* + forme non finie',
+     'Bases 6, « Conjonction + forme non finie ; as if / as though »',
+     'C1', None, 'EGP C1-C2'),
+    ('*as if / as though* + proposition conjuguée',
+     'Bases 6, « Conjonction + forme non finie ; as if / as though »',
+     'B2', None, 'EGP B1-B2'),
+    ('Juxtaposition et parenthèse',
+     'Bases 6, « Juxtaposition et parenthèse »',
+     'B1', None, 'O-PONC 2'),
+    ("Forme non finie composée à l'actif (*having eaten*)",
+     'Bases 5, « Les formes non finies composées »',
+     'B2', None, 'EGP B2'),
+    ('Forme non finie composée au passif (*having been refreshed*)',
+     'Bases 5, « Les formes non finies composées »',
+     'C1', None, 'EGP C1-C2'),
+    ('*as* conjonction de temps ou de cause',
+     'Bases 6, « Les emplois de as »',
+     'B1', None, 'EGP B1'),
+    ('*the same … as*, *such … as*, *regard … as*',
+     'Bases 6, « Les emplois de as »',
+     'B2', None, 'EGP B2'),
+    ('Dialecte et langue populaire écrite',
+     'Bases 6, « Dialecte et langue populaire écrite »',
+     '— (signalement L-REG)', 'B2', 'aucune source'),
+    ('*but* = sauf, *but for*, *cannot but*',
+     'Bases 6, « but autre que conjonction »',
+     '—', 'B2', 'aucune source'),
+]
+
+REGLES_ANALYSE_NOTE = (
+    'Les niveaux EGP viennent de la base complète (1 239 points, version publiée sur GitHub par '
+    'ninja33/EGP) ; la comparaison détaillée avec le programme est dans le document « Niveaux CECRL : '
+    'programmes officiels et English Grammar Profile ».'
+)
 
 FORMATS = {
     "fiche": [

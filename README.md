@@ -21,6 +21,8 @@ python3 sources-test/build_lecons.py
 
 Il contrôle d'abord la cohérence du contenu (voir plus bas), puis régénère les 34 leçons et met à jour `sw.js` : la liste des fichiers mis en cache et la version du cache, calculée à partir du contenu. Les élèves ne retéléchargent donc l'application que si quelque chose a vraiment changé. `python3 sources-test/build_lecons.py --verifier` signale les fichiers qui ne sont pas à jour ; GitHub Actions lance cette vérification à chaque push.
 
+Une leçon fait aussi partie du référentiel grammatical (`reference/`) : après une modification de leçon, des Bases, des règles ou de la bibliographie, relancez aussi `python3 reference/outils/construire.py` (voir `reference/README.md`).
+
 ## Où se trouve quoi
 
 | Contenu | Fichier |
