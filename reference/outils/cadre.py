@@ -7,13 +7,14 @@ DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 
 # Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
 # de la version est dans reference/journal/).
-VERSION = '2026-12-13-2'
-DATE_VERSION = "2026-12-13"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
+VERSION = '2026-12-14'
+DATE_VERSION = "2026-12-14"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
 VERSION_NOTE = (
-    "Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase "
-    '(Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par '
-    "l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English "
-    'Grammar Profile. Détail dans le journal des changements.'
+    "Version du 14 décembre 2026 : référentiel comparé aux grammaires de référence (Swan, Sitayeb, Meyer, "
+    "Munro, Grellet, Gardelle, CECRL) et corrections acceptées par l'enseignant le 14 décembre 2026 : règles "
+    "précisées (if + will, concordance des temps, ordre et comparatif des adjectifs, passif, a/an, a + nom "
+    "propre, virgule devant however, variété d'anglais, doubles codes), démonstratif ajouté à N-DET 1 et "
+    "N-PRO 1, sources des leçons et des fiches corrigées. Détail dans le journal des changements."
 )
 
 OBJET = (
@@ -124,8 +125,8 @@ POSITIONS_SUPPL = [
     "Chaque auxiliaire impose la forme de l'élément qui le suit : modal → BV ; Have → EN ; Be (aspect) → -ing ; "
     "Be (passif) → EN. Le temps se marque une seule fois, sur le premier élément.",
     "Les verbes d'état peuvent prendre Be + ing pour un comportement passager (You're being silly).",
-    "Have + EN au présent avec une date précise : la règle de Munro (incompatibilité) est retenue pour "
-    "l'apprentissage, même si Adamczewski signale des emplois avec ago ajouté après coup.",
+    "Have + EN au présent avec une date précise : la règle de Munro (« not generally used ») est retenue "
+    "pour l'apprentissage, même si Adamczewski signale des emplois avec ago ajouté après coup.",
     "Les pourcentages de probabilité attribués aux modaux (Sitayeb) sont un repère, pas une règle.",
     "La concordance des temps au discours indirect est présentée dans ses deux visions : obligatoire "
     "(grammaire scolaire) ou facultative quand le fait est encore vrai (Munro).",
@@ -133,7 +134,9 @@ POSITIONS_SUPPL = [
     "en partie imprévisible (Munro).",
     "Their au singulier est accepté (Everyone has their book).",
     "These kind of est considéré comme relâché à l'écrit (L-REG) ; formes attendues : this kind of, "
-    "these kinds of, people of this kind.",
+    "these kinds of, people of this kind.",    "Anglais britannique et américain sont admis tous deux, mais une copie s'en tient à une seule variété "
+    "(Sitayeb, « Les 10 ennemis de l'angliciste francophone »). Le prétérit américain avec just, already, yet "
+    "(Did you eat already?) n'est donc pas une erreur V-T (Swan § 49).",
     "Spiers (1848) sert de comparaison historique : quand il s'écarte de l'usage moderne, l'outil suit les "
     "grammaires modernes.",
 ]
@@ -204,6 +207,8 @@ ANNOTATION = {
         "Rattachements décidés par l'enseignant : la subordonnée complétive se rattache à C-SUB, et aussi à "
         "S-SUJ quand *it* l'annonce (extraposition) ; toute inversion du sujet (y compris *there* + verbe + "
         'sujet réel postposé) relève de S-ORD, partie 4, plus le marqueur du point en jeu.',
+        "Doubles codes fréquents, d'après le classement de Munro (p. 71-72) : *I haven't to go → V-MOD/V-AUX "
+        "(do-support) ; *large two watermelons → N-ADJ/S-ORD ; *Ted gets usually up → S-ORD/V-PART.",
     ],
 }
 

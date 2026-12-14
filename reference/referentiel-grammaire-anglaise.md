@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : c4150b3 2026-12-14). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
+Version 2026-12-14, construite à partir de l'application (dernière modification des pages : 459d526 2026-12-14). Version du 14 décembre 2026 : référentiel comparé aux grammaires de référence (Swan, Sitayeb, Meyer, Munro, Grellet, Gardelle, CECRL) et corrections acceptées par l'enseignant le 14 décembre 2026 : règles précisées (if + will, concordance des temps, ordre et comparatif des adjectifs, passif, a/an, a + nom propre, virgule devant however, variété d'anglais, doubles codes), démonstratif ajouté à N-DET 1 et N-PRO 1, sources des leçons et des fiches corrigées. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -77,12 +77,13 @@ L'application croise une grammaire énonciative (Adamczewski et Delmas), une gra
 - Le temps grammatical n'est pas le temps chronologique : I'm leaving tomorrow est au présent mais parle de l'avenir.
 - Chaque auxiliaire impose la forme de l'élément qui le suit : modal → BV ; Have → EN ; Be (aspect) → -ing ; Be (passif) → EN. Le temps se marque une seule fois, sur le premier élément.
 - Les verbes d'état peuvent prendre Be + ing pour un comportement passager (You're being silly).
-- Have + EN au présent avec une date précise : la règle de Munro (incompatibilité) est retenue pour l'apprentissage, même si Adamczewski signale des emplois avec ago ajouté après coup.
+- Have + EN au présent avec une date précise : la règle de Munro (« not generally used ») est retenue pour l'apprentissage, même si Adamczewski signale des emplois avec ago ajouté après coup.
 - Les pourcentages de probabilité attribués aux modaux (Sitayeb) sont un repère, pas une règle.
 - La concordance des temps au discours indirect est présentée dans ses deux visions : obligatoire (grammaire scolaire) ou facultative quand le fait est encore vrai (Munro).
 - Les prépositions sont présentées dans leurs deux visions : règle logique (Grellet, Sitayeb) ou usage en partie imprévisible (Munro).
 - Their au singulier est accepté (Everyone has their book).
 - These kind of est considéré comme relâché à l'écrit (L-REG) ; formes attendues : this kind of, these kinds of, people of this kind.
+- Anglais britannique et américain sont admis tous deux, mais une copie s'en tient à une seule variété (Sitayeb, « Les 10 ennemis de l'angliciste francophone »). Le prétérit américain avec just, already, yet (Did you eat already?) n'est donc pas une erreur V-T (Swan § 49).
 - Spiers (1848) sert de comparaison historique : quand il s'écarte de l'usage moderne, l'outil suit les grammaires modernes.
 
 ### 2.4 Divergences entre les ouvrages et choix de l'outil (texte de l'application)
@@ -93,7 +94,7 @@ Les grammaires ne disent pas toujours la même chose. Voici les points où elles
 
 1.  **Verbes d’état et Be + ing.** On lit souvent que les verbes d’état refusent Be + ing. Sitayeb montre que certains l’acceptent pour un comportement passager (*You’re being silly*) : voir V-ASP.
 2.  **Would « conditionnel ».** Sitayeb appelle *would* « conditionnel » et « passé de *will* ». Gardelle refuse l’étiquette « conditionnel », et Adamczewski montre que *would* n’est pas seulement un passé. Les fiches parlent de valeur hypothétique de *would*.
-3.  **Present perfect et date.** Munro interdit le present perfect avec une date précise. Adamczewski signale qu’on le trouve avec *ago* ajouté après coup. La règle de Munro est retenue pour l’apprentissage.
+3.  **Present perfect et date.** Munro écrit que le present perfect « is not generally used » avec une date précise. Adamczewski signale qu’on le trouve avec *ago* ajouté après coup. La règle de Munro est retenue pour l’apprentissage.
 4.  **Modaux et temps.** Munro et Sitayeb présentent *could, would, should* comme les prétérits de *can, will, shall*. Adamczewski conteste cette lecture (*Could you open the window?* ne parle pas du passé). Les fiches ne présentent pas les modaux par paires présent/passé.
 5.  **Shall chez Sitayeb.** Sitayeb écrit que *shall* s’emploie « aux 1re et 3e personnes du singulier, avec I et we » ; or *I* et *we* sont les 1res personnes du singulier et du pluriel. Règle retenue : en anglais britannique soutenu, *shall* s’emploie surtout avec *I* et *we* (*We shall never surrender*) ; avec les autres personnes, il marque une contrainte imposée par l’énonciateur (*You shall go to the ball*).
 6.  **Pourcentages de probabilité.** Sitayeb chiffre les modaux (*must* 75 %, *may* 50 %…). Aucun autre ouvrage ne le fait : c’est un repère, pas une règle.
@@ -205,6 +206,7 @@ Une erreur relevée dans une copie est notée par le code du marqueur qui l'expl
 - Dans le texte de la copie, le code suit le mot ou le groupe fautif, entre crochets : « She don't [V-S] like it. » La correction, si elle est donnée, suit une flèche.
 - Pour composer une fiche personnalisée dans l'atelier, on saisit les codes relevés suivis du nombre d'occurrences, séparés par des virgules : « N-DET 3, V-S 2, S-ORD ». La fiche commence par les erreurs les plus fréquentes et place le corrigé à la fin.
 - Rattachements décidés par l'enseignant : la subordonnée complétive se rattache à C-SUB, et aussi à S-SUJ quand *it* l'annonce (extraposition) ; toute inversion du sujet (y compris *there* + verbe + sujet réel postposé) relève de S-ORD, partie 4, plus le marqueur du point en jeu.
+- Doubles codes fréquents, d'après le classement de Munro (p. 71-72) : *I haven't to go → V-MOD/V-AUX (do-support) ; *large two watermelons → N-ADJ/S-ORD ; *Ted gets usually up → S-ORD/V-PART.
 
 ## 5. Niveaux du CECRL
 
@@ -737,7 +739,7 @@ Attention : une forme en -ing seule n’est pas l’aspect Be + ing (*strolling 
 
 **Accord** : le verbe s’accorde avec le **noyau** du sujet (*\*The guys was busy* → *were*). Les collectifs (*police, people*) s’accordent au pluriel (voir N-NB).
 
-*Sources : Meyer ch. 5 ; Sitayeb, « Le présent simple » ; Munro p. 69.*
+*Sources : Meyer ch. 6 ; Sitayeb, fiche 26 « Le présent » ; Munro p. 70.*
 
 **Règle détaillée par niveau**
 
@@ -777,7 +779,7 @@ Le verbe s'accorde avec le **noyau** du groupe nominal sujet, pas avec le nom le
 
 > **Termes anglais :** accord sujet-verbe = *subject-verb agreement* ; 3e personne du singulier = *third person singular* ; noyau = *head*.
 
-*Sources de la leçon : Munro ch. 7 ; Sitayeb, fiches 1 et 2 ; Quirk et al. 1985, ch. 10 ; Dagneaux et al. 1998.*
+*Sources de la leçon : Munro ch. 3 ; Sitayeb, fiche 26 ; Quirk et al. 1985, ch. 10 ; Dagneaux et al. 1998.*
 
 #### V-ED : Le prétérit et le participe passé
 
@@ -793,7 +795,7 @@ Verbes irréguliers : il faut connaître les trois formes, base / prétérit / p
 
 Le prétérit s’emploie **sans auxiliaire** ; le participe passé **après Have ou Be** : *\*I have drank* → *I have drunk.*
 
-*Sources : Munro ch. 5 et p. 69 ; Meyer ch. 5.*
+*Sources : Munro ch. 3, ch. 5 et p. 69 ; Meyer ch. 6.*
 
 **Règle détaillée par niveau**
 
@@ -833,7 +835,7 @@ On n'invente pas de forme régulière : *\*buyed, \*writed, \*falled*.
 
 > **Termes anglais :** prétérit = *past tense, preterite* ; participe passé = *past participle* ; verbe irrégulier = *irregular verb*.
 
-*Sources de la leçon : Munro ch. 7 ; Sitayeb, fiches 3 à 5 ; Swan PEU, liste des verbes irréguliers ; Spiers 1848, tableaux de conjugaison.*
+*Sources de la leçon : Munro ch. 3 ; Sitayeb, fiche 25 et annexe 4 ; Swan PEU, liste des verbes irréguliers ; Spiers 1848, tableaux de conjugaison.*
 
 #### V-T : Choisir le temps : présent, prétérit, Have + EN
 
@@ -850,7 +852,7 @@ On n'invente pas de forme régulière : *\*buyed, \*writed, \*falled*.
 - **Have + EN au présent** (*present perfect*) : bilan au moment présent, lien avec maintenant. **Pas avec une date passée précise** : *\*Joe has called me yesterday.* Avec *for / since* pour une situation qui dure encore : *I **have lived** here for three years* (et non *\*I live here since*, calque du français).
 - **Expression du futur** : *will* + BV (prédiction), *be going to* (mouvement déjà engagé : *Look at those clouds, it’s going to rain*), Be + ing (projet organisé), présent (horaire, programme). Après *when, as soon as, until* : présent, pas *will* (*I’ll call you when she arrives*).
 
-> **Deux visions.** *Present tense / past tense* (Munro) : on parle de « present simple » et « past simple » dans beaucoup de manuels. Adamczewski refuse « simple » et dit **présent** ou **prétérit**, de phase 1 (sans Be + ing) ou de phase 2 (avec Be + ing). Pour *It’s time you **went***, Munro parle d’un passé ; la tradition parle de « prétérit modal », une étiquette qu’Adamczewski juge descriptive mais non explicative : *-ed* y marque une distance par rapport à la réalité, pas le passé.
+> **Deux visions.** *Present tense / past tense* (Munro) : on parle de « present simple » et « past simple » dans beaucoup de manuels. Adamczewski refuse « simple » et dit **présent** ou **prétérit**, de phase 1 (sans Be + ing) ou de phase 2 (avec Be + ing). Pour *It’s time you **went***, la tradition parle de « prétérit modal », une étiquette qu’Adamczewski juge descriptive mais non explicative : *-ed* y marque une distance par rapport à la réalité, pas le passé.
 
 *Sources : Munro ch. 5 et 6, p. 69 ; Grellet 3.3 ; Sitayeb, « L’expression de la futurité » ; Adamczewski ch. 2 et 6.*
 
@@ -900,7 +902,7 @@ L'anglais n'a pas de temps futur. On choisit selon le point de vue :
 
 > **Termes anglais :** temps = *tense* ; Have + EN au présent = *present perfect* ; prétérit = *past simple* ; expression du futur = *future reference*.
 
-*Sources de la leçon : Munro ch. 7 ; Sitayeb, fiches 6 à 10 et « L'expression de la futurité » ; Adamczewski ch. 2 et 6 ; Granger 1999.*
+*Sources de la leçon : Munro ch. 5 et 6 ; Sitayeb, fiches 23 à 26 et 28 (« Le futur ») ; Adamczewski ch. 2 et 6 ; Granger 1999.*
 
 #### V-ASP : L'aspect : Be + ing et Have + EN
 
@@ -924,7 +926,7 @@ L'anglais n'a pas de temps futur. On choisit selon le point de vue :
 
 > **Deux visions.** Munro et Meyer parlent d’aspect **progressif** (ou continu) et **perfectif**. Adamczewski parle de **phase 2** pour Be + ing : le prédicat est déjà présupposé, repris du contexte, et l’énonciateur le commente. La formulation de cette fiche relie les deux. *Past perfect* (Munro, Meyer, Sitayeb) = *pluperfect* (grammaires plus anciennes) = Had + EN.
 
-*Sources : Munro ch. 5 et 6 ; Meyer ch. 5 ; Sitayeb, « La forme BE + -ING » ; Adamczewski ch. 2 et 5.*
+*Sources : Munro ch. 5 et 6 ; Meyer ch. 5 et 6 ; Sitayeb, « La forme BE + -ING » ; Adamczewski ch. 2 et 5.*
 
 **Règle détaillée par niveau**
 
@@ -966,7 +968,7 @@ Habitude passée : *When I was little, I used to walk to school* (et non *\*I wa
 
 > **Termes anglais :** aspect progressif = *progressive / continuous aspect* ; aspect parfait = *perfect aspect* ; verbe d'état = *stative verb*.
 
-*Sources de la leçon : Munro ch. 7 ; Meyer ch. 6 ; Adamczewski ch. 2 ; Sitayeb, fiches 6 à 9 ; Granger 1999.*
+*Sources de la leçon : Munro ch. 5 et 6 ; Meyer ch. 5 et 6 ; Adamczewski ch. 2 ; Sitayeb, fiches 22 et 23 ; Granger 1999.*
 
 #### V-MOD : Les modaux
 
@@ -992,7 +994,7 @@ Habitude passée : *When I was little, I used to walk to school* (et non *\*I wa
 
 > **Deux visions.** Munro et Sitayeb présentent les modaux par paires présent / prétérit (*can/could, will/would, shall/should*) et Sitayeb appelle *would* « conditionnel » dans *If it rained, we would need…* Adamczewski et Gardelle refusent ces étiquettes : *could* n’est pas toujours un passé (*Could you open the window?*) et l’anglais n’a pas de conditionnel ; ils parlent de **valeur hypothétique** de *would*. Les valeurs se nomment aussi différemment : **radicale** (Sitayeb, Gardelle) = **déontique + dynamique** (Munro) ; **épistémique** est commun à tous.
 
-*Sources : Munro ch. 7 et p. 69-70 ; Sitayeb, fiches 16 à 20 ; Adamczewski ch. 6.*
+*Sources : Munro ch. 7 et p. 72 ; Sitayeb, fiches 16 à 20 ; Adamczewski ch. 6.*
 
 **Règle détaillée par niveau**
 
@@ -1054,7 +1056,7 @@ Niveaux (voir section 5) : *have to, ought to, used to, had better, would rather
 
 *should* avec *I* ou *we* peut avoir la valeur hypothétique de *would* (*What I should have done had all gone well I do not know*) : britannique, soutenu et vieilli ; « *should* : valeur hypothétique (= *would*) », signalé en L-REG, jamais une erreur. Ne pas confondre avec le *should* de conseil ou de reproche (*He should have told me*).
 
-*Sources de la leçon : Munro ch. 7 et 9 ; Adamczewski ch. 4 ; Gardelle ; Sitayeb, fiches 11 à 14 ; Grellet 4.3.*
+*Sources de la leçon : Munro ch. 7 et 9 ; Adamczewski ch. 4 ; Gardelle ; Sitayeb, fiches 16 à 20 ; Grellet 3.4.*
 
 #### V-GV : La construction du verbe
 
@@ -1080,7 +1082,7 @@ Ce marqueur couvre deux types d’erreurs.
 
 Quand c’est le choix de la préposition qui est en cause (*\*depend of* → *depend on*), on emploie S-PREP.
 
-*Sources : Munro ch. 5 et p. 69 ; Swan, Practical English Usage, entrées « explain » et « verbs with and without prepositions » ; Huddleston et Pullum 2002, ch. 4.*
+*Sources : Munro ch. 5 et p. 70 ; Swan, Practical English Usage, entrées « explain » et « verbs with and without prepositions » ; Huddleston et Pullum 2002, ch. 4.*
 
 **Règle détaillée par niveau**
 
@@ -1117,7 +1119,7 @@ Quand seul le choix de la préposition est en cause (*\*depend of*), on emploie 
 
 > **Termes anglais :** groupe verbal = *verb phrase* ; complémentation = *complementation* ; transitif direct = *transitive* ; double complément = *ditransitive*.
 
-*Sources de la leçon : Munro ch. 5 et p. 69 ; Swan PEU, entrées « explain », « say and tell » ; Huddleston & Pullum 2002, ch. 4.*
+*Sources de la leçon : Munro ch. 5 et p. 70 ; Swan PEU, entrées « explain », « say and tell » ; Huddleston & Pullum 2002, ch. 4.*
 
 #### V-AUX : L'auxiliaire do : questions et négations
 
@@ -1135,7 +1137,7 @@ Quand seul le choix de la préposition est en cause (*\*depend of*), on emploie 
 
 Attention : *do* lexical (*do the dishes*) est un vrai verbe, à distinguer de l’auxiliaire.
 
-*Sources : Munro ch. 9 et 10, p. 69-70 ; Sitayeb, fiche 15 ; Adamczewski ch. 4.*
+*Sources : Munro ch. 9 et 10, p. 72 ; Sitayeb, fiche 15 ; Adamczewski ch. 4.*
 
 **Règle détaillée par niveau**
 
@@ -1185,7 +1187,7 @@ Pas de *do* quand le mot interrogatif est sujet : *Who called you? What happened
 
 Erreurs typiques : actif à la place du passif (*\*This chair needs to fix* → *needs to be fixed* ou *needs fixing*) ; traduction de « on » par *one* au lieu d’un passif (*On m’a dit* → *I was told*).
 
-Seuls les verbes **transitifs** se mettent au passif.
+Seuls les verbes **transitifs** se mettent au passif, et certains transitifs le refusent : *fit, have* (au sens de posséder), *lack, resemble, suit* (Swan).
 
 *Sources : Munro p. 69 ; Sitayeb, fiche 21 ; Adamczewski ch. 7 ; Grellet 4.3.*
 
@@ -1204,7 +1206,7 @@ L'agent est introduit par *by* seulement s'il est utile.
 
 ##### 2. Quels verbes ? (Repère CECRL : B1)
 
-Seuls les verbes qui ont un COD passent au passif : *\*He was died* est impossible. Certains transitifs le refusent aussi (*resemble, have* au sens de posséder).
+Seuls les verbes qui ont un COD passent au passif : *\*He was died* est impossible. Certains transitifs le refusent aussi : *fit, have* (au sens de posséder), *lack, resemble, suit*.
 
 Le COI peut devenir sujet : *They offered me a job → I was offered a job.* Mais pas avec *explain, describe* : *The rule was explained to me.*
 
@@ -1244,7 +1246,9 @@ Ou par *people / they / someone* : *People say he is rich.* *One* est rare et so
 
 Certains verbes changent de sens : *stop to smoke* (s’arrêter pour fumer) ≠ *stop smoking* (arrêter de fumer).
 
-*Sources : Munro ch. 14 et p. 69 ; Adamczewski ch. 1 ; Gardelle p. 21.*
+*Begin, start* acceptent *to* ou *-ing*, mais avec un verbe d’état on emploie *to* : *I began to want my breakfast* (Gardelle p. 190-194).
+
+*Sources : Munro ch. 14 et p. 70-71 ; Adamczewski ch. 1 ; Gardelle p. 21.*
 
 **Règle détaillée par niveau**
 
@@ -1280,9 +1284,11 @@ But : *to* + BV, jamais *for to* : *I went to the library to work* (Spiers le no
 
 *used to* + BV (habitude révolue) ≠ *be used to* + -ing (être habitué).
 
+*begin, start* acceptent les deux formes, mais elles ne sont pas toujours équivalentes : avec un verbe d'état, on emploie *to* (*I began to want my breakfast*, plutôt que *? I began wanting*). *Start* marque un déclenchement voulu par le sujet (*I started walking to the hotel*).
+
 > **Termes anglais :** forme non conjuguée = *non-finite form* ; infinitif = *to-infinitive* ; forme en -ing = *-ing form, gerund* ; base verbale = *bare infinitive*.
 
-*Sources de la leçon : Munro ch. 11 ; Sitayeb, fiches 22 à 25 ; Swan PEU ; Spiers 1848, § 153.*
+*Sources de la leçon : Munro ch. 14 et 15 ; Sitayeb, fiche 13 ; Swan PEU ; Spiers 1848, § 153.*
 
 #### V-PART : Verbes à particule et verbes prépositionnels
 
@@ -1298,7 +1304,7 @@ Avec un **pronom** complément, le pronom se place **entre** le verbe et la part
 
 Les verbes prépositionnels (*look after, count on*) ne se séparent pas : *\*count a bull market on.*
 
-*Sources : Munro ch. 4 et p. 70.*
+*Sources : Munro ch. 4 et p. 71.*
 
 **Règle détaillée par niveau**
 
@@ -1329,7 +1335,7 @@ Spiers (1848) distinguait déjà *He dances IN the room* / *he dances INTO the r
 
 > **Termes anglais :** verbe à particule = *phrasal verb* ; verbe prépositionnel = *prepositional verb* ; particule = *particle*.
 
-*Sources de la leçon : Munro ch. 5 et 10 ; Grellet ; Spiers 1848, § 150.*
+*Sources de la leçon : Munro ch. 4 et p. 71 ; Grellet ; Spiers 1848, § 150.*
 
 ### N · Domaine nominal
 
@@ -1365,11 +1371,13 @@ Il faut distinguer la **nature** d’un mot (article, adjectif, nom…) de sa **
 
 **Ce qui ne marche pas :** un nom dénombrable singulier ne reste jamais seul. *\*She is interpreter* → *She is an interpreter.*
 
-**Attention au son, pas à la lettre** : *a university, a unicorn* (son /j/), mais *an hour, an honour, an heir* (h muet). Les deux sont admis pour *a/an historian, a/an herb*.
+**Attention au son, pas à la lettre** : *a university, a unicorn* (son /j/), mais *an hour, an honour, an heir* (h muet). Pour *historian, historic, hotel*, les deux sont admis, mais *a* est aujourd’hui le plus courant et recommandé à l’écrit ; *an* est vieilli (Swan § 137). *Herb* : *a herb* en anglais britannique, *an herb* en américain.
 
 **Ø devant un dénombrable singulier** : c’est possible, mais seulement quand on vise la notion ou la fonction plutôt que l’objet concret. Trois cas : les institutions et les lieux (*in hospital, at school, in jail* : « être hospitalisé », pas « être dans le bâtiment »), les moments de la journée (*by daybreak, before sunrise*), et les expressions en paires (*day after day, from beginning to end, husband and wife*).
 
-**Les noms propres** prennent Ø parce qu’ils désignent déjà un référent unique (*London, Lydia*). Ils prennent *the* quand ils désignent un groupe : *the Windsors, the Smiths.*
+**Les noms propres** prennent Ø parce qu’ils désignent déjà un référent unique (*London, Lydia*). Ils prennent *the* quand ils désignent un groupe : *the Windsors, the Smiths.* Ils prennent *a* quand le nom fonctionne comme un nom commun : *a certain Lydia* (« une certaine Lydia ») ; ce cas relève de la reconnaissance, niveau B2 (Gardelle p. 55).
+
+**So + adjectif + a + nom** (soutenu, en reconnaissance, C1) : *so different a meaning* = *such a different meaning*. Seul *a* est possible, jamais un pluriel (Gardelle p. 95-97).
 
 **A distributif** : *two miles an hour, seven days a week.* Avec *per*, registre plus technique, on emploie Ø : *one hundred dollars per week.*
 
@@ -1379,7 +1387,7 @@ Il faut distinguer la **nature** d’un mot (article, adjectif, nom…) de sa **
 
 **Règle détaillée par niveau**
 
-##### 1. Trois cas de base (Repère CECRL : A1)
+##### 1. Trois cas de base (Repère CECRL : A1-A2)
 
 | Déterminant | Quand ? | Exemples |
 |---|---|---|
@@ -1389,6 +1397,18 @@ Il faut distinguer la **nature** d’un mot (article, adjectif, nom…) de sa **
 
 **À retenir :** un nom dénombrable singulier ne reste jamais seul. *\*She is interpreter* → *She is an interpreter.* Une profession prend donc *a/an*.
 
+**Le démonstratif devant un nom.** *This, that, these, those* prennent la place de l'article et s'accordent en nombre avec le nom.
+
+| | Proche | Éloigné ou déjà évoqué |
+|---|---|---|
+| Singulier ou indénombrable | *this book, this music* | *that book, that advice* |
+| Pluriel | *these books* | *those books* |
+
+- L'accord se fait avec le nom : *\*this books* → *these books* ; *\*that people* → *those people*.
+- Pas d'article en plus : *\*the this book* → *this book*. L'anglais n'ajoute pas « -ci » ou « -là ». À l'inverse, « ce » se rend souvent par *the, such* ou un possessif : « Cette conduite est inadmissible ! » → *Such behaviour is intolerable!*
+- Proche ou éloigné dans l'espace (*Get this cat off my shoulder. / Get that cat off the piano.*), dans le temps (*these days* « de nos jours », *in those days* « à cette époque »), dans l'esprit (*that* pour ce qu'on rejette : *I don't like that new boyfriend of yours.*).
+- *\*These kind of books* relève de L-REG : *this kind of book, these kinds of books*.
+
 ##### 2. A ou an ? Le son, pas la lettre (Repère CECRL : A1)
 
 *a* devant un son consonne, *an* devant un son voyelle.
@@ -1396,7 +1416,7 @@ Il faut distinguer la **nature** d’un mot (article, adjectif, nom…) de sa **
 - *a university, a unicorn, a one-way ticket* : on entend /j/ ou /w/.
 - *an hour, an honest man, an MP* : on entend une voyelle (h muet, « em »).
 
-Les deux sont admis pour *a/an historian, a/an herb*.
+Pour *historian, historic, hotel*, les deux sont admis, mais *a* est aujourd'hui le plus courant et recommandé à l'écrit ; *an* est vieilli (Swan § 137). *Herb* : *a herb* en anglais britannique, *an herb* en américain (h muet).
 
 ##### 3. Ø devant un singulier : la fonction plutôt que l'objet (Repère CECRL : A2-B1)
 
@@ -1414,15 +1434,16 @@ Exception : verbe + objet + préposition + *the*. *The bullet hit him in **the**
 
 ##### 5. Cas plus fins (Repère CECRL : B1-B2)
 
-- **Noms propres** : Ø (*London, Lydia*), mais *the* pour un groupe (*the Smiths*).
+- **Noms propres** : Ø (*London, Lydia*), mais *the* pour un groupe (*the Smiths*). En reconnaissance (B2) : *a* + nom propre quand le nom fonctionne comme un nom commun, *A certain Lydia called you* (« une certaine Lydia »).
+- **So + adjectif + a + nom**, en reconnaissance (C1) : *so different a meaning* = *such a different meaning*. Seul *a* est possible, jamais un pluriel (*\*so different meanings*).
 - **The + adjectif** désigne une catégorie de personnes, sans *-s* : *The rich should pay more taxes* (jamais *\*the riches*).
 - **A distributif** : *seven days a week, two miles an hour*. Avec *per*, plus technique : *100 dollars per week*.
 
 > **Deux visions :** Munro range *a/an* et *the* parmi les *determiners*, avec *my* ou *this* ; Grellet parle d'articles. Pour Ø, on dit « article zéro » ou « absence d'article ». Le fonctionnement décrit ici est le même.
 
-> **Termes anglais :** article zéro (Ø) = *zero article* ; article défini = *definite article* ; article indéfini = *indefinite article* ; déterminant = *determiner* ; nom dénombrable / indénombrable = *countable / uncountable noun*.
+> **Termes anglais :** article zéro (Ø) = *zero article* ; article défini = *definite article* ; article indéfini = *indefinite article* ; déterminant = *determiner* ; déterminant démonstratif = *demonstrative determiner* ; nom dénombrable / indénombrable = *countable / uncountable noun*.
 
-*Sources de la leçon : Munro ch. 2 et 8 ; Grellet 4.4 et 6.2 ; Meyer ch. 5 ; Gardelle.*
+*Sources de la leçon : Munro ch. 2 et 8 ; Grellet 4.4, 6.2 et 6.3 ; Meyer ch. 5 ; Gardelle p. 20 et 55 ; Sitayeb, fiches 3 et 5.*
 
 #### N-NB : Dénombrables et indénombrables, singulier et pluriel
 
@@ -1446,7 +1467,7 @@ Plurals irréguliers : *child → children, mouse → mice, deer → deer.*
 
 **Les noms toujours au pluriel** : *scissors, trousers, glasses* (objets doubles). Pour les compter, on utilise *a pair of* : *two pairs of jeans.*
 
-*Sources : Munro ch. 2 et 3, et exemples d’erreurs p. 69 ; Grellet 6.1.*
+*Sources : Munro ch. 2 et 3, et exemples d’erreurs p. 70 ; Grellet 6.1.*
 
 **Règle détaillée par niveau**
 
@@ -1478,7 +1499,7 @@ Indénombrables en anglais : *advice, information, furniture, luggage, homework,
 
 > **Termes anglais :** dénombrable / indénombrable = *countable / uncountable* ; nom collectif = *collective noun*.
 
-*Sources de la leçon : Munro ch. 8 ; Meyer ch. 5 ; Sitayeb, fiches 26 et 27 ; Granger & Swallow 1988 (faux amis syntaxiques).*
+*Sources de la leçon : Munro ch. 8 ; Meyer ch. 5 ; Sitayeb, fiches 1 et 2 ; Granger & Swallow 1988 (faux amis syntaxiques).*
 
 #### N-GEN : Le génitif, of et le nom composé
 
@@ -1536,7 +1557,7 @@ Mesure : *a ten-minute walk, a two-week holiday* (pas de -s).
 
 > **Termes anglais :** génitif = *genitive, possessive 's* ; nom composé = *compound noun*.
 
-*Sources de la leçon : Munro ch. 8 ; Sitayeb, fiche 28 ; Grellet ; Spiers 1848, § 18.*
+*Sources de la leçon : Munro ch. 8 ; Sitayeb, fiche 9 ; Grellet ; Spiers 1848, § 18.*
 
 #### N-ADJ : L'adjectif : place, accord, ordre
 
@@ -1552,13 +1573,13 @@ Les nombres viennent avant les adjectifs : *\*large two watermelons* → *two la
 
 Les adjectifs de nationalité prennent une majuscule : *a French journal.*
 
-**Comparatif et superlatif** : adjectif d’une syllabe → *-er / -est* (*smaller, the smallest* ; consonne finale doublée après consonne + voyelle + consonne : *big → bigger*). Adjectif de deux syllabes en *-y* → *-ier / -iest* (*lazier*), les autres en général avec *more / most*. Trois syllabes ou plus → *more / most* (*more beautiful*). On emploie aussi *more* pour comparer deux qualités du même sujet : *She is more kind than intelligent.*
+**Comparatif et superlatif** : adjectif d’une syllabe → *-er / -est* (*smaller, the smallest* ; consonne finale doublée après consonne + voyelle + consonne : *big → bigger*). Adjectif de deux syllabes en *-y* → *-ier / -iest* (*lazier*) ; *narrow, simple, clever, quiet* prennent aussi *-er* ; *polite, common* acceptent les deux formes ; en *-ing, -ed, -ful, -less*, seulement *more / most* (Swan § 204). Trois syllabes ou plus → *more / most* (*more beautiful*). Deux comparatifs liés : *the more…, the more…*, la cause en premier, *will* seulement dans la seconde proposition (*the more she feels, the worse it will be* ; Gardelle p. 216-218). On emploie aussi *more* pour comparer deux qualités du même sujet : *She is more kind than intelligent.*
 
-**L’ordre des adjectifs** va du plus subjectif au plus objectif : opinion, taille, âge, forme, couleur, origine, matière → *a lovely little old round red French wooden box.*
+**L’ordre des adjectifs** va en général du plus subjectif au plus objectif : opinion, taille, âge, forme, couleur, origine, matière → *a lovely little old round red French wooden box.* C’est une tendance, pas une règle absolue (Swan § 184). Deux points sont fermes : le mot qui classe se place juste devant le nom (*a green wine bottle*), et l’ordinal précède le nombre (*the first three days*, et non *\*the three first days*).
 
 **The + adjectif** désigne un groupe de personnes, toujours au pluriel : *the rich, the needy* → *The rich are always powerful* (jamais *\*the riches*).
 
-*Sources : Munro ch. 8 et p. 69 ; Meyer ch. 5 ; Grellet, « Les majuscules ».*
+*Sources : Munro ch. 8 et p. 71 ; Meyer ch. 5 ; Swan PEU § 184 et 204 ; Grellet, « Les majuscules ».*
 
 **Règle détaillée par niveau**
 
@@ -1574,9 +1595,13 @@ Après *something, anything, nothing* : *something interesting, nothing unusual*
 
 opinion + taille + âge + forme + couleur + origine + matière + NOM
 
+C'est une tendance, pas une règle absolue : Swan (§ 184) n'en donne pas de règle simple et sûre. Deux points sont fermes : le mot qui classe (matière, usage) se place juste devant le nom, et l'ordinal précède le nombre.
+
+*a green wine bottle* (le classifiant *wine* juste devant le nom).
+
 *a lovely little old round red French wooden box* ; plus simplement : *a big old wooden table*.
 
-*the first two days* (et non *\*the two first days*).
+*the first two days, the first three days* (et non *\*the two first days*, calque fréquent de « les deux premiers jours »).
 
 ##### 3. Adjectif de nationalité et adjectif substantivé (Repère CECRL : A2-B1)
 
@@ -1588,12 +1613,14 @@ opinion + taille + âge + forme + couleur + origine + matière + NOM
 
 - Adjectif court : *small → smaller → the smallest* ; *big → bigger, happy → happier*.
 - Adjectif long : *more expensive, the most interesting*.
+- Deux syllabes : en -y, -ier (*happier, lazier*) ; *narrow, simple, clever, quiet* prennent -er ; *polite, common* acceptent les deux ; en -ing, -ed, -ful, -less, seulement *more* (*more tired, more careful*).
 - Irréguliers : *good → better → the best ; bad → worse → the worst*.
 - *\*more bigger* est fautif.
+- Deux comparatifs liés (B2) : *The more you practise, the better you get.* Chaque proposition commence par *the* + comparatif ; la cause vient en premier, et *will* ne se met que dans la seconde (*the more she feels, the worse it will be*).
 
 > **Termes anglais :** adjectif épithète = *attributive adjective* ; attribut = *predicative* ; comparatif = *comparative*.
 
-*Sources de la leçon : Munro ch. 8 ; Sitayeb, fiches 29 à 31 ; Swan PEU, « adjectives: order » ; Spiers 1848 (comparatifs).*
+*Sources de la leçon : Munro ch. 8 ; Sitayeb, fiches 7 et 10 ; Swan PEU, « adjectives: order » ; Spiers 1848 (comparatifs).*
 
 #### N-PRO : Les pronoms
 
@@ -1620,7 +1647,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 
 **Règle détaillée par niveau**
 
-##### 1. Sujet ou complément (Repère CECRL : A1)
+##### 1. Sujet ou complément (Repère CECRL : A1-B1)
 
 | Sujet | Complément | Déterminant possessif | Pronom possessif | Réfléchi |
 |---|---|---|---|---|
@@ -1633,6 +1660,14 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 | they | them | their | theirs | themselves |
 
 *\*Me and Paul went out* → *Paul and I went out.*
+
+**Le démonstratif employé seul.** *This, that, these, those* remplacent alors un groupe nominal entier.
+
+- Pour une chose : *This costs more than that. / Did you see that?*
+- Pour une personne, seulement pour présenter ou identifier : *This is Elisabeth. / Who's that? / These are the Smiths.* Ensuite on reprend par *he, she, they* : *That's my teacher. She's very kind.* Au téléphone : *Hello, this is Max. Is that Alex?*
+- Pour reprendre ce qui vient d'être dit, *that* clôt (*… and that's how it happened*) ; seuls *this, these* annoncent ce qui suit (*Let me tell you this: I won't stand for it.*). Le choix entre *this, that* et *it* relève de T-REF.
+- « Celui de » : *that of, those of*, soutenu (C1) : *A dog's intelligence is much greater than that of a cat.* « Ceux qui » : *those who* (C-REL).
+- Pas de démonstratif à la place du *it* qui annonce la suite : *\*This is important to read the instructions* → *It is important to read the instructions* (S-SUJ 3).
 
 ##### 2. Le possessif s'accorde avec le possesseur (Repère CECRL : A1-A2)
 
@@ -1655,9 +1690,9 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 
 « On » en général : *people, you, they* ou un passif ; *one* est soutenu.
 
-> **Termes anglais :** pronom personnel = *personal pronoun* ; réfléchi = *reflexive* ; réciproque = *reciprocal* ; déterminant possessif = *possessive determiner*.
+> **Termes anglais :** pronom personnel = *personal pronoun* ; réfléchi = *reflexive* ; réciproque = *reciprocal* ; déterminant possessif = *possessive determiner* ; pronom démonstratif = *demonstrative pronoun* (Grellet 6.3 dit encore « adjectif démonstratif » pour le déterminant ; Swan et Gardelle disent « déterminant »).
 
-*Sources de la leçon : Munro ch. 8 ; Sitayeb, fiches 32 et 33 ; Gardelle ; Grellet.*
+*Sources de la leçon : Munro ch. 8 ; Sitayeb, fiches 5 et 6 ; Gardelle p. 20 ; Grellet 6.3 ; Swan PEU § 144-145.*
 
 #### N-QT : Les quantifieurs
 
@@ -1682,7 +1717,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 
 > **Deux visions.** Munro classe *all, some, neither* parmi les *prearticles* ; Meyer range *all, every, most, many* parmi les *determinatives* ; Gardelle et Sitayeb parlent de **quantifieurs** (ou quantificateurs), une étiquette qui traverse les parties du discours : *some* peut être déterminant (*some cake*), pronom (*Some say…*) ou adverbe (*some ten years ago*).
 
-*Sources : Munro p. 69 ; Grellet 6.1.*
+*Sources : Munro p. 70 ; Grellet 6.1.*
 
 **Règle détaillée par niveau**
 
@@ -1718,7 +1753,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 
 > **Termes anglais :** quantifieur = *quantifier* ; prédéterminant = *predeterminer* (Munro : *prearticle*).
 
-*Sources de la leçon : Munro ch. 8 ; Meyer ch. 5 ; Gardelle ; Sitayeb, fiches 34 et 35.*
+*Sources de la leçon : Munro ch. 8 ; Meyer ch. 5 ; Gardelle ; Sitayeb, fiche 4.*
 
 ### S · Syntaxe
 
@@ -1738,7 +1773,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 - **Question indirecte** : **pas d’inversion**. *\*I don’t know where does he live* → *I don’t know where he lives.*
 - **Inversion** : impossible de calquer l’inversion française (*Et soudain surgit le soleil* → *And suddenly the sun came out*). Elle existe en anglais seulement dans des cas précis : après *so, neither, nor* (*So do I*), après un adverbe négatif en tête (*Never have I seen…*), après *as* (*as did his wife*).
 
-*Sources : Munro p. 70 et ch. 10-11 ; Grellet 1.2 et 1.5 ; Sitayeb, « Les interrogatives ».*
+*Sources : Munro p. 71 et ch. 10-11 ; Grellet 1.2 et 1.5 ; Sitayeb, « Les interrogatives ».*
 
 **Règle détaillée par niveau**
 
@@ -1763,11 +1798,12 @@ Le complément de temps peut aussi venir en tête : *Last night, she sang at the
 - Question indirecte : pas d'inversion. *Do you know where she lives?* (et non *\*where does she live*)
 - Exclamative : *How beautiful this place is!*
 - *enough* après l'adjectif : *old enough* ; avant le nom : *enough money*.
+- Avec une infinitive : *too* + adjectif + *to* (*She is too young to drive*, B1) ; adjectif + *enough to* (*She is old enough to vote*, B2). Jamais *\*too young for drive* ni *\*enough old*.
 - Inversion après une négation ou une restriction en tête (soutenu ; à reconnaître dès B2, à produire en C1) : *Never have I seen such a mess.*
 
 > **Termes anglais :** ordre des mots = *word order* ; adverbe de fréquence = *frequency adverb*.
 
-*Sources de la leçon : Munro ch. 6 ; Sitayeb, fiches 36 et 37 ; Quirk et al. 1985, ch. 8.*
+*Sources de la leçon : Munro ch. 10 et 11, p. 71 ; Sitayeb, fiche 30 ; Quirk et al. 1985, ch. 8.*
 
 #### S-SUJ : Le sujet obligatoire : it et there
 
@@ -1814,7 +1850,7 @@ On ne reprend pas le sujet par un pronom : *\*My brother, he lives in Paris* (or
 
 > **Termes anglais :** sujet vide = *dummy subject* ; it explétif = *anticipatory it* ; there existentiel = *existential there*.
 
-*Sources de la leçon : Munro ch. 6 ; Meyer ch. 6 ; Sitayeb, fiche 38 ; Biber et al. 1999.*
+*Sources de la leçon : Munro ch. 2 (expletive it) et ch. 12 ; Meyer ch. 5 ; Sitayeb, fiches 32 et 33 ; Biber et al. 1999.*
 
 #### S-PREP : Les prépositions
 
@@ -1836,7 +1872,7 @@ Piège principal : traduire chaque « à » par *at* et chaque « de » par *of*
 
 > **Deux visions.** Munro juge que la préposition « ne peut souvent pas être prédite par une règle » et relève de l’usage. Grellet estime au contraire que le système anglais est « beaucoup plus logique » que le français, et Sitayeb donne un sens de base pour chaque préposition (*at* = point visé, *to* = transition vers…). Pour les élèves : partir du sens de base, puis apprendre les emplois figés.
 
-*Sources : Munro ch. 2 et p. 70 ; Grellet ch. 5 ; Sitayeb, fiche 8.*
+*Sources : Munro ch. 2 et p. 71 ; Grellet ch. 5 ; Sitayeb, fiche 8.*
 
 **Règle détaillée par niveau**
 
@@ -1866,7 +1902,7 @@ Selon Thewissen (2008), près de 70 % des erreurs de préposition des étudiants
 
 > **Termes anglais :** préposition = *preposition* ; préposition dépendante = *dependent preposition*.
 
-*Sources de la leçon : Munro ch. 10 ; Sitayeb, fiches 39 à 41 ; Swan PEU ; Thewissen 2008.*
+*Sources de la leçon : Munro p. 71 ; Sitayeb, fiche 8 ; Swan PEU ; Thewissen 2008.*
 
 ### C · Phrase complexe
 
@@ -1923,7 +1959,7 @@ Dans une subordonnée de temps qui parle de l'avenir, on emploie le présent (ou
 
 > **Termes anglais :** subordonnée conjonctive = *adverbial / subordinate clause* ; conjonction de subordination = *subordinating conjunction*.
 
-*Sources de la leçon : Munro ch. 12 ; Sitayeb, fiches 42 et 43 ; Gardelle ; Spiers 1848, § 139.*
+*Sources de la leçon : Munro ch. 13 et 16 ; Sitayeb, fiches 31 et 36 ; Gardelle ; Spiers 1848, § 139.*
 
 #### C-REL : Les propositions relatives
 
@@ -1987,13 +2023,13 @@ Préposition rejetée en fin : *the book I told you about* ; ou soutenu : *the p
 
 > **Termes anglais :** relative = *relative clause* ; déterminative / explicative = *restrictive / non-restrictive* ; antécédent = *antecedent*.
 
-*Sources de la leçon : Munro ch. 12 ; Sitayeb, fiches 44 et 45 ; Spiers 1848, § 71-72 ; Gardelle.*
+*Sources de la leçon : Munro ch. 17 et p. 72 ; Sitayeb, fiche 35 ; Spiers 1848, § 71-72 ; Gardelle.*
 
 #### C-COND : L'hypothèse en if
 
 - Intitulé de la grille : hypothèse en if
 - Niveaux CECRL : A2-C1
-- En bref : Trois cas d'hypothèse, du plus réalisable au moins réalisable. Règle d'or : pas de would (ni de will pour le futur) après if.
+- En bref : Trois cas d'hypothèse, du plus réalisable au moins réalisable. Règle d'or : pas de would (ni de will pour le futur) dans la condition en if.
 
 **Fiche de règle**
 
@@ -2005,9 +2041,11 @@ Préposition rejetée en fin : *the book I told you about* ; ou soutenu : *the p
 
 Erreur typique : mettre *will* ou *would* dans la proposition en *if* (*\*If I would have known*). Le prétérit après *if* ne parle pas du passé : il marque l’écart avec la réalité.
 
+Deux cas ne sont pas des erreurs. (1) Habitude passée, avec *if* = chaque fois que : *If it was sunny, we always ate outside* (Munro, ch. 19). (2) *Will* après *if* quand il ne marque pas le futur : volonté ou requête polie (*If you will come this way…*), résultat de la condition (*I’ll give you £100 if it will help you*), et *if* = *whether* d’une question indirecte (*I don’t know if I’ll be ready*, voir C-IND) (Swan § 243).
+
 > **Deux visions.** Sitayeb parle de « conditionnel » ouvert, hypothétique et contrefactuel ; les manuels scolaires parlent de types 1, 2 et 3 (et 0 pour les vérités générales) ; Gardelle refuse l’étiquette « conditionnel », l’anglais n’ayant pas ce mode, et parle de système hypothétique. Les trois découpages décrivent les mêmes constructions.
 
-*Sources : Sitayeb, « Le conditionnel » ; Gardelle p. 22 ; Adamczewski ch. 2 et 6.*
+*Sources : Sitayeb, fiche 27 « Le conditionnel » ; Munro ch. 19, partie I ; Swan PEU § 243 ; Gardelle p. 22 ; Adamczewski ch. 2 et 6.*
 
 **Règle détaillée par niveau**
 
@@ -2016,6 +2054,8 @@ Erreur typique : mettre *will* ou *would* dans la proposition en *if* (*\*If I w
 *If it rains, we'll stay home.* (if + présent → will)
 
 Vérité générale : *If you heat ice, it melts.* (présent / présent)
+
+Habitude passée : *If it was sunny, we always ate outside.* (*if* = chaque fois que ; prétérit / prétérit). Ce n'est pas une hypothèse : on ne corrige pas en *would*.
 
 ##### 2. Hypothèse sur le présent (Repère CECRL : B1)
 
@@ -2034,12 +2074,13 @@ Le prétérit marque ici l'écart avec la réalité, pas le passé. Avec *be* : 
 - Condition passée, conséquence présente : *If I had taken the job, I would be rich now.*
 - Regret : *I wish I were taller. I wish I had listened.*
 - Sans if (soutenu) : *Had I known, I would have come.*
+- *Will* dans la condition, quand il ne marque pas le futur : volonté ou requête polie (*If you will come this way…*), résultat de la condition (*I'll give you £100 if it will help you.*).
 
 > **Deux visions :** Les manuels parlent de « conditionnel » pour *would* ; l'anglais n'a pas ce temps : *would* est un modal, qui correspond souvent au conditionnel français.
 
 > **Termes anglais :** hypothèse = *conditional sentence* ; condition réelle / irréelle = *first / second / third conditional*.
 
-*Sources de la leçon : Munro ch. 12 ; Sitayeb, fiches 46 et 47 ; Adamczewski ch. 4.*
+*Sources de la leçon : Munro ch. 19, partie I ; Sitayeb, fiche 27 ; Swan PEU § 243 ; Adamczewski ch. 4.*
 
 #### C-IND : Le discours indirect
 
@@ -2052,13 +2093,13 @@ Le prétérit marque ici l'écart avec la réalité, pas le passé. Avec *be* : 
 **La règle.**
 
 - **Temps** : après un verbe introducteur au passé, on recule d’un temps (présent → prétérit ; prétérit ou Have + EN au présent → Had + EN ; *will* → *would*) : *She said, “The flowers are beautiful”* → *She said that the flowers were beautiful.*
-- **Question indirecte** : pas d’inversion, pas de *do* : *He asked where I lived* (\*where did I live).
+- **Question indirecte** : pas d’inversion, pas de *do* : *He asked where I lived* (\*where did I live). Après *if* = *whether*, le futur se dit avec *will* : *I don’t know if I’ll be ready.*
 - **Say / tell** : *tell* + personne (*He told me that…*), *say* sans personne ou avec *to* (*He said (to me) that…*). *\*He said me.*
 - Les repères de temps et de lieu changent (*tomorrow* → *the next day*).
 
-> **Deux visions.** La grammaire scolaire présente la concordance des temps comme obligatoire. Munro écrit que le présent « may be replaced », c’est-à-dire qu’on peut le garder si c’est encore vrai : *He said the Earth **is** round.*
+> **Deux visions.** La grammaire scolaire présente la concordance des temps comme obligatoire. Munro écrit que le présent « may be replaced », c’est-à-dire qu’on peut le garder si c’est encore vrai : *He said the Earth **is** round.* Swan (§ 263) ajoute que le past perfect n’est pas obligatoire quand l’ordre des faits est clair : *I told you Jack (had) phoned this morning.* Dans ces deux cas, le temps gardé n’est pas compté comme une erreur.
 
-*Sources : Munro ch. 19, partie II ; Sitayeb fiche 18 (must au discours indirect).*
+*Sources : Munro ch. 19, partie II ; Swan PEU § 263 ; Sitayeb fiche 18 (must au discours indirect).*
 
 **Règle détaillée par niveau**
 
@@ -2069,6 +2110,10 @@ Après un verbe introducteur au passé, on recule d'un temps : présent → pré
 *She said, "I am tired." → She said that she was tired.*
 
 Si le fait est toujours vrai, le recul est facultatif : *He said that Paris is the capital.*
+
+Le prétérit peut aussi rester au prétérit quand l'ordre des faits est clair : *I told you Jack (had) phoned this morning.*
+
+> **Deux visions :** Sitayeb applique la concordance strictement, sauf pour une vérité générale. Munro (ch. 19) et Swan (§ 263) la disent facultative quand le fait est toujours vrai ou quand l'ordre des faits est clair. Un prétérit gardé dans ce cas n'est pas compté comme une erreur.
 
 ##### 2. Say ou tell ? (Repère CECRL : B1)
 
@@ -2082,6 +2127,8 @@ Ordre affirmatif, sans *do*, sans point d'interrogation :
 
 Question fermée : *if* ou *whether*. *She asked me whether I liked jazz.*
 
+Après ce *if* (= *whether*), le futur se dit avec *will* : *I don't know if I'll be ready.* (*\*if I'm ready* est fautif). La règle « pas de *will* après *if* » ne vaut que pour la condition (C-COND).
+
 Même règle dans une question polie : *Can you tell me where the station is?*
 
 ##### 4. Rapporter un ordre, une suggestion (Repère CECRL : B1-B2)
@@ -2092,7 +2139,7 @@ Même règle dans une question polie : *Can you tell me where the station is?*
 
 > **Termes anglais :** discours indirect = *reported / indirect speech* ; concordance des temps = *backshift*.
 
-*Sources de la leçon : Munro ch. 12 ; Sitayeb, fiche 48 ; Grellet ; Swan PEU.*
+*Sources de la leçon : Munro ch. 19, partie II ; Sitayeb, fiche 18 ; Swan PEU § 263 ; Grellet ; Swan PEU.*
 
 ### L · Lexique
 
@@ -2238,7 +2285,7 @@ Le sens d’un mot dépend de ce qui l’entoure : *do* et *make* se distinguent
 
 Meyer rappelle que chaque registre (presse, écrit académique, conversation) a ses propres structures : ce qui est fautif dans un registre peut être normal dans un autre.
 
-*Sources : Meyer ch. 2 (Register) ; décisions du 12 décembre.*
+*Sources : Meyer ch. 4 (Register) ; décisions du 12 décembre.*
 
 **Règle détaillée par niveau**
 
@@ -2262,7 +2309,7 @@ Formules : *Dear Mr Smith, … Yours sincerely* ; *Dear Sir or Madam, … Yours 
 
 > **Termes anglais :** registre = *register* ; familier / soutenu = *informal / formal*.
 
-*Sources de la leçon : Meyer ch. 2 ; Granger & Swallow 1988 ; Swan PEU.*
+*Sources de la leçon : Meyer ch. 4 ; Granger & Swallow 1988 ; Swan PEU.*
 
 ### O · Orthographe
 
@@ -2276,7 +2323,7 @@ Formules : *Dear Mr Smith, … Yours sincerely* ; *Dear Sir or Madam, … Yours 
 
 Mot mal orthographié. Points fréquents : consonne doublée (*stopped, bigger*), *-y* → *-ies / -ied*, *-ful* (jamais *-full* en suffixe : *beautiful*), mots proches du français (*address, independent, example*).
 
-*Sources : Meyer ch. 5 ; Sitayeb, fiche 2.*
+*Sources : Meyer ch. 6 ; Sitayeb, fiche 2.*
 
 **Règle détaillée par niveau**
 
@@ -2383,7 +2430,9 @@ En anglais, on met souvent une majuscule à chaque mot important d'un titre : *T
 - **Relatives non déterminatives** entre virgules (voir C-REL).
 - Pas d’espace avant *? ! : ;*
 
-*Sources : Grellet 1.1.*
+> **Deux visions.** Devant *however, therefore* entre deux phrases, Swan (§ 296) exige un point ou un point-virgule ; Grellet (1.1) admet aussi la virgule, « comme en français ». À l’écrit, l’outil suit Swan.
+
+*Sources : Grellet 1.1 ; Swan PEU § 296.*
 
 **Règle détaillée par niveau**
 
@@ -2403,6 +2452,8 @@ En anglais, on met souvent une majuscule à chaque mot important d'un titre : *T
 
 *I was tired; however, I finished my homework.* (point ou point-virgule avant, virgule après)
 
+> **Deux visions :** Swan (§ 296) exige un point ou un point-virgule devant *however, therefore* entre deux phrases. Grellet (1.1) le dit courant, « mais la virgule est aussi possible, comme en français ». À l'écrit, on suit Swan.
+
 > **Termes anglais :** ponctuation = *punctuation* ; virgule fautive = *comma splice* ; guillemets = *quotation marks*.
 
 *Sources de la leçon : Swan PEU.*
@@ -2421,7 +2472,7 @@ En anglais, on met souvent une majuscule à chaque mot important d'un titre : *T
 
 Erreurs fréquentes : *\*In the other hand* → *on the other hand* ; *however* employé comme *but* entre deux propositions avec une simple virgule.
 
-*Sources : Meyer ch. 2 (cohesion, coherence) ; Sitayeb, fiche 14 (coordination).*
+*Sources : Meyer ch. 4 (cohesion, coherence) ; Sitayeb, fiche 14 (coordination).*
 
 **Règle détaillée par niveau**
 
@@ -2459,7 +2510,7 @@ Granger & Tyson observent chez les francophones un manque de *however, yet, ther
 
 **La règle.** Un pronom (*he, it, this, they*) doit renvoyer clairement à un élément déjà nommé. Si deux antécédents sont possibles, on répète le nom ou on reformule. *This* employé seul pour reprendre toute une idée doit être évident pour le lecteur.
 
-*Sources : Meyer ch. 2 et 10 (reference) ; Sitayeb, fiche 6 (pronoms).*
+*Sources : Meyer ch. 4 (reference) ; Sitayeb, fiche 6 (pronoms).*
 
 **Règle détaillée par niveau**
 
@@ -2493,7 +2544,7 @@ Granger & Tyson observent chez les francophones un manque de *however, yet, ther
 
 > **Deux visions.** Meyer classe la répétition parmi les moyens de **cohésion** lexicale : répéter un mot n’est pas une faute en soi. La correction scolaire la sanctionne quand elle alourdit. À marquer seulement quand elle gêne la lecture.
 
-*Sources : Meyer ch. 10 (reference, substitution, ellipsis, lexical cohesion) ; Sitayeb, fiches 6 et 15.*
+*Sources : Meyer ch. 4 (reference, substitution, ellipsis, lexical cohesion) ; Sitayeb, fiches 6 et 15.*
 
 **Règle détaillée par niveau**
 
