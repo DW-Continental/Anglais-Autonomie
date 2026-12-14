@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5zBt4xLJEzzHGeXFz+c+j5fBknDlqV6fxzwF158jLlQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IUXBjPQOiuMi9+qp9BLhkAB6htNaQTyntcnR5g7ieZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Application de grammaire anglaise pour lycéens et étudiants, de A1 à C1 : bases de la grammaire avec questions d'auto-vérification, atelier d'exercices par marqueur d'erreur, leçons détaillées par marqueur, toutes les règles par catégorie et bibliographie. Conçue pour accueillir de nouvelles leçons au fur et à mesure.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -25,7 +25,6 @@
 <script src="shared/progression.js" defer></script>
 <script src="shared/ponderation.js" defer></script>
 <script src="shared/recommandation.js" defer></script>
-<style>#leconsList h3.dom{font-size:26px;line-height:1.2;margin:30px 0 4px}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#b02e17">
 <meta name="mobile-web-app-capable" content="yes">
@@ -35,40 +34,153 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="shared/pwa.js" defer></script>
 </head>
-<body>
+<body class="accueil">
 <header>
 <h1>Grammaire anglaise · Parcours</h1>
-<p>Comprendre ses erreurs à l'écrit et s'entraîner pour progresser, de A1 à C1. Commencez par les bases, travaillez la leçon d'un marqueur, entraînez-vous, et consultez toutes les règles quand vous le souhaitez.</p>
+<p>Comprendre ses erreurs à l'écrit et s'entraîner pour progresser, de A1 à C1, en autonomie.</p>
 </header>
 <main>
-<section class="s" id="diagBox">
-<h2>Par où commencer ?</h2>
-<p>Passez d'abord le <a href="diagnostic.html"><b>test diagnostic</b></a> : il situe votre niveau et indique les leçons à travailler en priorité.</p>
+<section class="entrees" id="diagBox" aria-label="Par où commencer ?">
+<div class="entree entree-diag">
+<p class="entree-q">Je ne sais pas par où commencer</p>
+<h2 id="diagTitre">Faites le test diagnostic</h2>
+<p id="diagTexte">Il situe votre niveau, repère ce qui est acquis et ce qui reste à travailler, puis ouvre les leçons qui vous correspondent.</p>
+<a class="cta" id="ctaDiag" href="diagnostic.html">Lancer mon test diagnostic</a>
+<p class="cta-meta" id="diagMeta">12 questions par palier, de A1 à C1 · 10 à 30 min · reprise possible</p>
+<div id="etatDepart"></div>
+</div>
+<div class="entree entree-cherche">
+<p class="entree-q">Je cherche une règle ou un marqueur</p>
+<h2><label for="cherche">Trouver une leçon</label></h2>
+<input type="search" id="cherche" autocomplete="off" spellcheck="false" placeholder="V-S, DET, modaux, passif…" aria-describedby="chercheAide" aria-controls="resultats">
+<p class="cta-meta" id="chercheAide">Tapez le code noté par votre professeur dans la marge de votre copie, ou un mot-clé.</p>
+<ul class="resultats" id="resultats" aria-live="polite"></ul>
+<a class="lien-fort" href="#lecons">Parcourir les 34 leçons ↓</a>
+</div>
 </section>
+<section class="s" id="progres" hidden></section>
 <section class="s" id="reco" hidden></section>
-<section class="s">
-<h2>Rubriques</h2>
+<section class="s" id="methode">
+<h2>Comment ça marche : les marqueurs d'erreur</h2>
+<p>Chaque type d'erreur fréquente a un <b>code</b>, son marqueur : une lettre pour le domaine (V pour le verbe, N pour le nom…) et une abréviation. Votre professeur peut l'écrire dans la marge ; ici, il vous mène droit à la règle et aux exercices.</p>
+<ol class="schema">
+<li><span class="schema-t">Phrase écrite</span><span class="schema-c" lang="en">My brother <s>play</s> football every Saturday.</span></li>
+<li><span class="schema-t">Marqueur</span><span class="schema-c"><b class="code-mk">V-S</b> : le -s de la 3<sup>e</sup> personne</span></li>
+<li><span class="schema-t">Règle et correction</span><span class="schema-c">Sujet à la 3<sup>e</sup> personne du singulier au présent : le verbe prend -s. <span lang="en">My brother <b>plays</b> football.</span></span></li>
+</ol>
+<p><a class="lien-fort" href="lecon-v-s.html">Voir la leçon V-S</a> · <a href="regles.html">Toutes les règles par catégorie</a></p>
+</section>
+<section class="s" id="parcours">
+<h2>Votre parcours en trois étapes</h2>
+<ol class="etapes" id="etapes"></ol>
+<h3>Autres outils</h3>
 <div class="cards" id="modules"></div>
 </section>
 <section class="s" id="lecons">
-<h2>Leçons</h2>
-<p>Une leçon détaillée par marqueur d'erreur, avec questions de vérification et lien vers les exercices. D'autres leçons arriveront au fur et à mesure.</p>
+<h2>Les 34 leçons</h2>
+<p>Une leçon par marqueur d'erreur, avec questions de vérification et lien vers les exercices. Filtrez par niveau ou par domaine.</p>
+<div class="filtres" role="group" aria-label="Filtrer par niveau" id="filtreNiv"></div>
+<div class="filtres" role="group" aria-label="Filtrer par domaine" id="filtreDom"></div>
+<p class="note" id="leconsCompte" aria-live="polite"></p>
 <div id="leconsList"></div>
 </section>
-<section class="s">
-<h2>Ressources</h2>
-<div class="cards" id="ressources"></div>
-</section>
 </main>
-<footer>Contenus fondés sur Munro, Meyer, Gardelle, Adamczewski et Delmas, Sitayeb et Grellet, avec la grammaire de Spiers (1848) comme point de comparaison historique. Niveaux d'après le CECRL et le programme d'anglais du lycée.</footer>
+<footer>
+<details class="sources" id="ressources-box">
+<summary>Approche linguistique et sources</summary>
+<p>Contenus fondés sur Munro, Meyer, Gardelle, Adamczewski et Delmas, Sitayeb et Grellet, avec la grammaire de Spiers (1848) comme point de comparaison historique. Niveaux d'après le CECRL et le programme d'anglais du lycée.</p>
+<div class="cards" id="ressources"></div>
+</details>
+</footer>
 <script>
 {
 const esc=OUTILS.esc;
-document.getElementById("modules").innerHTML=APP.modules.map(m=>`<a class="card" href="${esc(m.href)}"><b>${esc(m.titre)}</b><span>${esc(m.desc)}</span></a>`).join("");
-{const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
-const carte=l=>`<a class="card" href="${esc(l.href)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b></a>`;
-document.getElementById("leconsList").innerHTML=DOM.map(([k,n])=>{const ls=APP.lecons.filter(l=>l.code[0]===k);return ls.length?`<h3 class="dom" id="lecons-${k}">${k} · ${esc(n)}</h3><div class="cards">${ls.map(carte).join("")}</div>`:""}).join("")+(()=>{const r=APP.lecons.filter(l=>!DOM.some(([k])=>l.code[0]===k));return r.length?`<h3 class="dom">Autres</h3><div class="cards">${r.map(carte).join("")}</div>`:""})();}
+const PAL=["A1","A2","B1","B2","C1"];
+const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
+const ETAPES={diagnostic:"Situer mon niveau",atelier:"M'entraîner"};
+const $=id=>document.getElementById(id);
+const sansAccent=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const bornes=n=>{const [a,b]=String(n).split("-");const i=PAL.indexOf(a),j=PAL.indexOf(b||a);return [i,j<0?i:j]};
+
+/* Suivi local : ce que le profil actif a déjà fait (journal de stockage.js, rien n'est transmis) */
+function suivi(){
+  const j=window.STOCK&&STOCK.profils&&STOCK.profils.actif()&&STOCK.stats?STOCK.stats.journal():[];
+  const vus={},ex={};
+  j.forEach(e=>{if(!e.m)return;if(e.s==="vue")vus[e.m]=1;if(e.s==="atelier"){const x=ex[e.m]||(ex[e.m]={ok:0,tot:0,series:0});x.ok+=e.ok||0;x.tot+=e.tot||0;x.series++}});
+  return {vus,ex,profil:window.STOCK&&STOCK.profils?STOCK.profils.actif():null,diag:window.STOCK?STOCK.get("ga-diagnostic"):null};
+}
+
+/* Étapes 1-2-3 et autres outils */
+const mod=id=>APP.modules.find(m=>m.id===id);
+const etape=(n,m,href,titre,desc)=>`<li><a class="card etape" href="${esc(href)}"><span class="etape-n" aria-hidden="true">${n}</span><b>${esc(titre)}</b><span>${esc(desc)}</span></a></li>`;
+$("etapes").innerHTML=etape(1,mod("diagnostic"),"diagnostic.html",ETAPES.diagnostic+" : le test diagnostic","Un questionnaire par paliers qui repère, marqueur par marqueur, ce qui reste à travailler.")
+  +etape(2,null,"#lecons","Comprendre : les leçons","Une leçon par marqueur, avec règle, exemples et questions de vérification. Le test vous en conseille trois.")
+  +etape(3,mod("atelier"),"atelier.html",ETAPES.atelier+" : exercices",mod("atelier").desc);
+document.getElementById("modules").innerHTML=APP.modules.filter(m=>m.id!=="diagnostic"&&m.id!=="atelier").map(m=>`<a class="card" href="${esc(m.href)}"><b>${esc(m.titre)}</b><span>${esc(m.desc)}</span></a>`).join("");
 document.getElementById("ressources").innerHTML=APP.ressources.map(r=>`<a class="card" href="${esc(r.href)}"><b>${esc(r.titre)}</b><span>${esc(r.desc)}</span></a>`).join("");
+
+/* Catalogue des leçons : niveau, durée, et ce qui est déjà fait */
+const carte=(l,su)=>{const v=su.vus[l.code],x=su.ex[l.code];
+  const etat=(v?'<span class="fait">✓ Leçon vue</span>':"")+(x?`<span class="fait">${x.series} série${x.series>1?"s":""} · ${x.ok}/${x.tot}</span>`:"");
+  return `<a class="card lecon" href="${esc(l.href)}" data-code="${esc(l.code)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b>`
+   +`<span class="lecon-meta">${l.duree?"≈ "+esc(l.duree)+" min":""}${etat?" "+etat:""}</span></a>`};
+function lecons(){
+  const su=suivi();
+  $("leconsList").innerHTML=DOM.map(([k,n])=>{const ls=APP.lecons.filter(l=>l.code[0]===k);return ls.length?`<div class="dom-bloc" data-dom="${k}"><h3 class="dom" id="lecons-${k}">${k} · ${esc(n)}</h3><div class="cards">${ls.map(l=>carte(l,su)).join("")}</div></div>`:""}).join("")+(()=>{const r=APP.lecons.filter(l=>!DOM.some(([k])=>l.code[0]===k));return r.length?`<div class="dom-bloc" data-dom="autre"><h3 class="dom">Autres</h3><div class="cards">${r.map(l=>carte(l,su)).join("")}</div></div>`:""})();
+  filtrer();
+}
+/* Filtres : on masque sans reconstruire, pour garder les verrous posés par progression.js */
+const filtre={niv:"",dom:""};
+function puces(box,cle,liste){
+  box.innerHTML=[["","Tous"]].concat(liste).map(([v,t])=>`<button type="button" class="puce" data-v="${esc(v)}" aria-pressed="${filtre[cle]===v}">${esc(t)}</button>`).join("");
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filtre[cle]=b.dataset.v;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));filtrer()});
+}
+puces($("filtreNiv"),"niv",PAL.map(p=>[p,p]));
+puces($("filtreDom"),"dom",DOM.map(([k,n])=>[k,n]));
+function filtrer(){
+  let n=0;
+  document.querySelectorAll("#leconsList .dom-bloc").forEach(bloc=>{
+    let vis=0;
+    bloc.querySelectorAll(".card").forEach(c=>{const l=APP.lecons.find(x=>x.code===c.dataset.code);const [a,b]=bornes(l.niveau),i=PAL.indexOf(filtre.niv);
+      const ok=(!filtre.dom||l.code[0]===filtre.dom)&&(i<0||(i>=a&&i<=b));c.hidden=!ok;if(ok)vis++});
+    bloc.hidden=!vis;n+=vis;
+  });
+  $("leconsCompte").textContent=filtre.niv||filtre.dom?n+" leçon"+(n>1?"s":"")+" sur "+APP.lecons.length:"";
+}
+
+/* Recherche instantanée : code (V-S, VS, DET), titre, domaine */
+const index=APP.lecons.map(l=>({l,code:sansAccent(l.code).replace(/-/g,""),txt:sansAccent(l.code+" "+l.titre+" "+(DOM.find(([k])=>k===l.code[0])||["",""])[1])}));
+function chercher(){
+  const q=sansAccent($("cherche").value).trim(),box=$("resultats");
+  if(!q){box.innerHTML="";return}
+  const qc=q.replace(/[\s-]/g,""),mots=q.split(/[\s,;]+/).filter(Boolean);
+  const res=index.map(x=>{let s=0;if(x.code===qc)s=100;else if(x.code.endsWith(qc)||x.code.startsWith(qc))s=50;
+    if(mots.every(m=>x.txt.includes(m)))s+=10;return [s,x.l]}).filter(r=>r[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6);
+  const P=window.PROGRESSION;
+  box.innerHTML=res.length?res.map(([,l])=>{const ferme=P&&!P.consultation()&&!P.ouvert(l.code);
+    return `<li><a href="${esc(l.href)}"><span class="code">${esc(l.code)}</span> ${esc(l.titre)} <span class="note">${esc(l.niveau)}${ferme?" · 🔒 "+esc(P.fait()?"niveau "+P.niveauDe(l.code):"après le test"):""}</span></a></li>`}).join("")
+    :`<li class="note">Aucune leçon ne correspond. Essayez un code (V-T, N-DET) ou consultez <a href="regles.html">toutes les règles</a>.</li>`;
+}
+$("cherche").addEventListener("input",chercher);
+$("cherche").addEventListener("keydown",e=>{if(e.key==="Enter"){const a=$("resultats").querySelector("a[href]");if(a){e.preventDefault();a.click()}}});
+
+/* Appel principal et progression : selon le profil et le dernier test */
+function etat(){
+  const su=suivi(),a=$("ctaDiag");
+  if(!su.profil){a.href="profil.html?retour=diagnostic.html";$("diagMeta").textContent="12 questions par palier, de A1 à C1 · 10 à 30 min · vous choisirez d'abord un pseudo"}
+  else if(su.diag){a.href="diagnostic.html";a.textContent="Repasser le test diagnostic";$("diagTitre").textContent="Votre niveau : "+(su.diag.niveau||su.diag.palierAtteint||"");
+    $("diagTexte").textContent="Repassez le test quand vous avez progressé : il débloque les leçons du niveau suivant.";$("diagMeta").textContent="Dernier test le "+new Date(su.diag.date).toLocaleDateString("fr-FR")+" · reprise possible"}
+  else{a.href="diagnostic.html";a.textContent="Lancer mon test diagnostic";$("diagMeta").textContent="12 questions par palier, de A1 à C1 · 10 à 30 min · reprise possible"}
+  const box=$("progres"),nv=Object.keys(su.vus).length,ser=Object.values(su.ex).reduce((t,x)=>t+x.series,0),ok=Object.values(su.ex).reduce((t,x)=>t+x.ok,0),tot=Object.values(su.ex).reduce((t,x)=>t+x.tot,0);
+  box.hidden=!su.profil||!(su.diag||nv||ser);
+  box.innerHTML=box.hidden?"":`<h2>Ma progression</h2><ul class="tuiles">`
+    +`<li><b>${esc(su.diag?su.diag.niveau||su.diag.palierAtteint:"—")}</b><span>niveau au dernier test</span></li>`
+    +`<li><b>${nv} / ${APP.lecons.length}</b><span>leçons consultées</span><span class="jauge" aria-hidden="true"><i style="width:${Math.round(100*nv/APP.lecons.length)}%"></i></span></li>`
+    +`<li><b>${ser}</b><span>série${ser>1?"s":""} d'exercices${tot?" · "+Math.round(100*ok/tot)+" % de réponses justes":""}</span></li></ul>`
+    +`<p class="note">Gardé dans ce navigateur, pour le profil ${esc(su.profil.pseudo)} : aucun compte, rien n'est transmis. <a href="stats.html">Voir le détail</a></p>`;
+}
+lecons();etat();
+if(window.STOCK&&STOCK.surChange)STOCK.surChange(()=>{etat()});
 }
 </script>
 </body>

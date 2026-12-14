@@ -73,7 +73,7 @@ def extraire():
     # ---------- Registre (codes, titres, niveaux) ----------
     reg = (RACINE / "shared/registre.js").read_text(encoding="utf-8")
     lecons = [dict(code=m[0], titre=m[1], niveaux=m[2], fichier=m[3]) for m in
-              re.findall(r'\{code: "([^"]+)", titre: "([^"]+)", niveau: "([^"]+)", href: "([^"]+)"\}', reg)]
+              re.findall(r'\{code: "([^"]+)", titre: "([^"]+)", niveau: "([^"]+)", href: "([^"]+)"[^}]*\}', reg)]
     assert len(lecons) == 34, len(lecons)
 
     # ---------- Bases : section 7 (intitulés de la grille) ----------

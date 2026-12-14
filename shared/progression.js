@@ -210,24 +210,21 @@
         var sp = a.querySelector(".code"); if (sp) sp.setAttribute("data-niv", d ? niveauDe(m[1]) : "après le test");
         a.title = d ? "Se débloque au niveau " + niveauDe(m[1]) : "Passez d'abord le test diagnostic";
       });
-      if (!d) document.querySelectorAll("#modules .card").forEach(function (a) {
+      if (!d) document.querySelectorAll("#modules .card, #etapes .card").forEach(function (a) {
         var h = (a.getAttribute("href") || "").split("#")[0];
         if (LIBRES.indexOf(h) < 0) { a.classList.add("verrou"); a.title = "Passez d'abord le test diagnostic"; }
       });
-      var box = document.getElementById("diagBox");
+      /* Encadré d'état sous l'appel au test (#etatDepart) ; l'appel lui-même est tenu à jour par index.html */
+      var box = document.getElementById("etatDepart");
       if (box && !profil) {
-        var t0 = document.createElement("div"); t0.className = "pv-ajout";
-        t0.innerHTML = "<h2>Bienvenue</h2><p>Commencez par <a href=\"profil.html\"><b>créer ou choisir votre profil</b></a> (un simple pseudo), puis passez le test diagnostic. Le profil garde votre résultat et ce que vous avez débloqué ; plusieurs élèves peuvent utiliser le même ordinateur.</p>";
-        [].forEach.call(box.children, function (e) { e.classList.add("pv-cache"); });
+        var t0 = document.createElement("p"); t0.className = "pv-note pv-ajout";
+        t0.innerHTML = "Chaque élève a son profil, un simple pseudo : il garde votre résultat et ce que vous avez débloqué. Plusieurs élèves peuvent utiliser le même ordinateur. <a href=\"profil.html\">Créer ou choisir mon profil</a>";
         box.appendChild(t0);
       }
       if (box && d) {
         var nb = Object.keys(NIV).filter(ouvert).length;
-        var t = document.createElement("div"); t.className = "pv-ajout";
-        t.innerHTML = "<h2>Votre point de départ, " + "<span class=\"pv-pseudo\"></span></h2><p>Test diagnostic du " + new Date(d.date).toLocaleDateString("fr-FR") + " : niveau estimé <b></b>. <a href=\"diagnostic.html\">Voir le détail et les leçons conseillées</a>.</p><p>" + texteNiveau() + " " + nb + " marqueurs sur 34 sont ouverts. Repassez le test quand vous avez progressé pour débloquer la suite.</p>";
-        t.querySelector("b").textContent = d.niveau || "";
-        t.querySelector(".pv-pseudo").textContent = profil ? profil.pseudo : "";
-        [].forEach.call(box.children, function (e) { e.classList.add("pv-cache"); });
+        var t = document.createElement("p"); t.className = "pv-note pv-ajout";
+        t.innerHTML = texteNiveau() + " " + nb + " marqueurs sur 34 sont ouverts. <a href=\"diagnostic.html\">Voir le détail du test et les leçons conseillées</a>";
         box.appendChild(t);
       }
     }
