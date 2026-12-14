@@ -52,6 +52,17 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 .revue .item{padding:10px 0}
 .revue .ok,.revue .bad{margin-right:6px}
 .note{font-size:15px;color:var(--mute)}
+/* Test en cours : la question et le bouton Valider tiennent sur l'écran, sans défilement */
+body.diag-concentre header{display:none}
+body.diag-concentre .appnav{position:static}
+body.diag-concentre #e-test,body.diag-concentre #e-pause{margin-top:12px}
+body.diag-concentre .paliers{margin:0 0 6px}
+body.diag-concentre #qTitre{margin:4px 0}
+body.diag-concentre .prog{margin:4px 0 10px}
+body.diag-concentre .question{margin:4px 0 12px}
+.raccourcis{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media (max-height:760px){body.diag-concentre .question{font-size:20px}body.diag-concentre .choix{gap:8px}body.diag-concentre .choix button{min-height:44px;padding:8px 14px;font-size:17px}}
+@media (hover:none){.raccourcis{display:none}}
 @media print{.appnav,.noprint,footer{display:none!important}body{background:#fff;color:#000}section.s{border:0;padding:0}}
 </style>
 <script src="shared/outils.js"></script>
@@ -112,6 +123,7 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 <p class="question" id="qTexte" lang="en"></p>
 <div class="choix" id="qChoix" role="group" aria-label="Réponses"></div>
 <div class="bar noprint"><button type="button" id="qValider" disabled>Valider</button></div>
+<p class="raccourcis noprint">Au clavier : touches 1 à 4 pour répondre, 5 pour « Je ne sais pas », Entrée pour valider.</p>
 </section>
 
 <!-- 4. Passage d'un palier à l'autre -->
