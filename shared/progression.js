@@ -1,9 +1,6 @@
 /* Progression par niveaux (version Parcours).
    Le dernier résultat du test diagnostic fixe le niveau de travail de l'élève.
-   - Avant le premier test : tout est verrouillé sauf l'accueil, le test, la bibliographie et les leçons.
-   - Les leçons restent toujours ouvertes, même sans profil (un élève arrive souvent avec le code noté
-     par son professeur) : sans profil, un bandeau propose d'en choisir un pour garder ses réponses ;
-     une partie au-delà du niveau de travail est signalée, sans être cachée.
+   - Avant le premier test : tout est verrouillé sauf l'accueil, le test et la bibliographie.
    - Ensuite : sont ouverts les marqueurs et les parties de leçon dont le niveau est inférieur ou égal
      au niveau atteint + 1 palier ; le reste se débloque quand l'élève repasse le test et progresse.
    On garde le meilleur niveau jamais atteint : un test moins bon ne reverrouille rien.
@@ -134,33 +131,6 @@
     }
 
     var profil = S.profils ? S.profils.actif() : { pseudo: "" };
-    /* Leçon d'un marqueur : toujours ouverte */
-    var mLecon = /^lecon-([a-z])-([a-z]+)\.html$/.exec(page);
-    if (mLecon && main) {
-      var hl = document.querySelector("header");
-      if (hl && !profil) {
-        var pn = document.createElement("p"); pn.className = "pv-note pv-ajout pv-lecon";
-        pn.innerHTML = "Vous lisez sans profil : vos réponses aux questions ne sont pas enregistrées. <a href=\"profil.html?retour=" + encodeURIComponent(page + location.hash) + "\">Créer ou choisir mon profil</a>";
-        hl.appendChild(pn);
-      } else if (hl && !d) {
-        var pt = document.createElement("p"); pt.className = "pv-note pv-ajout pv-lecon";
-        pt.innerHTML = "Le test diagnostic vous dira quelles leçons travailler en priorité." + lienTest("Passer le test diagnostic");
-        hl.appendChild(pt);
-      }
-      if (d) [].slice.call(main.children).filter(function (e) { return e.matches("section.s"); }).forEach(function (sec) {
-        var lv = sec.querySelector(".lv");
-        var m = lv && /([ABC][12])/.exec(lv.textContent);
-        if (!m || PAL.indexOf(m[1]) <= etat.travail) return;
-        var info = document.createElement("p"); info.className = "pv-note pv-ajout pv-au-dela";
-        info.textContent = "Partie de niveau " + m[1] + ", au-delà de votre niveau de travail (" + PAL[etat.travail] + ") : vous pouvez la lire dès maintenant, elle vous servira surtout plus tard.";
-        var h2 = sec.querySelector("h2");
-        if (h2 && lv.parentNode === sec) lv.insertAdjacentElement("afterend", info);
-        else if (h2) h2.insertAdjacentElement("afterend", info);
-        else sec.insertBefore(info, sec.firstChild);
-      });
-      return;
-    }
-
     if (!profil && main && (LIBRES.indexOf(page) < 0 || page === "diagnostic.html")) {
       pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. Les onglets ouverts depuis un lien de l'application le reprennent ; un onglet ouvert autrement demande de le choisir à nouveau : c'est voulu, pour que plusieurs élèves puissent utiliser le même ordinateur. <a href=\"profil.html?retour=" + encodeURIComponent(page + location.hash) + "\">Créer ou choisir mon profil</a>, puis vous reviendrez ici.<br><span class=\"pv-note\">Enseignant ou parent ? <a href=\"#\" data-consulter>Consulter sans profil</a> : tout est ouvert dans cet onglet, rien n'est enregistré.</span>");
       return;
@@ -168,6 +138,25 @@
     if (!d && LIBRES.indexOf(page) < 0 && main) {
       pageEntiere("Commencez par le test diagnostic", "Cette partie s'ouvrira après le test. Il situe votre niveau et débloque les leçons, les exercices et les règles qui vous correspondent." + lienTest("Passer le test diagnostic"));
       return;
+    }
+
+    /* Leçon d'un marqueur */
+    var mLecon = /^lecon-([a-z])-([a-z]+)\.html$/.exec(page);
+    if (mLecon && main) {
+      var code = (mLecon[1] + "-" + mLecon[2]).toUpperCase();
+      if (!ouvert(code)) {
+        pageEntiere("Leçon verrouillée", "La leçon " + code + " se débloque au niveau " + niveauDe(code) + ". " + texteNiveau() + " Travaillez les leçons ouvertes, puis repassez le test pour progresser." + lienTest());
+        return;
+      }
+      [].slice.call(main.children).filter(function (e) { return e.matches("section.s"); }).forEach(function (sec) {
+        var lv = sec.querySelector(".lv");
+        var m = lv && /([ABC][12])/.exec(lv.textContent);
+        if (!m || PAL.indexOf(m[1]) <= etat.travail) return;
+        cacherEnfants(sec, "h2");
+        sec.classList.add("verrou"); sec.setAttribute("data-verrou", m[1]);
+        sec.appendChild(boite("Partie verrouillée", "Elle se débloque au niveau " + m[1] + ". " + texteNiveau() + lienTest()));
+        if (sec.id) badgeSommaire(sec.id, m[1]);
+      });
     }
 
     /* Travailler un marqueur */
@@ -215,7 +204,12 @@
 
     /* Accueil */
     if (page === "index.html" || page === "") {
-      /* Les cartes de leçons (#leconsList) ne sont jamais verrouillées : les leçons sont toujours ouvertes. */
+      document.querySelectorAll("#leconsList .card").forEach(function (a) {
+        var m = /([VNSCLOT]-[A-Z]+)/.exec(a.textContent); if (!m || ouvert(m[1])) return;
+        a.classList.add("verrou"); a.setAttribute("aria-disabled", "true"); a.setAttribute("data-href", a.getAttribute("href")); a.removeAttribute("href"); a.setAttribute("role", "link"); a.tabIndex = 0;
+        var sp = a.querySelector(".code"); if (sp) sp.setAttribute("data-niv", d ? niveauDe(m[1]) : "après le test");
+        a.title = d ? "Se débloque au niveau " + niveauDe(m[1]) : "Passez d'abord le test diagnostic";
+      });
       if (!d) document.querySelectorAll("#modules .card, #etapes .card").forEach(function (a) {
         var h = (a.getAttribute("href") || "").split("#")[0];
         if (LIBRES.indexOf(h) < 0) { a.classList.add("verrou"); a.title = "Passez d'abord le test diagnostic"; }

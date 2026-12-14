@@ -207,52 +207,35 @@ class Navigateur(unittest.TestCase):
 
     def test_retour_apres_choix_du_profil(self):
         p = self.page()
-        self.aller(p, "atelier.html")
+        self.aller(p, "lecon-v-t.html")
         p.click("main a[href^='profil.html?retour=']")
         p.wait_for_load_state("networkidle")
         p.fill("#pseudo", "Retour")
         p.click("#form button[type=submit]")
-        p.wait_for_url(re.compile(r"atelier\.html"))
+        p.wait_for_url(re.compile(r"lecon-v-t\.html"))
         self.assertIn("Commencez par le test diagnostic", p.inner_text("main"))
-
-    def test_lecon_ouverte_sans_profil(self):
-        # Une leçon s'ouvre directement, sans profil ni test : un bandeau propose seulement le profil.
-        p = self.page()
-        self.aller(p, "lecon-v-t.html")
-        self.assertNotIn("Choisissez d'abord votre profil", p.inner_text("main"))
-        self.assertEqual(p.locator("main .verrou, main .verrou-box").count(), 0)
-        self.assertGreater(p.locator(".sommaire li").count(), 3)
-        self.assertIn("Vous lisez sans profil", p.inner_text("header"))
-        p.goto(self.base + "lecon-v-s.html#partie-5")
-        p.wait_for_load_state("networkidle")
-        self.assertGreater(p.locator(".quiz .item").count(), 0, "le quiz doit être construit")
-        # Avec un profil et un test passé : une partie au-delà du niveau est signalée, pas cachée.
-        p.click("header a[href^='profil.html?retour=']")
-        p.wait_for_load_state("networkidle")
-        p.fill("#pseudo", "Lecteur")
-        p.click("#form button[type=submit]")
-        p.wait_for_url(re.compile(r"lecon-v-s\.html"))
-        self.assertIn("Le test diagnostic vous dira", p.inner_text("header"))
-        self.niveau(p, "A1")
-        self.aller(p, "lecon-v-s.html")
-        self.assertEqual(p.locator("main .verrou, main .verrou-box").count(), 0)
-        self.assertGreater(p.locator(".pv-au-dela").count(), 0)
-        self.aller(p, "index.html")
-        self.assertEqual(p.locator("#leconsList .card.verrou").count(), 0)
-        self.assertEqual(self.erreurs, [])
 
     def test_mode_consultation(self):
         p = self.page()
-        self.aller(p, "marqueurs.html")
+        self.aller(p, "lecon-v-t.html")
         self.assertIn("Choisissez d'abord votre profil", p.inner_text("main"))
         p.click("[data-consulter]")
         self.assertIn("Mode consultation", p.inner_text("header"))
+        self.assertGreater(p.locator(".sommaire li").count(), 3)
         self.assertEqual(p.locator(".verrou").count(), 0)
         self.aller(p, "regles.html")
         self.assertEqual(p.locator(".verrou-box").count(), 0)
         p.click(".consultation button")
         self.assertIn("Choisissez d'abord votre profil", p.inner_text("main"))
         self.assertEqual(p.evaluate("()=>STOCK.profils.liste().length"), 0)
+
+    def test_quiz_construit_apres_consultation(self):
+        # Leçon verrouillée au chargement, ouverte ensuite sans rechargement : son quiz apparaît.
+        p = self.page()
+        self.aller(p, "lecon-v-s.html")
+        p.click("[data-consulter]")
+        self.assertGreater(p.locator(".quiz .item").count(), 0)
+        self.assertEqual(self.erreurs, [])
 
     def test_diagnostic_sans_defilement(self):
         p = self.page()
