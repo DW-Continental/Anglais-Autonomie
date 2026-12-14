@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-14, construite à partir de l'application (dernière modification des pages : 459d526 2026-12-14). Version du 14 décembre 2026 : référentiel comparé aux grammaires de référence (Swan, Sitayeb, Meyer, Munro, Grellet, Gardelle, CECRL) et corrections acceptées par l'enseignant le 14 décembre 2026 : règles précisées (if + will, concordance des temps, ordre et comparatif des adjectifs, passif, a/an, a + nom propre, virgule devant however, variété d'anglais, doubles codes), démonstratif ajouté à N-DET 1 et N-PRO 1, sources des leçons et des fiches corrigées. Détail dans le journal des changements.  
+Version 2026-12-14-3, construite à partir de l'application (dernière modification des pages : daa5330 2026-12-14). Troisième version du 14 décembre 2026 : structure des leçons précisée (décision de l'enseignant du 14 décembre 2026) : parties 5 de V-MOD (locutions modales), V-NF (propositions non finies) et C-SUB (complétive), V-PASS 1 et 4 regroupées, bored / boring en N-ADJ 1, gentle, trivial, editor en L-FA 1. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -163,13 +163,13 @@ La grammaire de Spiers date de 1848. Elle confirme la plupart des règles de l�
 |---|---|---|---|
 | V-S | le -s de la 3e personne | Le -s de la 3e personne et l'accord sujet-verbe | A1-C1 |
 | V-ED | prétérit et participe passé | Le prétérit et le participe passé | A1-B2 |
-| V-T | temps mal choisi | Choisir le temps : présent, prétérit, Have + EN | A2-C1 |
+| V-T | temps mal choisi | Choisir le temps : présent, prétérit, Have + EN | A1-C1 |
 | V-ASP | aspect mal choisi | L'aspect : Be + ing et Have + EN | A1-C1 |
 | V-MOD | modal mal choisi ou mal construit | Les modaux | A1-C1 |
 | V-GV | construction du verbe | La construction du verbe | A1-B2 |
 | V-AUX | DO oublié ou mal utilisé | L'auxiliaire do : questions et négations | A1-B2 |
-| V-PASS | voix passive | La voix passive | A2-C1 |
-| V-NF | forme non finie (to + BV, -ing, BV) | Les formes non conjuguées : to + BV, -ing, BV | A2-C1 |
+| V-PASS | voix passive | La voix passive | A1-C1 |
+| V-NF | forme non finie (to + BV, -ing, BV) | Les formes non conjuguées : to + BV, -ing, BV | A1-C1 |
 | V-PART | verbe à particule ou prépositionnel | Verbes à particule et verbes prépositionnels | A2-C1 |
 | N-DET | article ou déterminant | Les articles et déterminants | A1-B2 |
 | N-NB | nombre, dénombrable ou indénombrable | Dénombrables et indénombrables, singulier et pluriel | A1-B2 |
@@ -183,7 +183,7 @@ La grammaire de Spiers date de 1848. Elle confirme la plupart des règles de l�
 | C-SUB | subordonnant ou temps dans la subordonnée | Les subordonnées conjonctives | A2-C1 |
 | C-REL | proposition relative | Les propositions relatives | A2-C1 |
 | C-COND | hypothèse en if | L'hypothèse en if | A2-C1 |
-| C-IND | discours indirect | Le discours indirect | B1-C1 |
+| C-IND | discours indirect | Le discours indirect | A2-C1 |
 | L-FA | faux ami | Les faux amis | A2-C1 |
 | L-CALQ | calque du français | Les calques du français | A1-C1 |
 | L-MOT | mot impropre ou collocation | Le mot juste et les collocations | A2-C1 |
@@ -240,7 +240,7 @@ Répartition des parties de leçon par niveau : voir le « Repère CECRL » de c
 | Participiale en EN en tête de phrase | Bases 6, « Les propositions non finies » | C1 |  | EGP C1 |
 | Proposition gérondive | Bases 6, « Les propositions non finies » | B2 |  | EGP B2 (programme B1+) |
 | Proposition absolue (*his voice shaking with anger*) | Bases 6, « Les propositions non finies » | — | C1 | aucune source |
-| Ellipses : auxiliaire seul, sujet non répété, question tag | Bases 6, « Les ellipses » ; T-REP 3 | B2 |  | EGP A1-B2 ; T-REP 3 |
+| Ellipses : auxiliaire seul, sujet non répété (le question tag est B1, en V-AUX 3) | Bases 6, « Les ellipses » ; T-REP 3 | B2 |  | EGP A1-B2 ; T-REP 3 |
 | Discours direct et incise | Bases 6, « Discours direct et incise » | B1 |  | programme A2+/B1 ; EGP B1 |
 | Incise inversée (*replied the instructor*) | Bases 6, « Discours direct et incise » ; S-ORD | B2 |  | EGP B2 |
 | Extraposition (*It was fortunate that…*) | Bases 6, « Phrase clivée ou extraposition » ; S-SUJ 3 | B1 |  | EGP B1 |
@@ -279,7 +279,7 @@ Répartition des parties de leçon par niveau : voir le « Repère CECRL » de c
 | Forme non finie composée à l'actif (*having eaten*) | Bases 5, « Les formes non finies composées » | B2 |  | EGP B2 |
 | Forme non finie composée au passif (*having been refreshed*) | Bases 5, « Les formes non finies composées » | C1 |  | EGP C1-C2 |
 | *as* conjonction de temps ou de cause | Bases 6, « Les emplois de as » | B1 |  | EGP B1 |
-| *the same … as*, *such … as*, *regard … as* | Bases 6, « Les emplois de as » | B2 |  | EGP B2 |
+| *the same … as* + proposition, *such … as*, *regard … as* (*the same* + nom + *as* : B1, L-CALQ) | Bases 6, « Les emplois de as » | B2 |  | EGP B2 |
 | Dialecte et langue populaire écrite | Bases 6, « Dialecte et langue populaire écrite » | — (signalement L-REG) | B2 | aucune source |
 | *but* = sauf, *but for*, *cannot but* | Bases 6, « but autre que conjonction » | — | B2 | aucune source |
 
@@ -760,7 +760,7 @@ Au présent simple, on ajoute **-s** au verbe quand le sujet est *he, she, it* o
 - Consonne + y : **-ies** → *study → studies, fly → flies* ; mais voyelle + y : *play → plays*.
 - *have* → **has**.
 
-##### 3. Trouver le vrai sujet (Repère CECRL : A2-B1)
+##### 3. Trouver le vrai sujet (Repère CECRL : A1-B1)
 
 Le verbe s'accorde avec le **noyau** du groupe nominal sujet, pas avec le nom le plus proche.
 
@@ -840,7 +840,7 @@ On n'invente pas de forme régulière : *\*buyed, \*writed, \*falled*.
 #### V-T : Choisir le temps : présent, prétérit, Have + EN
 
 - Intitulé de la grille : temps mal choisi
-- Niveaux CECRL : A2-C1
+- Niveaux CECRL : A1-C1
 - En bref : Les francophones confondent surtout le présent et le prétérit, et le prétérit et Have + EN (present perfect). Le choix dépend du lien avec le moment où l'on parle.
 
 **Fiche de règle**
@@ -858,7 +858,7 @@ On n'invente pas de forme régulière : *\*buyed, \*writed, \*falled*.
 
 **Règle détaillée par niveau**
 
-##### 1. Présent simple ou prétérit ? (Repère CECRL : A2)
+##### 1. Présent simple ou prétérit ? (Repère CECRL : A1-A2)
 
 Le **présent** parle de ce qui est vrai maintenant ou habituellement ; le **prétérit** d'un fait coupé du présent, souvent daté.
 
@@ -867,7 +867,7 @@ Le **présent** parle de ce qui est vrai maintenant ou habituellement ; le **pr�
 
 Dans un récit au passé, on garde le prétérit d'une phrase à l'autre : le temps se choisit pour le texte, pas phrase par phrase.
 
-##### 2. Prétérit ou Have + EN au présent ? (Repère CECRL : B1)
+##### 2. Prétérit ou Have + EN au présent ? (Repère CECRL : B1-B2)
 
 | Have + EN au présent (present perfect) | Prétérit |
 |---|---|
@@ -889,7 +889,7 @@ Une date passée précise (*yesterday, last week, in 2019, ago*) exclut Have + E
 
 *for* + durée, *since* + point de départ ; le présent simple est impossible : *\*I live here since 2015.*
 
-##### 4. Expression du futur (Repère CECRL : B1-B2)
+##### 4. Expression du futur (Repère CECRL : A2-B2)
 
 L'anglais n'a pas de temps futur. On choisit selon le point de vue :
 
@@ -956,7 +956,7 @@ Have + EN fait le bilan d'une action depuis un moment repère : maintenant (au p
 
 Pas de *had* + EN sans repère passé : *\*I had met Paul* (sans autre moment passé) → *I met Paul.*
 
-##### 4. Les deux aspects ensemble (Repère CECRL : B2-C1)
+##### 4. Les deux aspects ensemble (Repère CECRL : B1-C1)
 
 *She has been waiting for hours* : bilan (Have + EN) d'une activité qui dure (Be + ing).
 
@@ -998,7 +998,7 @@ Habitude passée : *When I was little, I used to walk to school* (et non *\*I wa
 
 **Règle détaillée par niveau**
 
-##### 1. La construction (Repère CECRL : A1)
+##### 1. La construction (Repère CECRL : A1-A2)
 
 Modal + **base verbale**, sans *to*, sans -s, sans *do*.
 
@@ -1032,6 +1032,16 @@ Un seul modal par groupe verbal : *\*I will can come* → *I'll be able to come.
 > **Deux visions :** Munro présente *can/could, will/would* comme des paires présent/prétérit ; Adamczewski et Gardelle refusent cette lecture : *Could you open the window?* ne parle pas du passé. L'anglais n'a ni futur ni conditionnel : *will* et *would* sont des modaux.
 
 > **Termes anglais :** modal = *modal verb* ; valeur radicale = *root / deontic* ; valeur épistémique = *epistemic*.
+
+##### 5. Locutions modales et emplois particuliers (Repère CECRL : B1-B2)
+
+Ces locutions complètent les modaux ; elles se conjuguent (sauf *had better*) et prennent *to*, sauf *would rather* et *had better*.
+
+- Habitude passée révolue : *I used to live in Paris.* (B1) ; avec un verbe d'action, aussi *would* : *Every summer we would go to the sea.* (B2). Pas de *would* avec un verbe d'état : *\*I would live in Paris*.
+- Préférence : *I'd rather stay at home.* (+ BV, sans *to*).
+- Ce qui est attendu ou permis : *You're supposed to arrive at eight. / We aren't allowed to use phones.*
+- Ce qui est prévu ou ordonné, *be to* + BV (B2, écrit) : *The President is to visit Rome next week. / You are to stay here.*
+- Capacité passée : *He could swim when he was five* (capacité générale) ; pour une réussite ponctuelle, *was able to* ou *managed to* : *He was able to escape* (pas *\*he could escape* pour un fait réussi).
 
 ##### Compléments d'analyse : locutions modales, could, should hypothétique
 
@@ -1101,7 +1111,7 @@ Certains verbes prennent un COD sans préposition en anglais, alors que le fran�
 
 À l'inverse : *listen to, wait for, look at*.
 
-##### 3. Verbes sans double complément (Repère CECRL : B1)
+##### 3. Verbes sans double complément (Repère CECRL : A2-B1)
 
 *give, tell, show, send, offer* acceptent verbe + COI + COD : *She gave me a book.*
 
@@ -1178,7 +1188,7 @@ Pas de *do* quand le mot interrogatif est sujet : *Who called you? What happened
 #### V-PASS : La voix passive
 
 - Intitulé de la grille : voix passive
-- Niveaux CECRL : A2-C1
+- Niveaux CECRL : A1-C1
 - En bref : Au passif, le COD de la phrase active devient le sujet. On l'emploie pour mettre l'objet en avant ou quand l'agent n'est pas important.
 
 **Fiche de règle**
@@ -1193,14 +1203,12 @@ Seuls les verbes **transitifs** se mettent au passif, et certains transitifs le 
 
 **Règle détaillée par niveau**
 
-##### 1. La forme (Repère CECRL : A2)
+##### 1. La forme (Repère CECRL : A1-A2)
 
 Be (au temps voulu) + participe passé (EN)
 
-- *The house was built in 1900.* (prétérit)
-- *The room is being cleaned.* (présent, Be + ing)
-- *The house has been sold.* (Have + EN)
-- *It must be done.* (modal)
+- *English is spoken here. / It is made of wood.* (présent)
+- *The house was built in 1900. / I was born in Lyon.* (prétérit)
 
 L'agent est introduit par *by* seulement s'il est utile.
 
@@ -1216,7 +1224,9 @@ Le COI peut devenir sujet : *They offered me a job → I was offered a job.* Mai
 
 Ou par *people / they / someone* : *People say he is rich.* *One* est rare et soutenu.
 
-##### 4. Constructions particulières (Repère CECRL : B2-C1)
+##### 4. Formes composées et constructions particulières (Repère CECRL : B1-C1)
+
+Formes composées : *The room is being cleaned* (Be + ing, B1) ; *The house has been sold* (Have + EN) ; *It must be done* (modal, B2) ; *He wants to be seen* (infinitif, B2). Passif en *get*, plus familier : *They got married. He got hurt.* (B1). Verbe à particule : la particule reste après le verbe (*The children were looked after*).
 
 - Actif à sens passif : *This book sells well.*
 - *need* + -ing : *The car needs washing / needs to be washed* (pas *\*needs to wash*).
@@ -1231,7 +1241,7 @@ Ou par *people / they / someone* : *People say he is rich.* *One* est rare et so
 #### V-NF : Les formes non conjuguées : to + BV, -ing, BV
 
 - Intitulé de la grille : forme non finie (to + BV, -ing, BV)
-- Niveaux CECRL : A2-C1
+- Niveaux CECRL : A1-C1
 - En bref : Quand deux verbes se suivent, le premier impose la forme du second : to + base verbale, forme en -ing ou base verbale seule.
 
 **Fiche de règle**
@@ -1260,13 +1270,13 @@ Quand l'action est visée, à venir : *want, hope, decide, plan, refuse, promise
 
 Avec un sujet différent (B1) : *I want you to come* (jamais *\*I want that you come*).
 
-##### 2. Verbe + -ing (Repère CECRL : A2-B1)
+##### 2. Verbe + -ing (Repère CECRL : A1-B1)
 
 Après *enjoy, avoid, finish, mind, can't stand, give up, keep* : *I enjoy swimming. He gave up smoking.*
 
 Après toute **préposition** : *without saying goodbye, interested in learning, before leaving*. Attention à *to* préposition : *I look forward to seeing you. I'm used to getting up early.*
 
-##### 3. Verbe + COD + BV ou -ing (Repère CECRL : B1-C1)
+##### 3. Verbe + COD + BV ou -ing (Repère CECRL : A2-C1)
 
 Après *make* et *let* (B1) : *She made me laugh. My parents don't let me go out late.*
 
@@ -1288,6 +1298,14 @@ But : *to* + BV, jamais *for to* : *I went to the library to work* (Spiers le no
 
 > **Termes anglais :** forme non conjuguée = *non-finite form* ; infinitif = *to-infinitive* ; forme en -ing = *-ing form, gerund* ; base verbale = *bare infinitive*.
 
+##### 5. Propositions non finies (Repère CECRL : B2-C1)
+
+- Forme composée, pour une action antérieure : *Having finished his homework, he went out.* (B2)
+- Participiale en tête de phrase : *Walking home, I saw an accident.* Le sujet implicite est celui de la principale : *\*Walking home, an accident happened* → *Walking home, I saw an accident.*
+- Au passif : *Built in 1900, the house needs repairs.*
+
+> **Termes anglais :** proposition participiale = *participle clause* ; participe « orphelin » = *dangling participle*.
+
 *Sources de la leçon : Munro ch. 14 et 15 ; Sitayeb, fiche 13 ; Swan PEU ; Spiers 1848, § 153.*
 
 #### V-PART : Verbes à particule et verbes prépositionnels
@@ -1308,7 +1326,7 @@ Les verbes prépositionnels (*look after, count on*) ne se séparent pas : *\*co
 
 **Règle détaillée par niveau**
 
-##### 1. Verbe + particule (Repère CECRL : A2)
+##### 1. Verbe + particule (Repère CECRL : A2-B1)
 
 La particule (*up, down, off, on, out, back, away*) change le sens du verbe : *give up* (abandonner), *look up* (chercher un mot), *turn off* (éteindre).
 
@@ -1549,7 +1567,7 @@ Mesure : *a ten-minute walk, a two-week holiday* (pas de -s).
 
 *a cup of coffee* (le contenu) ≠ *a coffee cup* (le type de tasse).
 
-##### 4. Emplois particuliers (Repère CECRL : B1-B2)
+##### 4. Emplois particuliers (Repère CECRL : A2-B2)
 
 - Génitif sans nom : *I'll stay at my cousin's* (chez mon cousin).
 - Double génitif : *a friend of mine, a friend of my sister's*.
@@ -1583,13 +1601,15 @@ Les adjectifs de nationalité prennent une majuscule : *a French journal.*
 
 **Règle détaillée par niveau**
 
-##### 1. Place et invariabilité (Repère CECRL : A1)
+##### 1. Place et invariabilité (Repère CECRL : A1-B1)
 
 *a red car, two red cars* : devant le nom, sans -s.
 
 *\*They are reds cars* → *They are red cars.*
 
 Après *something, anything, nothing* : *something interesting, nothing unusual*.
+
+-ed ou -ing (A2) : -ed pour ce qu'on ressent, -ing pour ce qui le provoque. *I am bored. The film is boring.* (*\*I am boring* veut dire « je suis ennuyeux »).
 
 ##### 2. L'ordre de plusieurs adjectifs (Repère CECRL : B1)
 
@@ -1609,7 +1629,7 @@ C'est une tendance, pas une règle absolue : Swan (§ 184) n'en donne pas de rè
 - *The* + adjectif = la catégorie de personnes, avec un verbe au pluriel et sans -s : *The elderly need more help. The rich should pay more.*
 - Sinon, il faut un nom : *a poor man, the poor people in this town*.
 
-##### 4. Comparatif et superlatif (Repère CECRL : A2-B1)
+##### 4. Comparatif et superlatif (Repère CECRL : A2-B2)
 
 - Adjectif court : *small → smaller → the smallest* ; *big → bigger, happy → happier*.
 - Adjectif long : *more expensive, the most interesting*.
@@ -1684,7 +1704,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 - Réciproque : *They write to each other every day.*
 - Partie du corps : *He hurt his leg* (pas *\*hurt himself the leg*).
 
-##### 4. One et le pronom général (Repère CECRL : B1-B2)
+##### 4. One et le pronom général (Repère CECRL : A2-B2)
 
 *one / ones* évite de répéter un nom dénombrable : *I prefer the black jacket to the white one.*
 
@@ -1729,12 +1749,12 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 
 *a lot of / lots of* va avec les deux, surtout à l'affirmative : *I have a lot of work.* *much* à l'affirmative est soutenu.
 
-##### 2. Some et any (Repère CECRL : A2)
+##### 2. Some et any (Repère CECRL : A2-B1)
 
 - *some* : affirmative, et offres ou demandes (*Would you like some tea?*).
 - *any* : négative et questions ouvertes (*I don't have any money. Are there any questions?*), et « n'importe quel » (*Any child can do it.*).
 
-##### 3. Few / a few, little / a little (Repère CECRL : B1)
+##### 3. Few / a few, little / a little (Repère CECRL : B1-B2)
 
 *a few friends* (quelques-uns : positif) / *few friends* (peu : négatif).
 
@@ -1742,7 +1762,7 @@ Le possessif s’accorde avec le **possesseur**, pas avec l’objet possédé : 
 
 À l'écrit soutenu : *fewer people, less time*.
 
-##### 4. Every, each, all, most (Repère CECRL : B1-B2)
+##### 4. Every, each, all, most (Repère CECRL : A2-B2)
 
 - *every / each* + singulier : *every day, each student*.
 - « tous les jours » : *every day* (pas *\*all the days*).
@@ -1830,7 +1850,7 @@ Météo, heure, distance, jugement : *It is raining. It's six o'clock. It's 5 km
 
 *\*Is raining*, *\*Is important to…* sont fautifs.
 
-##### 2. There is / there are (Repère CECRL : A1-A2)
+##### 2. There is / there are (Repère CECRL : A1-B1)
 
 Pour dire qu'une chose existe : *There is a problem. There are many people.*
 
@@ -1838,7 +1858,7 @@ Ne pas calquer « il y a » : *\*It has many people*, *\*Have many people*.
 
 « Il y aura » : *There will be sunshine tomorrow.*
 
-##### 3. It annonce un infinitif ou une proposition (Repère CECRL : B1)
+##### 3. It annonce un infinitif ou une proposition (Repère CECRL : B1-B2)
 
 *I find it difficult to concentrate.* (« je trouve difficile de… »)
 
@@ -1888,7 +1908,7 @@ Piège principal : traduire chaque « à » par *at* et chaque « de » par *of*
 - Transport : *by bus, by train* (mais *on foot*).
 - *the most beautiful country in the world* (et non *\*of the world*).
 
-##### 3. Durée : for, since, during, ago (Repère CECRL : B1)
+##### 3. Durée : for, since, during, ago (Repère CECRL : A2-B2)
 
 *for three years* (durée), *since 2015* (point de départ), *during the holidays* (pendant une période nommée), *two days ago* (il y a). « Dans deux jours » : *in two days*.
 
@@ -1958,6 +1978,14 @@ Dans une subordonnée de temps qui parle de l'avenir, on emploie le présent (ou
 *Even though he is rich* : il l'est (fait réel). *Even if he is rich* : hypothèse.
 
 > **Termes anglais :** subordonnée conjonctive = *adverbial / subordinate clause* ; conjonction de subordination = *subordinating conjunction*.
+
+##### 5. La complétive (Repère CECRL : A2-B1)
+
+Après un verbe d'opinion ou de parole, la complétive est introduite par *that*, souvent omis : *I think (that) she's right. / He said (that) he was tired.*
+
+- Pas de virgule devant *that* : *\*I think, that he is right* (O-PONC).
+- Pas de *that* après *want* : *I want you to come*, jamais *\*I want that you come* (V-NF).
+- Quand *it* annonce la complétive (*It's true that…*), on note aussi S-SUJ 3.
 
 *Sources de la leçon : Munro ch. 13 et 16 ; Sitayeb, fiches 31 et 36 ; Gardelle ; Spiers 1848, § 139.*
 
@@ -2049,7 +2077,7 @@ Deux cas ne sont pas des erreurs. (1) Habitude passée, avec *if* = chaque fois 
 
 **Règle détaillée par niveau**
 
-##### 1. Condition réelle (Repère CECRL : A2)
+##### 1. Condition réelle (Repère CECRL : A2-B1)
 
 *If it rains, we'll stay home.* (if + présent → will)
 
@@ -2069,7 +2097,7 @@ Le prétérit marque ici l'écart avec la réalité, pas le passé. Avec *be* : 
 
 *If I had known, I would have told you.* (if + had + EN → would have + EN)
 
-##### 4. Hypothèse mixte, wish, inversion (Repère CECRL : B2-C1)
+##### 4. Hypothèse mixte, wish, inversion (Repère CECRL : B1-C1)
 
 - Condition passée, conséquence présente : *If I had taken the job, I would be rich now.*
 - Regret : *I wish I were taller. I wish I had listened.*
@@ -2085,7 +2113,7 @@ Le prétérit marque ici l'écart avec la réalité, pas le passé. Avec *be* : 
 #### C-IND : Le discours indirect
 
 - Intitulé de la grille : discours indirect
-- Niveaux CECRL : B1-C1
+- Niveaux CECRL : A2-C1
 - En bref : Pour rapporter des paroles, on change les pronoms, souvent les temps, et la construction des questions et des ordres.
 
 **Fiche de règle**
@@ -2103,7 +2131,7 @@ Le prétérit marque ici l'écart avec la réalité, pas le passé. Avec *be* : 
 
 **Règle détaillée par niveau**
 
-##### 1. Rapporter une déclaration (Repère CECRL : B1)
+##### 1. Rapporter une déclaration (Repère CECRL : A2-B2)
 
 Après un verbe introducteur au passé, on recule d'un temps : présent → prétérit, prétérit ou Have + EN → Had + EN, *will* → *would*, *can* → *could*.
 
@@ -2170,7 +2198,7 @@ Même règle dans une question polie : *Can you tell me where the station is?*
 
 **Règle détaillée par niveau**
 
-##### 1. Les plus fréquents (Repère CECRL : A2-B1)
+##### 1. Les plus fréquents (Repère CECRL : A2-B2)
 
 | Mot anglais | Sens réel | Pour dire… |
 |---|---|---|
@@ -2180,6 +2208,9 @@ Même règle dans une question polie : *Can you tell me where the station is?*
 | sensible | raisonnable | sensible → *sensitive* |
 | attend | assister à | attendre → *wait for* |
 | college | enseignement supérieur | collège → *secondary school* |
+| gentle | doux | gentil → *kind, nice* |
+| trivial | insignifiant | trivial → *coarse, vulgar* |
+| editor | rédacteur en chef | éditeur → *publisher* |
 
 ##### 2. Faux amis partiels (Repère CECRL : B1-B2)
 
@@ -2214,7 +2245,7 @@ Le calque touche aussi la ponctuation, l’inversion et les prépositions (voir 
 
 **Règle détaillée par niveau**
 
-##### 1. Être ou avoir ? (Repère CECRL : A1)
+##### 1. Être ou avoir ? (Repère CECRL : A1-A2)
 
 L'anglais emploie *be* là où le français dit « avoir » : *I am 16. I'm cold. I'm hungry. I'm afraid. I'm right.*
 
@@ -2259,11 +2290,11 @@ Le sens d’un mot dépend de ce qui l’entoure : *do* et *make* se distinguent
 |---|---|
 | *make a mistake, a decision, a cake, a noise, progress* | *do homework, research, the shopping, a favour, sport* |
 
-##### 2. Collocations figées (Repère CECRL : B1)
+##### 2. Collocations figées (Repère CECRL : B1-B2)
 
 *take a photo, take a step, take part in, pay attention, have a shower, give a speech*.
 
-##### 3. Paires de verbes à distinguer (Repère CECRL : A2-B1)
+##### 3. Paires de verbes à distinguer (Repère CECRL : A2-B2)
 
 - *lend* (prêter) / *borrow* (emprunter) : *Can you lend me your bike?*
 - *rise* (monter) / *raise* (lever) : *Prices have risen.*
@@ -2331,7 +2362,7 @@ Mot mal orthographié. Points fréquents : consonne doublée (*stopped, bigger*)
 
 *address, example, environment, government, language, apartment, dance, future, company, responsible, independent*.
 
-##### 2. Ajouter un suffixe (Repère CECRL : A2-B1)
+##### 2. Ajouter un suffixe (Repère CECRL : A1-B1)
 
 - Consonne doublée : *stop → stopped, begin → beginning, big → bigger*.
 - -e final supprimé devant une voyelle : *make → making* ; gardé devant une consonne : *hope → hopeful*.
