@@ -17,8 +17,9 @@ Ensuite : ouvrir exemples.csv dans un tableur, relire les lignes « candidat » 
 « valide » ou « rejete » dans la colonne statut (corriger au besoin le niveau, la cible, la note).
 Enfin, lancer python3 sources-test/build_lecons.py : les phrases validées entrent dans l'application.
 
-Les motifs de recherche sont dans sources-exemples/motifs.csv (code ; niveau ; motif ; description),
-modifiables dans un tableur : on peut ajouter une ligne pour un marqueur. Le motif est une
+Les motifs de recherche sont dans sources-exemples/motifs.csv (code ; niveau ; motif ; description ; partie),
+modifiables dans un tableur : on peut ajouter une ligne pour un marqueur. « partie » est le numéro de la partie
+de leçon de la cible (vide pour un complément hors partie). Le motif est une
 expression régulière Python ; (?i) au début ignore les majuscules ; \\x3b remplace le « ; ».
 """
 import argparse
@@ -176,14 +177,21 @@ def normaliser(phrase):
     return re.sub(r"\W+", " ", phrase.lower()).strip()
 
 
+# Au plus 200 phrases par cible (motif) dans la banque, pour qu'une cible fréquente n'écrase pas les autres.
+PAR_CIBLE = 200
+
+
 def chercher(tous, codes, motifs, lignes, nombre, par_livre=2, livres_max=300, anciens=False, graine=None,
-             niveau_impose=None, note_imposee=None, suivi=None):
+             niveau_impose=None, note_imposee=None, suivi=None, par_cible=PAR_CIBLE):
     """Cherche jusqu'à `nombre` nouvelles phrases par marqueur dans les livres `tous` (voir livres()).
     lignes : la banque actuelle (pour ne pas reproposer une phrase). suivi(lus, trouves) : appelé après chaque livre.
+    Les cibles d'un marqueur sont essayées dans un ordre tiré au hasard pour chaque phrase, et une cible qui a déjà
+    par_cible phrases dans la banque (comptées par marqueur et par note) n'est plus retenue.
     Renvoie (nouvelles lignes, nombre de livres lus, {code: nombre qui manque encore})."""
     deja = {normaliser(l["phrase"]) for l in lignes}
     ids = {l["id"] for l in lignes}
     reste = {c: nombre for c in codes}
+    par_note = collections.Counter((l["code"], l["note"].strip().lower()) for l in lignes)
     nouvelles = []
     hasard = random.Random(graine)
     tous = list(tous)
@@ -209,7 +217,11 @@ def chercher(tous, codes, motifs, lignes, nombre, par_livre=2, livres_max=300, a
             for code in codes:
                 if not reste[code] or compte[code] >= par_livre:
                     continue
-                for rx, niveau, description in motifs[code]:
+                ordre = list(motifs[code])
+                hasard.shuffle(ordre)
+                for rx, niveau, description in ordre:
+                    if par_note[(code, description.strip().lower())] >= par_cible:
+                        continue
                     m = rx.search(s)
                     if not m:
                         continue
@@ -227,6 +239,7 @@ def chercher(tous, codes, motifs, lignes, nombre, par_livre=2, livres_max=300, a
                     deja.add(cle)
                     reste[code] -= 1
                     compte[code] += 1
+                    par_note[(code, description.strip().lower())] += 1
                     break
                 if cle in deja:
                     break  # une phrase ne va qu'à un seul marqueur
