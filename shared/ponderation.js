@@ -6,14 +6,14 @@
    Tout ce qui suit est du JSON strict (guillemets doubles, pas de virgule finale), pour être relu par Python.
 
    Valeurs entre 0 et 1. Ce sont des PROPOSITIONS à valider par l'enseignant :
-   - frequence : fréquence de l'erreur chez les apprenants francophones, d'après la littérature
-     (ordre de grandeur, par paliers de 0,1) ; remplacée peu à peu par la fréquence observée dans les copies ;
+   - frequence : fréquence de l'erreur chez les apprenants francophones, d'après les effectifs publiés
+     (par paliers de 0,1 ; « appui » donne le chiffre et la source) ; remplacée peu à peu par les copies ;
    - gravite : gêne pour la compréhension du lecteur (0,1 : se remarque sans gêner ; 0,8 : change le sens) ;
    - prerequis : « fort » = à maîtriser avant ; « utile » = aide, sans bloquer. "de" et "vers" sont des
      codes de marqueur. Aucun verrou : le graphe sert seulement à recommander et à expliquer. */
 window.PONDERATION = {
 "version": "2026-12-14",
-"statut": "proposition à valider par l'enseignant",
+"statut": "fréquences tirées des études sur corpus ; gravité et prérequis proposés, à valider par l'enseignant",
 "formule": {
   "texte": "priorité = besoin × (0,4 × fréquence + 0,3 × gravité + 0,3 × écart de niveau)",
   "coefficients": {"frequence": 0.4, "gravite": 0.3, "ecart_niveau": 0.3},
@@ -29,42 +29,43 @@ window.PONDERATION = {
   ]
 },
 "marqueurs": {
-  "V-S":    {"frequence": 0.7, "gravite": 0.3},
-  "V-ED":   {"frequence": 0.5, "gravite": 0.4},
-  "V-T":    {"frequence": 0.8, "gravite": 0.8},
-  "V-ASP":  {"frequence": 0.6, "gravite": 0.6},
-  "V-MOD":  {"frequence": 0.5, "gravite": 0.7},
-  "V-GV":   {"frequence": 0.6, "gravite": 0.5},
-  "V-AUX":  {"frequence": 0.5, "gravite": 0.5},
-  "V-PASS": {"frequence": 0.3, "gravite": 0.6},
-  "V-NF":   {"frequence": 0.5, "gravite": 0.5},
-  "V-PART": {"frequence": 0.4, "gravite": 0.6},
-  "N-DET":  {"frequence": 0.9, "gravite": 0.4},
-  "N-NB":   {"frequence": 0.7, "gravite": 0.4},
-  "N-GEN":  {"frequence": 0.5, "gravite": 0.5},
-  "N-ADJ":  {"frequence": 0.5, "gravite": 0.3},
-  "N-PRO":  {"frequence": 0.5, "gravite": 0.6},
-  "N-QT":   {"frequence": 0.4, "gravite": 0.4},
-  "S-ORD":  {"frequence": 0.7, "gravite": 0.6},
-  "S-SUJ":  {"frequence": 0.4, "gravite": 0.5},
-  "S-PREP": {"frequence": 0.8, "gravite": 0.5},
-  "C-SUB":  {"frequence": 0.3, "gravite": 0.5},
-  "C-REL":  {"frequence": 0.4, "gravite": 0.6},
-  "C-COND": {"frequence": 0.4, "gravite": 0.7},
-  "C-IND":  {"frequence": 0.3, "gravite": 0.5},
-  "L-FA":   {"frequence": 0.6, "gravite": 0.8},
-  "L-CALQ": {"frequence": 0.7, "gravite": 0.7},
-  "L-MOT":  {"frequence": 0.9, "gravite": 0.7},
-  "L-REG":  {"frequence": 0.4, "gravite": 0.4},
-  "O-ORTH": {"frequence": 0.7, "gravite": 0.3},
-  "O-HOM":  {"frequence": 0.4, "gravite": 0.4},
-  "O-MAJ":  {"frequence": 0.5, "gravite": 0.1},
-  "O-PONC": {"frequence": 0.5, "gravite": 0.3},
-  "T-LIEN": {"frequence": 0.5, "gravite": 0.6},
-  "T-REF":  {"frequence": 0.3, "gravite": 0.7},
-  "T-REP":  {"frequence": 0.4, "gravite": 0.2}
+  "V-S": {"frequence": 0.6, "gravite": 0.3, "appui": "accord (GVN), partie des 534 erreurs verbales ; corpus universitaire : erreur de base sous-représentée, valeur relevée pour le lycée"},
+  "V-ED": {"frequence": 0.4, "gravite": 0.4, "appui": "morphologie verbale (GVM), petite part des 534 erreurs verbales ; corpus universitaire : erreur de base sous-représentée, valeur relevée pour le lycée"},
+  "V-T": {"frequence": 0.6, "gravite": 0.8, "appui": "temps (GVT) : 2e catégorie verbale chez les intermédiaires, 1re chez les avancés, progrès de 35 % seulement (Dagneaux et al. 1998 ; Granger 1999)"},
+  "V-ASP": {"frequence": 0.4, "gravite": 0.6, "appui": "aspect, compté avec les temps (GVT) dans la taxinomie de Louvain ; Littré 2014"},
+  "V-MOD": {"frequence": 0.5, "gravite": 0.7, "appui": "auxiliaires (GVAUX) : 41 % des erreurs verbales des intermédiaires, can est l'auxiliaire le plus fautif (Dagneaux et al. 1998)"},
+  "V-GV": {"frequence": 0.4, "gravite": 0.5, "appui": "complémentation (XVCO, XNCO…) : 120 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))"},
+  "V-AUX": {"frequence": 0.4, "gravite": 0.5, "appui": "auxiliaires (GVAUX), partagés avec V-MOD (Dagneaux et al. 1998)"},
+  "V-PASS": {"frequence": 0.3, "gravite": 0.6, "appui": "voix (GVV) : rare dans les erreurs verbales (Dagneaux et al. 1998)"},
+  "V-NF": {"frequence": 0.4, "gravite": 0.5, "appui": "forme finie ou non finie (GVNF), partie des erreurs verbales (Dagneaux et al. 1998)"},
+  "V-PART": {"frequence": 0.4, "gravite": 0.6, "appui": "pas de chiffre ; verbes à particule sous-employés par les francophones (Gilquin 2015)"},
+  "N-DET": {"frequence": 0.9, "gravite": 0.4, "appui": "articles (GA) : 581 erreurs sur 6 551, environ un quart des erreurs de grammaire (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,50 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "N-NB": {"frequence": 0.6, "gravite": 0.4, "appui": "noms (GN) 250 + dénombrable / indénombrable (XNUC) 83, progrès de 16 % seulement (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; nombre du nom (GNN) 0,23 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "N-GEN": {"frequence": 0.4, "gravite": 0.5, "appui": "pas de chiffre propre (cas du nom, GNC) ; noms composés N + N parmi les six erreurs les plus relevées (Garnier 2014)"},
+  "N-ADJ": {"frequence": 0.3, "gravite": 0.3, "appui": "adjectifs (GADJ) : 34 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; ordre des adjectifs (GADJO) très rare chez les francophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "N-PRO": {"frequence": 0.8, "gravite": 0.6, "appui": "pronoms (GP) : 477 erreurs, environ un quart des erreurs de grammaire, progrès de 41 % (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))"},
+  "N-QT": {"frequence": 0.3, "gravite": 0.4, "appui": "pas de chiffre propre ; une partie des erreurs de déterminant et de dénombrable"},
+  "S-ORD": {"frequence": 0.5, "gravite": 0.6, "appui": "ordre des mots (WO) : 126 erreurs (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; place des adverbes parmi les six erreurs les plus relevées (Garnier 2014)"},
+  "S-SUJ": {"frequence": 0.3, "gravite": 0.5, "appui": "mot manquant (WM) : 115 erreurs, toutes causes confondues (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))"},
+  "S-PREP": {"frequence": 0.7, "gravite": 0.5, "appui": "prépositions dépendantes (XPR) : 198 erreurs, progrès de 39 % seulement (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; s'y ajoutent les prépositions des locutions (Thewissen 2008)"},
+  "C-SUB": {"frequence": 0.2, "gravite": 0.5, "appui": "conjonctions de subordination (LCS) : 0,06 pour 100 mots, moins que chez les germanophones et les hispanophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "C-REL": {"frequence": 0.3, "gravite": 0.6, "appui": "pas de chiffre propre (pronoms relatifs comptés avec les pronoms)"},
+  "C-COND": {"frequence": 0.3, "gravite": 0.7, "appui": "pas de chiffre propre (compté avec les temps et les auxiliaires)"},
+  "C-IND": {"frequence": 0.3, "gravite": 0.5, "appui": "pas de chiffre propre (compté avec les temps)"},
+  "L-FA": {"frequence": 0.6, "gravite": 0.8, "appui": "part des erreurs de lexique simple (LS), la catégorie la plus fréquente (Dagneaux et al. 1998 ; Granger et Swallow 1988)"},
+  "L-CALQ": {"frequence": 0.7, "gravite": 0.7, "appui": "locutions (LP) : 467 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,64 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "L-MOT": {"frequence": 1.0, "gravite": 0.7, "appui": "lexique simple (LS) : 1 048 erreurs sur 6 551, la catégorie la plus fréquente (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 1,80 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "L-REG": {"frequence": 0.7, "gravite": 0.4, "appui": "registre (R) : 801 erreurs sur 6 551, 2e catégorie (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; essais universitaires argumentatifs, à rapporter au type de copie"},
+  "O-ORTH": {"frequence": 0.9, "gravite": 0.3, "appui": "orthographe (FS) : 577 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,62 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "O-HOM": {"frequence": 0.4, "gravite": 0.4, "appui": "comptées avec l'orthographe (FS) dans la taxinomie de Louvain"},
+  "O-MAJ": {"frequence": 0.5, "gravite": 0.1, "appui": "pas de chiffre ; majuscules des jours, mois et nationalités, transfert du français"},
+  "O-PONC": {"frequence": 0.6, "gravite": 0.3, "appui": "ponctuation à la place d'une coordination ou l'inverse (QL) : 0,16 pour 100 mots, trait propre aux francophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "T-LIEN": {"frequence": 0.8, "gravite": 0.6, "appui": "connecteurs (LC) : 528 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; indeed surutilisé, however, yet, therefore manquants (Granger et Tyson 1996)"},
+  "T-REF": {"frequence": 0.4, "gravite": 0.7, "appui": "référence pronominale peu claire (GPU) : 0,10 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))"},
+  "T-REP": {"frequence": 0.3, "gravite": 0.2, "appui": "style (S) : 325 erreurs, catégorie plus large que la répétition (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))"}
 },
-"source_frequence": "Ordres de grandeur d'après l'analyse d'erreurs assistée par ordinateur des apprenants francophones (Dagneaux, Denness et Granger 1998 ; Thewissen 2013 ; Garnier 2014 pour la place des adverbes et les noms composés). À confirmer par les copies des élèves (fréquence rapportée au nombre d'occasions quand c'est possible).",
+
+"source_frequence": "Valeurs relatives tirées des effectifs publiés pour les apprenants francophones : Dagneaux, Denness et Granger 1998 (tableau 1, 6 551 erreurs d'étudiants intermédiaires) et Bestgen, Granger et Thewissen 2012 (ICLE-FR, fréquences pour 100 mots). Lexique simple = 1 ; ces corpus sont universitaires et argumentatifs : les erreurs de base y sont sous-représentées. Sans chiffre publié, la valeur reste un choix didactique (voir « appui »). À remplacer peu à peu par les copies des élèves.",
 "source_gravite": "Choix didactique : gêne pour la compréhension du lecteur.",
 "prerequis": [
   {"de": "V-ED",  "vers": "V-T",    "type": "fort",  "raison": "Former le prétérit avant de choisir entre les temps."},

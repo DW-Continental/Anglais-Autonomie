@@ -235,6 +235,14 @@ def _ponderation(racine, lire, existe, reg, codes):
             v = w.get(k)
             if not (isinstance(v, (int, float)) and 0 <= v <= 1):
                 err.append(f"{ou} : {c}.{k} doit être un nombre entre 0 et 1")
+        if not str(w.get("appui", "")).strip():
+            err.append(f"{ou} : {c} : « appui » (source ou raison de la fréquence) manquant")
+    niv = {}
+    m_reg = re.search(r"\blecons\s*:\s*\[(.*?)\]", lire("shared/registre.js"), re.S)
+    for obj in re.findall(r"\{[^{}]*\}", m_reg.group(1) if m_reg else ""):
+        c, n = re.search(r'\bcode\s*:\s*"([^"]+)"', obj), re.search(r'\bniveau\s*:\s*"([A-C][12])', obj)
+        if c and n:
+            niv[c.group(1)] = n.group(1)
     suivants, vus = {}, set()
     for a in p.get("prerequis") or []:
         de, vers = a.get("de"), a.get("vers")
@@ -245,6 +253,8 @@ def _ponderation(racine, lire, existe, reg, codes):
             err.append(f"{ou} : prérequis {de} → {vers} : type « fort » ou « utile » attendu")
         if (de, vers) in vus:
             err.append(f"{ou} : prérequis {de} → {vers} en double")
+        if de in niv and vers in niv and niv[de] > niv[vers]:
+            err.append(f"{ou} : prérequis {de} → {vers} : {de} commence en {niv[de]}, après {vers} ({niv[vers]})")
         vus.add((de, vers))
         suivants.setdefault(de, []).append(vers)
     etat = {}

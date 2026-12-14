@@ -47,8 +47,8 @@ def markdown(R):
          "### 11.1 Poids des marqueurs et priorité\n", f"**{F['texte']}**\n"]
     L += [f"- {e}" for e in F["explication"]]
     L += ["", f"Fréquence : {P['source_frequence']} Gravité : {P['source_gravite']}\n",
-          "| Code | Fréquence (littérature) | Gravité |\n|---|---|---|"]
-    L += [f"| {c} | {_nombre(w['frequence'])} | {_nombre(w['gravite'])} |" for c, w in P["marqueurs"].items()]
+          "| Code | Fréquence | Gravité | Appui de la fréquence |\n|---|---|---|---|"]
+    L += [f"| {c} | {_nombre(w['frequence'])} | {_nombre(w['gravite'])} | {w['appui']} |" for c, w in P["marqueurs"].items()]
     L += ["\n### 11.2 Prérequis entre marqueurs\n",
           "« Fort » : à maîtriser avant ; « utile » : aide sans bloquer. Les parties d'une même leçon se suivent "
           "dans l'ordre (clé JSON `parties_lecon`). " + P["source_prerequis"] + "\n",

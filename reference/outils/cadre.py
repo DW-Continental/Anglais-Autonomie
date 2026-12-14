@@ -12,7 +12,7 @@ DATE_VERSION = "2026-12-14"   # date ISO de la version (le champ version peut po
 VERSION_NOTE = (
     "Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de "
     "gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et "
-    "Q-matrix des questions du test, doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma "
+    "Q-matrix des questions du test (fréquences tirées de Dagneaux et al. 1998 et de Bestgen et al. 2012), doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma "
     "du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. "
     "Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements."
 )
