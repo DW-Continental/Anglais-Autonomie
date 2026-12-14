@@ -248,6 +248,9 @@
   appliquer();
   function reconstruire() {
     appliquer();
+    /* Les questionnaires d'une page verrouillée en entier n'avaient pas pu être construits
+       (contenu mis de côté au chargement) : on les construit maintenant qu'ils sont dans la page. */
+    if (window.QUIZ_RENDRE) window.QUIZ_RENDRE();
     /* La page était verrouillée en entier : son sommaire n'avait pas été construit */
     if (window.SOMMAIRE_INIT && !document.querySelector(".sommaire")) window.SOMMAIRE_INIT();
     else if (window.SOMMAIRE) window.SOMMAIRE.route();
