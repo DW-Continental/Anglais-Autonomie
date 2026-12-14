@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-14, construite à partir de l'application (dernière modification des pages : 0222c77 2026-12-14). Version du 14 décembre 2026 : référentiel comparé aux grammaires de référence (Swan, Sitayeb, Meyer, Munro, Grellet, Gardelle, CECRL) et corrections acceptées par l'enseignant le 14 décembre 2026 : règles précisées (if + will, concordance des temps, ordre et comparatif des adjectifs, passif, a/an, a + nom propre, virgule devant however, variété d'anglais, doubles codes), démonstratif ajouté à N-DET 1 et N-PRO 1, sources des leçons et des fiches corrigées. Détail dans le journal des changements.  
+Version 2026-12-14, construite à partir de l'application (dernière modification des pages : 459d526 2026-12-14). Version du 14 décembre 2026 : référentiel comparé aux grammaires de référence (Swan, Sitayeb, Meyer, Munro, Grellet, Gardelle, CECRL) et corrections acceptées par l'enseignant le 14 décembre 2026 : règles précisées (if + will, concordance des temps, ordre et comparatif des adjectifs, passif, a/an, a + nom propre, virgule devant however, variété d'anglais, doubles codes), démonstratif ajouté à N-DET 1 et N-PRO 1, sources des leçons et des fiches corrigées. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -1246,6 +1246,8 @@ Ou par *people / they / someone* : *People say he is rich.* *One* est rare et so
 
 Certains verbes changent de sens : *stop to smoke* (s’arrêter pour fumer) ≠ *stop smoking* (arrêter de fumer).
 
+*Begin, start* acceptent *to* ou *-ing*, mais avec un verbe d’état on emploie *to* : *I began to want my breakfast* (Gardelle p. 190-194).
+
 *Sources : Munro ch. 14 et p. 70-71 ; Adamczewski ch. 1 ; Gardelle p. 21.*
 
 **Règle détaillée par niveau**
@@ -1281,6 +1283,8 @@ But : *to* + BV, jamais *for to* : *I went to the library to work* (Spiers le no
 | *Try to open it. (essayer, effort)* | *Try opening it. (essayer, test)* |
 
 *used to* + BV (habitude révolue) ≠ *be used to* + -ing (être habitué).
+
+*begin, start* acceptent les deux formes, mais elles ne sont pas toujours équivalentes : avec un verbe d'état, on emploie *to* (*I began to want my breakfast*, plutôt que *? I began wanting*). *Start* marque un déclenchement voulu par le sujet (*I started walking to the hotel*).
 
 > **Termes anglais :** forme non conjuguée = *non-finite form* ; infinitif = *to-infinitive* ; forme en -ing = *-ing form, gerund* ; base verbale = *bare infinitive*.
 
@@ -1373,6 +1377,8 @@ Il faut distinguer la **nature** d’un mot (article, adjectif, nom…) de sa **
 
 **Les noms propres** prennent Ø parce qu’ils désignent déjà un référent unique (*London, Lydia*). Ils prennent *the* quand ils désignent un groupe : *the Windsors, the Smiths.* Ils prennent *a* quand le nom fonctionne comme un nom commun : *a certain Lydia* (« une certaine Lydia ») ; ce cas relève de la reconnaissance, niveau B2 (Gardelle p. 55).
 
+**So + adjectif + a + nom** (soutenu, en reconnaissance, C1) : *so different a meaning* = *such a different meaning*. Seul *a* est possible, jamais un pluriel (Gardelle p. 95-97).
+
 **A distributif** : *two miles an hour, seven days a week.* Avec *per*, registre plus technique, on emploie Ø : *one hundred dollars per week.*
 
 **Cas particulier (parties du corps).** Là où le français met l’article défini, l’anglais met le possessif : *Il se grattait la tête* → *He was scratching **his** head.* Exception : verbe + pronom objet + préposition + *the* + partie du corps : *The bullet hit him in **the** leg.*
@@ -1429,6 +1435,7 @@ Exception : verbe + objet + préposition + *the*. *The bullet hit him in **the**
 ##### 5. Cas plus fins (Repère CECRL : B1-B2)
 
 - **Noms propres** : Ø (*London, Lydia*), mais *the* pour un groupe (*the Smiths*). En reconnaissance (B2) : *a* + nom propre quand le nom fonctionne comme un nom commun, *A certain Lydia called you* (« une certaine Lydia »).
+- **So + adjectif + a + nom**, en reconnaissance (C1) : *so different a meaning* = *such a different meaning*. Seul *a* est possible, jamais un pluriel (*\*so different meanings*).
 - **The + adjectif** désigne une catégorie de personnes, sans *-s* : *The rich should pay more taxes* (jamais *\*the riches*).
 - **A distributif** : *seven days a week, two miles an hour*. Avec *per*, plus technique : *100 dollars per week*.
 
@@ -1566,7 +1573,7 @@ Les nombres viennent avant les adjectifs : *\*large two watermelons* → *two la
 
 Les adjectifs de nationalité prennent une majuscule : *a French journal.*
 
-**Comparatif et superlatif** : adjectif d’une syllabe → *-er / -est* (*smaller, the smallest* ; consonne finale doublée après consonne + voyelle + consonne : *big → bigger*). Adjectif de deux syllabes en *-y* → *-ier / -iest* (*lazier*) ; *narrow, simple, clever, quiet* prennent aussi *-er* ; *polite, common* acceptent les deux formes ; en *-ing, -ed, -ful, -less*, seulement *more / most* (Swan § 204). Trois syllabes ou plus → *more / most* (*more beautiful*). On emploie aussi *more* pour comparer deux qualités du même sujet : *She is more kind than intelligent.*
+**Comparatif et superlatif** : adjectif d’une syllabe → *-er / -est* (*smaller, the smallest* ; consonne finale doublée après consonne + voyelle + consonne : *big → bigger*). Adjectif de deux syllabes en *-y* → *-ier / -iest* (*lazier*) ; *narrow, simple, clever, quiet* prennent aussi *-er* ; *polite, common* acceptent les deux formes ; en *-ing, -ed, -ful, -less*, seulement *more / most* (Swan § 204). Trois syllabes ou plus → *more / most* (*more beautiful*). Deux comparatifs liés : *the more…, the more…*, la cause en premier, *will* seulement dans la seconde proposition (*the more she feels, the worse it will be* ; Gardelle p. 216-218). On emploie aussi *more* pour comparer deux qualités du même sujet : *She is more kind than intelligent.*
 
 **L’ordre des adjectifs** va en général du plus subjectif au plus objectif : opinion, taille, âge, forme, couleur, origine, matière → *a lovely little old round red French wooden box.* C’est une tendance, pas une règle absolue (Swan § 184). Deux points sont fermes : le mot qui classe se place juste devant le nom (*a green wine bottle*), et l’ordinal précède le nombre (*the first three days*, et non *\*the three first days*).
 
@@ -1609,6 +1616,7 @@ C'est une tendance, pas une règle absolue : Swan (§ 184) n'en donne pas de rè
 - Deux syllabes : en -y, -ier (*happier, lazier*) ; *narrow, simple, clever, quiet* prennent -er ; *polite, common* acceptent les deux ; en -ing, -ed, -ful, -less, seulement *more* (*more tired, more careful*).
 - Irréguliers : *good → better → the best ; bad → worse → the worst*.
 - *\*more bigger* est fautif.
+- Deux comparatifs liés (B2) : *The more you practise, the better you get.* Chaque proposition commence par *the* + comparatif ; la cause vient en premier, et *will* ne se met que dans la seconde (*the more she feels, the worse it will be*).
 
 > **Termes anglais :** adjectif épithète = *attributive adjective* ; attribut = *predicative* ; comparatif = *comparative*.
 
@@ -1790,6 +1798,7 @@ Le complément de temps peut aussi venir en tête : *Last night, she sang at the
 - Question indirecte : pas d'inversion. *Do you know where she lives?* (et non *\*where does she live*)
 - Exclamative : *How beautiful this place is!*
 - *enough* après l'adjectif : *old enough* ; avant le nom : *enough money*.
+- Avec une infinitive : *too* + adjectif + *to* (*She is too young to drive*, B1) ; adjectif + *enough to* (*She is old enough to vote*, B2). Jamais *\*too young for drive* ni *\*enough old*.
 - Inversion après une négation ou une restriction en tête (soutenu ; à reconnaître dès B2, à produire en C1) : *Never have I seen such a mess.*
 
 > **Termes anglais :** ordre des mots = *word order* ; adverbe de fréquence = *frequency adverb*.
