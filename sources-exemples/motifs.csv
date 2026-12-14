@@ -33,20 +33,20 @@ V-MOD;B1;(?i)\b(?:had better|ought to|needn't|need not|was able to|were able to|
 V-MOD;B1;(?i)\b(?:he|she|it|that|this|they|you|there) (?:must|can't|cannot|can’t) be\b;modal épistémique : must be / can't be (déduction);2
 V-MOD;B1;(?i)\b(?:don't|doesn't|didn't|don’t|doesn’t|didn’t|do not|does not|did not) (?:have|need) to\b;absence d'obligation : don't have to / don't need to;3
 V-MOD;A2;(?i)\b(?:mustn't|mustn’t|must not)\b;interdiction : mustn't;3
-V-MOD;B1;(?i)\b(?:used to|would rather|had rather|was supposed to|were supposed to|is supposed to|are supposed to|was allowed to|were allowed to)\b;locutions modales (used to, would rather, be supposed to, be allowed to);
-V-MOD;B2;(?i)\b(?:am|is|are|was|were) (?:not )?to (?:be|go|have|see|do|meet|marry|leave|come|start|remain|stay|wait|return)\b;be to + BV (ce qui est prévu ou ordonné);
-V-MOD;B2;(?i)\b(?:I|he|she|we|they|you) could (?:not |never |already |still )?(?:swim|read|write|speak|ride|play|sing|climb|walk|run|count|draw|dance|cook|spell)\b;could de capacité passée (he could swim);
+V-MOD;B1;(?i)\b(?:used to|would rather|had rather|was supposed to|were supposed to|is supposed to|are supposed to|was allowed to|were allowed to)\b;locutions modales (used to, would rather, be supposed to, be allowed to);5
+V-MOD;B2;(?i)\b(?:am|is|are|was|were) (?:not )?to (?:be|go|have|see|do|meet|marry|leave|come|start|remain|stay|wait|return)\b;be to + BV (ce qui est prévu ou ordonné);5
+V-MOD;B2;(?i)\b(?:I|he|she|we|they|you) could (?:not |never |already |still )?(?:swim|read|write|speak|ride|play|sing|climb|walk|run|count|draw|dance|cook|spell)\b;could de capacité passée (he could swim);5
 V-MOD;A1;(?i)\b(?:I|you|he|she|we|they) (?:can|can't|can’t|cannot) (?:swim|read|write|speak|sing|play|ride|cook|draw|dance|count|spell|walk|climb)\b;can / can't de capacité;1
 V-MOD;A1;(?i)\b(?:I|we|you|he|she|they)(?:'d|’d| would) (?:like|love|prefer|hate) to\b;would like to / would love to;1
 V-MOD;A2;(?i)\b(?:you|we) (?:should|shouldn't|shouldn’t|ought to) (?:not )?(?:go|do|be|try|tell|ask|take|stay|see|know|come|wait|think)\b;should / ought to : le conseil;2
 V-MOD;B1;(?i)\b(?:it|he|she|they|you|that|this|there|we) (?:may|might|mightn't|mightn’t) (?:not )?(?:be|have|come|rain|happen|turn out|know|want|need)\b;may / might : la possibilité;2
 V-MOD;A2;"^[“\""]?Shall (?:I|we)\b[^?]*\?";shall I / shall we : offre ou suggestion;1
-V-MOD;B2;(?i)\b(?:he|she|they|we|I) would (?:often|always|sometimes|usually|never|regularly) [a-z]+\b;would d'habitude dans le passé;
+V-MOD;B2;(?i)\b(?:he|she|they|we|I) would (?:often|always|sometimes|usually|never|regularly) [a-z]+\b;would d'habitude dans le passé;5
 V-GV;B1;(?i)\b(?:asked|told|wanted|allowed|advised|ordered|begged|expected|invited|persuaded|warned|would like) (?:him|her|me|them|us|you) (?:not )?to [a-z]+\b;verbe + objet + to + base verbale;
 V-GV;A2;(?i)\b(?:entered|enter|enters|discussed|discuss|reached|reach|answered|resembled|resemble|resembles|lacked|lack|obeyed|obey|approached|approach|married|marry) (?:the|a|an|his|her|my|their|our|him|them|me|us|it|this|that)\b;verbe transitif direct (enter the room, discuss it, answer him);2
 V-GV;B1;(?i)\b(?:explained|explain|explains|described|describe|suggested|suggest|said|say|says|repeated|announced|confessed|admitted) (?:it |this |that |everything |the [a-z]+ )?to (?:him|her|me|them|us|you)\b;explain / describe / say + to + personne;3
 V-GV;A2;(?i)\btold (?:him|her|me|them|us|you) (?:that|about|the|a|of)\b;tell + personne (say et tell);4
-V-GV;A2;(?i)\b(?:gave|give|gives|showed|show|shows|sent|send|lent|lend|bought|brought|offered|handed|passed|wrote|promised) (?:me|him|her|us|them|you) (?:a|an|the|some|his|her|my|their|this|that)\b;verbe à deux compléments (give him a book);1
+V-GV;A2;(?i)\b(?:gave|give|gives|showed|show|shows|sent|send|lent|lend|bought|brought|offered|handed|passed|wrote|promised) (?:me|him|her|us|them|you) (?:a|an|the|some|his|her|my|their|this|that)\b;verbe à deux compléments (give him a book);3
 V-AUX;A1;(?i)\b(?:do|does|did) (?:not|n't|n’t) [a-z]+\b;négation avec do;1
 V-AUX;A1;"^[“""]?(?:Do|Does|Did) (?:you|he|she|they|we|I|it) [a-z]+[^.!?]*\?";question avec do;2
 V-AUX;B1;[,] (?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't|haven't|hasn't|hadn't|wouldn't|couldn't|shouldn't|isn’t|aren’t|wasn’t|weren’t|don’t|doesn’t|didn’t|won’t|can’t|haven’t|hasn’t|is|are|was|were|do|does|did|will|can|have|has) (?:it|he|she|they|you|we|I|there)\?;question tag;3
@@ -58,7 +58,7 @@ V-AUX;B1;"^[“\""]?(?:Don|Doesn|Didn|Isn|Aren|Wasn|Weren|Won|Can|Haven|Hasn|Wou
 V-AUX;B1;"^[“\""]?How (?:often|many times|long|far|tall|old|much|well|wide|deep|high) (?:do|does|did|is|are|was|were|have|has|will|can)\b";question en how often / how long / how far;2
 V-AUX;B1;"^[“\""]?(?:Who|What) (?:knows|happened|wants|told|lives|came|said|did that|made|brought|sent)\b[^.]*\?";question sur le sujet, sans do (Who told you?);2
 V-PASS;B1;(?i)\b(?:is|are|was|were|been|be|being) (?:[a-z]+ed|taken|given|seen|made|known|done|written|told|found|built|brought|caught|held|kept|paid|sold|sent|beaten|chosen|driven|eaten|forgotten|shown|spoken|stolen|thrown|worn) by\b;voix passive avec by;1
-V-PASS;B2;(?i)\b(?:can|could|must|should|will|would|may|might|cannot|can't|can’t) (?:not )?be (?:[a-z]+ed|done|made|seen|found|taken|given|known|told|kept|heard|sold|paid|built|shown|written|forgotten|thrown|spoken|brought|left|lost|held)\b;passif avec un modal;1
+V-PASS;B2;(?i)\b(?:can|could|must|should|will|would|may|might|cannot|can't|can’t) (?:not )?be (?:[a-z]+ed|done|made|seen|found|taken|given|known|told|kept|heard|sold|paid|built|shown|written|forgotten|thrown|spoken|brought|left|lost|held)\b;passif avec un modal;4
 V-PASS;B2;(?i)\b(?:is|are|was|were) (?:said|believed|thought|supposed|known|reported|considered|expected|understood) to (?:be|have)\b;be said to / be believed to;4
 V-PASS;C1;\b(?:It|it) (?:is|was|has been|had been) (?:said|believed|thought|known|reported|supposed|rumoured|feared|agreed|decided|understood) that\b;it is said that;4
 V-PASS;B1;(?i)\b(?:got|get|gets|getting) (?:married|killed|hurt|caught|lost|paid|dressed|broken|stolen|arrested|wounded|beaten|tired|left)\b;passif en get;4
@@ -84,8 +84,8 @@ V-NF;B1;"^[“\""]?(?:Reading|Swimming|Smoking|Walking|Writing|Travelling|Travel
 V-NF;B1;(?i)\btoo (?:[a-z]+) to (?!(?:the|a|an|be|him|her|me|them|us|his|my|its|their)\b)[a-z]+\b;too + adjectif + to + BV;1
 V-NF;B1;(?i)\bfor (?:him|her|them|me|us|you) to (?!(?:the|a|an)\b)[a-z]+\b;for + personne + to + BV;1
 V-NF;B2;(?i)\b(?:got|get|gets|getting) (?:him|her|them|me|us|you|someone|somebody) to [a-z]+\b;get + personne + to + BV (faire faire);3
-V-NF;B2;\b(?:Having|having) (?:[a-z]+ed|been|done|seen|said|gone|taken|made|eaten|written|heard|left|found|got|lost|spent|told|finished)\b;having + EN (forme composée);
-V-NF;B2;"^[“\""]?(?:Turning|Looking|Seeing|Hearing|Feeling|Taking|Leaving|Walking|Opening|Closing|Getting|Finding|Raising|Putting|Knowing|Thinking|Realising|Realizing|Holding|Picking|Running) [^,.;]{2,40}, (?:he|she|they|I|we|the)\b";participiale en -ing en tête de phrase;
+V-NF;B2;\b(?:Having|having) (?:[a-z]+ed|been|done|seen|said|gone|taken|made|eaten|written|heard|left|found|got|lost|spent|told|finished)\b;having + EN (forme composée);5
+V-NF;B2;"^[“\""]?(?:Turning|Looking|Seeing|Hearing|Feeling|Taking|Leaving|Walking|Opening|Closing|Getting|Finding|Raising|Putting|Knowing|Thinking|Realising|Realizing|Holding|Picking|Running) [^,.;]{2,40}, (?:he|she|they|I|we|the)\b";participiale en -ing en tête de phrase;5
 V-PART;A2;(?i)\b(?:gave|give|gives|giving|put|puts|putting|took|take|takes|taking|turned|turn|turns|looked|look|looks|picked|pick|set|carry|carried|brought|bring|found|find|went|go|goes|ran|run|got|get|gets) (?:up|out|off|on|after|over|back|down|away|into)\b;verbe à particule;1
 V-PART;B1;(?i)\b(?:put|took|give|gave|turn|turned|pick|picked|take|bring|brought|throw|threw|switch|switched|fill|filled|look|looked|write|wrote|set|cut|let|fold|folded|tear|tore|pull|pulled) (?:it|them|him|her) (?:up|out|off|on|down|away|back|over)\b;place du pronom COD (put it on);2
 V-PART;B1;(?i)\b(?:look(?:ed|ing|s)? (?:for|after)|belong(?:ed|s|ing)? to|appl(?:y|ied|ies) for|ask(?:ed|s)? for|consist(?:ed|s)? of|deal(?:t|s)? with|laugh(?:ed|s)? at|pa(?:y|id|ys) for|care(?:d|s)? for|wait(?:ed|s)? for|listen(?:ed|s)? to)\b;verbe prépositionnel;3
@@ -102,7 +102,7 @@ N-DET;A2;(?i)\b(?:raised|shook|nodded|put|held|closed|opened|turned|lifted|rubbe
 N-DET;B1;"^[“""]?(?:Women|Men|Children|People|Dogs|Cats|Books|Teachers|Animals|Girls|Boys|Doctors|Soldiers|Horses|Birds|Americans|Englishmen|Frenchmen) (?:are|have|do|can|like|need|should|must|always|never|will|don't|cannot)\b";pluriel générique sans article;3
 N-DET;A1;(?i)\b(?:these|those) (?:two |three |few |little |old |young |poor |good )?[a-z]+s (?:are|were|have|had)\b;these / those + pluriel;1
 N-DET;A2;(?i)\bplay(?:ed|s|ing)? the (?:piano|violin|guitar|organ|flute|harp|drum|drums|cello)\b|\bplay(?:ed|s|ing)? (?:football|tennis|cricket|golf|chess|cards|billiards|rugby|baseball)\b;play the piano / play football (the ou Ø);3
-N-DET;A2;(?i)\b(?:I|he|she|you) (?:am|is|was|became|become|'m|’m) (?:a|an) (?:doctor|teacher|lawyer|nurse|engineer|journalist|writer|painter|soldier|sailor|farmer|student|clerk|artist|actor|actress|architect|policeman|detective|surgeon|banker)\b;a / an devant un métier (he is a doctor);5
+N-DET;A2;(?i)\b(?:I|he|she|you) (?:am|is|was|became|become|'m|’m) (?:a|an) (?:doctor|teacher|lawyer|nurse|engineer|journalist|writer|painter|soldier|sailor|farmer|student|clerk|artist|actor|actress|architect|policeman|detective|surgeon|banker)\b;a / an devant un métier (he is a doctor);1
 N-DET;B1;(?i)\bsuch an? (?:[a-z]+ )?[a-z]+\b;such a + nom (un si…);5
 N-DET;B1;(?i)\b(?:half an? (?:hour|mile|dozen|minute|day|crown)|quite an? [a-z]+|rather an? [a-z]+)\b;place de l'article : half an hour, quite a;5
 N-NB;A2;(?i)\b(?:some|much|any|little|a little|a piece of|a bit of|a great deal of|no) (?:advice|information|furniture|luggage|baggage|news|knowledge|progress|evidence|bread|homework|equipment|machinery|money)\b;indénombrable avec quantifieur;1
@@ -194,7 +194,7 @@ C-SUB;B1;(?i)\b(?:when|as soon as|until|after|once|before) (?:I|he|she|we|they|y
 C-SUB;B1;(?i)\b(?:because of|in spite of|despite|owing to|due to|on account of)\b|\bwhile (?:I|he|she|we|they|you|it) (?:was|were|is|are)\b;préposition ou conjonction (because of / because, during / while);2
 C-SUB;B1;(?i)\bso (?!(?:much|many|far|long|in|on|at|to|of|that|as|is|was|it|he|she|the|I|we|they|you|by|for|and|with)\b)(?![a-z]+ing\b)[a-z]+ that\b|\bsuch (?:an? )?[a-z]+ (?:[a-z]+ )?that\b|\b(?:in order (?:not )?to|so as (?:not )?to|in order that)\b;conséquence et but (so … that, in order to);3
 C-SUB;B2;(?i)\b(?:even if|whether or not|no matter (?:how|what|where|who|when)|however (?:much|hard|little|long|often|great|rich|clever))\b;concession : even if, no matter, however + adjectif;4
-C-SUB;A2;(?i)\b(?:I|he|she|we|they|you) (?:think|thought|knew|know|felt|feel|believe|believed|hope|hoped|suppose|supposed|realized|realised|noticed|found|said|felt sure) that\b;complétive en that;
+C-SUB;A2;(?i)\b(?:I|he|she|we|they|you) (?:think|thought|knew|know|felt|feel|believe|believed|hope|hoped|suppose|supposed|realized|realised|noticed|found|said|felt sure) that\b;complétive en that;5
 C-SUB;B1;"^[“\""]?As (?:I|he|she|we|they|you|it|the|there) [^,]{3,40}, ";as en tête : cause ou temps;2
 C-SUB;B2;(?i)\b(?:as if|as though)\b;as if / as though;3
 C-SUB;B1;(?i)\bso that (?:I|he|she|we|they|you|it|the) (?:could|can|might|would|may|should|will|[a-z]+ could|[a-z]+ might)\b;so that + modal (but);3
@@ -236,7 +236,7 @@ C-IND;B2;(?i)\b(?:said|told (?:him|her|me|them|us)|explained|added|declared) (?:
 L-FA;B1;(?i)\b(?:actually|eventually|sensible|library|deception|currently|pretend|pretended|sympathetic|attend|attended|assist|assisted|lecture|lectures|resume|resumed|exciting|journey|injury|abuse)\b;faux ami;1
 L-FA;B1;(?i)\b(?:large|actual|achieve|achieved|location|novel|sympathy|miserable|ignore|ignored|demand|demanded|delay|delayed|deceive|deceived|rude|petrol|prejudice|realize|realized|realise|realised)\b;autres faux amis fréquents;1
 L-FA;B2;(?i)\bpass(?:ed|es|ing)? (?:an|the|his|her|my|their) (?:exam|examination|test)\b|\b(?:control|controlled) (?:the|his|her|their)\b|\b(?:support|supported) (?:the|this|that|it)\b;faux amis de sens partiel (pass an exam, support, control);2
-L-FA;B2;(?i)\b(?:candid|comprehensive|conductor|editor|formidable|gentle|inhabited|injured|trivial|vicious|fabric|inconvenient|luxurious|scholar|souvenir|deranged|preservative|petulant)\b;faux amis moins fréquents (gentle, trivial, editor);2
+L-FA;B2;(?i)\b(?:candid|comprehensive|conductor|editor|formidable|gentle|inhabited|injured|trivial|vicious|fabric|inconvenient|luxurious|scholar|souvenir|deranged|preservative|petulant)\b;faux amis moins fréquents (gentle, trivial, editor);1
 L-CALQ;A2;(?i)\bfor (?:two|three|four|five|six|ten|twenty|many|several|some) (?:years|months|weeks|days|hours)\b;for + durée (« depuis » / « pendant »);2
 L-CALQ;A1;(?i)\b(?:am|is|are|was|were|'m|’m|'re|’re) (?:very |so |rather |too )?(?:hungry|thirsty|cold|afraid|right|wrong|lucky|sleepy|ashamed)\b|\b(?:am|is|are|was|were) (?:[a-z]+ )?(?:ten|eleven|twelve|fifteen|[a-z]+teen|twenty|thirty|forty|fifty|sixty|seventy|[0-9]{1,2}) years old\b;être ou avoir (I am hungry, he is ten years old);1
 L-CALQ;B1;(?i)\b(?:how long (?:have|has|had) (?:you|he|she|they|we|I))\b|\b(?:spent|spend|spends|spending) (?:the |a |two |three |many |several |all |his |her |my )?(?:whole )?(?:day|days|morning|evening|night|week|weeks|year|years|hours|time|afternoon|summer) [a-z]+ing\b;depuis combien de temps / passer du temps à;2

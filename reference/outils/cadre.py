@@ -7,13 +7,13 @@ DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 
 # Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
 # de la version est dans reference/journal/).
-VERSION = '2026-12-14-2'
+VERSION = '2026-12-14-3'
 DATE_VERSION = "2026-12-14"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
 VERSION_NOTE = (
-    "Deuxième version du 14 décembre 2026 : niveaux CECRL élargis selon les décisions 5 et 6 de l'enseignant "
-    "(14 décembre 2026) : étendues de V-T, V-PASS, V-NF (A1-C1) et de C-IND (A2-C1), Repères de 27 parties de "
-    "leçon, pour que chaque cible de la banque d'exemples tombe dans le Repère de sa partie. Détail dans le "
-    "journal des changements."
+    "Troisième version du 14 décembre 2026 : structure des leçons précisée (décision de l'enseignant du "
+    "14 décembre 2026) : parties 5 de V-MOD (locutions modales), V-NF (propositions non finies) et C-SUB "
+    "(complétive), V-PASS 1 et 4 regroupées, bored / boring en N-ADJ 1, gentle, trivial, editor en L-FA 1. "
+    "Détail dans le journal des changements."
 )
 
 OBJET = (
