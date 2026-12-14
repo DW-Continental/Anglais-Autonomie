@@ -1,28 +1,32 @@
-# Vérifie que les leçons et sw.js sont bien générés depuis sources-lecons/.
+# Vérifie que les leçons, l'en-tête des pages et sw.js sont bien générés depuis les sources.
 # Si quelqu'un modifie une source sans relancer le build, la vérification échoue.
-# Vérifie aussi que le référentiel (reference/) correspond aux pages et à reference/outils/cadre.py.
+# Vérifie aussi le référentiel (reference/), les générateurs de l'atelier et l'application dans un navigateur,
+# puis publie le site (sur main seulement).
+# Les actions sont épinglées par empreinte (SHA) : une version publiée ne peut pas changer sous nos pieds.
 name: Build des leçons
 on:
   push:
   pull_request:
 permissions:
-  contents: write  # publication automatique de la banque d'exemples (voir l'étape « Publier »)
-  pages: write
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  verifier:
+  # Sur main seulement : quand exemples.csv a été déposé sur GitHub sans build (outil « Banque d'exemples »),
+  # le build régénère exemples/*.json et sw.js et les commite. Seul job à pouvoir écrire dans le dépôt.
+  # Tout autre fichier pas à jour (une leçon modifiée sans build) reste une erreur, signalée par « verifier ».
+  publier-exemples:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      # Sur main seulement : quand exemples.csv a été déposé sur GitHub sans build (outil « Banque d'exemples »),
-      # le build régénère exemples/*.json et sw.js, les commite, puis relance la publication du site.
-      # Tout autre fichier pas à jour (une leçon modifiée sans build) reste une erreur, signalée à l'étape suivante.
       - name: Publier la banque d'exemples
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           python3 sources-test/build_lecons.py
           changes=$(git status --porcelain --untracked-files=all | cut -c4-)
@@ -34,9 +38,99 @@ jobs:
           git add exemples sw.js
           git commit -m "Banque d'exemples : publication automatique"
           git push
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Relance du site non disponible : le site se mettra à jour au prochain envoi."
+
+  verifier:
+    needs: publier-exemples
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # Sur main : la tête de la branche, qui contient la publication automatique éventuelle
+          ref: ${{ github.event_name == 'push' && github.ref || '' }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.16.9 beautifulsoup4==4.15.0
+      - name: Analyse des scripts Python
+        run: ruff check .
       - run: python3 sources-test/build_lecons.py --verifier
       - run: python3 -m unittest discover -s sources-test -v
+      - name: Générateurs de l'atelier
+        run: node sources-test/test_atelier.js
       - run: sudo apt-get update && sudo apt-get install -y pandoc
-      - run: pip install beautifulsoup4==4.15.0
       - run: python3 reference/outils/construire.py --verifier
+
+  navigateur:
+    needs: verifier
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || '' }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.63.0
+      - run: python3 -m playwright install --with-deps chromium
+      - name: Parcours de l'application dans Chromium
+        env:
+          NAVIGATEUR_OBLIGATOIRE: "1"
+        run: python3 -m unittest sources-test/test_navigateur.py -v
+
+  # Mode de publication choisi dans Settings > Pages > Source :
+  # « GitHub Actions » (workflow) → le job « deployer » publie les seuls fichiers de l'application ;
+  # « Deploy from a branch » (legacy) → GitHub publie toute la branche ; on relance seulement sa publication.
+  mode-pages:
+    needs: [verifier, navigateur]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    outputs:
+      type: ${{ steps.mode.outputs.type }}
+    steps:
+      - id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo inconnu)
+          echo "Publication du site : $type"
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          if [ "$type" = "legacy" ]; then
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Relance du site non disponible : le site se mettra à jour au prochain envoi."
+          fi
+
+  deployer:
+    needs: mode-pages
+    if: needs.mode-pages.outputs.type == 'workflow'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Rassembler les fichiers de l'application
+        run: |
+          python3 sources-test/build_lecons.py --verifier
+          mkdir _site
+          python3 sources-test/build_lecons.py --liste | while read -r f; do mkdir -p "_site/$(dirname "$f")"; cp "$f" "_site/$f"; done
+          echo "$(find _site -type f | wc -l) fichiers publiés"
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

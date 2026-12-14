@@ -26,27 +26,7 @@
       return m ? { num: m[1], txt: m[2] } : { num: "", txt: t };
     }
 
-    var css = document.createElement("style");
-    css.textContent =
-      ".sommaire{margin:26px 0 40px}" +
-      ".sommaire h2{font-size:30px;line-height:1.2;color:var(--ink);margin:0 0 14px;font-weight:700}" +
-      ".sommaire h3{font-size:23px;line-height:1.25;color:var(--ink);margin:34px 0 10px;font-weight:700;padding:6px 0 6px 12px;border-left:5px solid var(--acc)}" +
-      ".sommaire ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}" +
-      ".sommaire li{border-bottom:1px solid var(--line)}" +
-      ".sommaire li>a{display:flex;align-items:baseline;gap:16px;padding:13px 4px;color:var(--ink);text-decoration:none;font-size:20px;line-height:1.35}" +
-      ".sommaire li>a:hover .t,.sommaire li>a:focus-visible .t{color:var(--acc)}" +
-      ".sommaire .num{flex:0 0 auto;min-width:2.2em;color:var(--acc);font-weight:700;font-size:16px}" +
-      ".sommaire .num.code{min-width:4.6em}" +
-      ".sommaire .lock{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}" +
-      ".sommaire .sub{display:flex;flex-wrap:wrap;gap:2px 14px;margin:-6px 0 12px 56px;font-size:14px}" +
-      ".sommaire .sub a{color:var(--mute);text-decoration:none}.sommaire .sub a:hover{color:var(--acc);text-decoration:underline}" +
-      ".retour{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 0;font-size:15px}" +
-      ".retour a,.suite a{color:var(--acc);font-weight:600;text-decoration:none}.retour a:hover,.suite a:hover{text-decoration:underline}" +
-      ".retour .ou{color:var(--mute)}" +
-      ".suite{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:10px 0 30px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}" +
-      ".suite .nx{margin-left:auto;text-align:right}" +
-      "@media (max-width:600px){.sommaire li>a{font-size:18px;gap:10px}.sommaire .num.code{min-width:4.2em}.sommaire .sub{margin-left:0}}";
-    document.head.appendChild(css);
+    /* Styles du sommaire : shared/style.css */
 
     /* L'ancienne liste de liens de l'en-tête fait doublon */
     var vieux = document.querySelector("header .toc");

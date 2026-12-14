@@ -15,6 +15,13 @@ Les deux derniers lancent aussi les contrôles de cohérence du contenu (voir co
 
 Le build publie aussi la banque d'exemples : les phrases « valide » de sources-exemples/exemples.csv
 deviennent exemples/<marqueur>.json (une liste par marqueur) et exemples/index.json (le compte).
+
+Il écrit enfin l'en-tête commun de toutes les pages *.html de la racine, entre les commentaires
+« entête générée » : la politique de sécurité (Content-Security-Policy, avec l'empreinte de chaque script
+écrit dans la page), la description et l'aperçu de partage (Open Graph). Après avoir modifié un script
+inline d'une page, relancer le build, sinon le navigateur refuse ce script.
+
+  python3 sources-test/build_lecons.py --liste      # fichiers à publier sur le site (un par ligne)
 """
 import glob
 import hashlib
@@ -26,6 +33,9 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "sources-exemples"))
+import base64  # noqa: E402
+import html as html_mod  # noqa: E402
+
 import banque  # noqa: E402
 import coherence  # noqa: E402
 
@@ -35,10 +45,22 @@ SW = os.path.join(RACINE, "sw.js")
 
 # Ce qui n'est pas servi aux élèves : jamais mis en cache par le service worker.
 EXCLUS_DOSSIERS = {".git", ".github", "sources-test", "sources-lecons", "sources-exemples", "reference"}
-EXCLUS_FICHIERS = {"sw.js", ".nojekyll", ".gitignore"}
-EXCLUS_EXTENSIONS = (".py", ".md", ".txt", ".yml")
+EXCLUS_FICHIERS = {"sw.js", ".nojekyll", ".gitignore", "LICENSE"}
+EXCLUS_EXTENSIONS = (".py", ".md", ".txt", ".yml", ".toml")
 
 ENTETE = re.compile(r"\A<!-- TITLE: (.*?) -->\n<!-- DESCRIPTION: (.*?) -->\n", re.S)
+
+SITE = "https://dw-continental.github.io/Anglais-Autonomie/"
+# Politique de sécurité : seuls les scripts du site et les scripts inline dont l'empreinte est listée
+# s'exécutent ; aucune ressource externe n'est chargée. Les styles inline restent permis (attributs style).
+CSP_ACTIVE = True
+CSP = ("default-src 'self'; script-src 'self'{empreintes}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; "
+       "base-uri 'self'; form-action 'self'")
+DEBUT_ENTETE = "<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->"
+FIN_ENTETE = "<!-- fin de l'entête générée -->"
+BLOC_ENTETE = re.compile(re.escape(DEBUT_ENTETE) + r".*?" + re.escape(FIN_ENTETE) + r"\n", re.S)
+SCRIPT_INLINE = re.compile(r"<script\b(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", re.S)
 
 
 def lire(chemin):
@@ -107,12 +129,53 @@ def generer_lecons():
     return sorties
 
 
+def completer_entete(html, nom):
+    """Écrit (ou réécrit) l'en-tête généré juste après <meta name="viewport">."""
+    html = BLOC_ENTETE.sub("", html)
+    vp = re.search(r'<meta name="viewport"[^>]*>\n', html)
+    titre = re.search(r"<title>(.*?)</title>", html, re.S)
+    desc = re.search(r'<meta name="claude:search" content="(.*?)">', html, re.S)
+    if not (vp and titre and desc):
+        raise SystemExit(f"{nom} : <meta name=\"viewport\">, <title> ou <meta name=\"claude:search\"> introuvable")
+    empreintes = []
+    for attrs, code in SCRIPT_INLINE.findall(html):
+        if re.search(r'\btype="(?!text/javascript|module)', attrs):
+            continue  # données (application/json…), jamais exécutées
+        empreintes.append("'sha256-" + base64.b64encode(hashlib.sha256(code.encode("utf-8")).digest()).decode() + "'")
+    t, d = titre.group(1).strip(), desc.group(1)
+    url = SITE + ("" if nom == "index.html" else nom)
+    lignes = [DEBUT_ENTETE]
+    if CSP_ACTIVE:
+        lignes.append(f'<meta http-equiv="Content-Security-Policy" content="{CSP.format(empreintes="".join(" " + e for e in empreintes))}">')
+    lignes += [
+        f'<meta name="description" content="{d}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:locale" content="fr_FR">',
+        f'<meta property="og:site_name" content="{html_mod.escape("Grammaire anglaise · Parcours")}">',
+        f'<meta property="og:title" content="{t}">',
+        f'<meta property="og:description" content="{d}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{SITE}icons/icon-512.png">',
+        FIN_ENTETE,
+    ]
+    return html[: vp.end()] + "\n".join(lignes) + "\n" + html[vp.end():]
+
+
+def generer_pages(lecons):
+    """Toutes les pages de la racine avec leur en-tête : les leçons générées et les autres pages."""
+    pages = dict(lecons)
+    for chemin in sorted(glob.glob(os.path.join(RACINE, "*.html"))):
+        if chemin not in pages:
+            pages[chemin] = lire(chemin)
+    return {c: completer_entete(h, os.path.basename(c)) for c, h in pages.items()}
+
+
 def generer_exemples():
     """Retourne {chemin: json} pour la banque d'exemples publiée (voir sources-exemples/banque.py)."""
     try:
         codes = [c for c, _ in coherence._registre(lire(os.path.join(RACINE, "shared", "registre.js")))]
     except coherence.Introuvable as e:
-        raise SystemExit(str(e))
+        raise SystemExit(str(e)) from None
     lignes = banque.lire(os.path.join(RACINE, "sources-exemples", "exemples.csv"))
     return {os.path.join(RACINE, *rel.split("/")): txt for rel, txt in banque.publier(lignes, codes).items()}
 
@@ -156,9 +219,13 @@ def generer_sw(generes):
 
 def main():
     args = sys.argv[1:]
+    if "--liste" in args:
+        print("\n".join(fichiers_servis() + ["sw.js"]))
+        return
     if "--extraire" in args:
         extraire()
-    lecons = generer_lecons()
+    lecons = generer_pages(generer_lecons())
+    nb_lecons = sum(1 for c in lecons if os.path.basename(c).startswith("lecon-"))
     exemples = generer_exemples()
     sw, version, nb = generer_sw({**lecons, **exemples})
     cibles = {**lecons, **exemples}
@@ -178,13 +245,13 @@ def main():
             for c in perimes:
                 print("  -", os.path.relpath(c, RACINE))
             sys.exit(1)
-        print(f"OK : {len(lecons)} leçons, banque d'exemples et sw.js à jour ({version}, {nb} fichiers en cache).")
+        print(f"OK : {nb_lecons} leçons et {len(lecons) - nb_lecons} autres pages, banque d'exemples et sw.js à jour ({version}, {nb} fichiers en cache).")
         return
     os.makedirs(os.path.join(RACINE, "exemples"), exist_ok=True)
     for c in perimes:
         ecrire(c, cibles[c])
     publies = sum(len(json.loads(t)) for c, t in exemples.items() if not c.endswith("index.json"))
-    print(f"{len(lecons)} leçons générées, {publies} exemple(s) publié(s), {len(perimes)} fichier(s) modifié(s). "
+    print(f"{nb_lecons} leçons générées, {len(lecons) - nb_lecons} autres pages à jour, {publies} exemple(s) publié(s), {len(perimes)} fichier(s) modifié(s). "
           f"sw.js : {version}, {nb} fichiers en cache.")
 
 

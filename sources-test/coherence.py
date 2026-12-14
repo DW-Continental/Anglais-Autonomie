@@ -3,7 +3,7 @@
 Le registre (shared/registre.js) fait foi pour la liste des marqueurs. On vérifie que :
   - chaque leçon du registre a son fichier, et chaque fichier lecon-*.html est au registre ;
   - chaque marqueur a sa règle (regles.html), sa fiche (marqueurs.html + marqueurs/*.html),
-    ses exercices dans l'atelier (shared/atelier.js) et son niveau de secours (shared/progression.js) ;
+    ses exercices dans l'atelier (shared/atelier-regles.js) et son niveau de secours (shared/progression.js) ;
   - les questions sont bien formées : leçons, fiches, « Vérifier mes acquis », test diagnostic ;
   - les liens internes mènent à une page qui existe ;
   - la banque d'exemples (sources-exemples/exemples.csv) est bien formée : marqueur connu, niveau,
@@ -43,7 +43,7 @@ def _objet(src, declaration, ou, cles_nues=False):
     try:
         return json.JSONDecoder().raw_decode(texte)[0]
     except json.JSONDecodeError as e:
-        raise Introuvable(f"{ou} : données illisibles ({e.msg}, ligne {e.lineno} après la déclaration)")
+        raise Introuvable(f"{ou} : données illisibles ({e.msg}, ligne {e.lineno} après la déclaration)") from e
 
 
 def _registre(src):
@@ -133,7 +133,7 @@ def _marqueurs(racine, lire, existe, reg, codes):
     err = []
     regles = lire("regles.html")
     marq = lire("marqueurs.html")
-    regles_atelier = _objet(lire("shared/atelier.js"), r"\bconst\s+R\s*=\s*(?=\{)", "shared/atelier.js (R)")
+    regles_atelier = _objet(lire("shared/atelier-regles.js"), r"\bconst\s+R\s*=\s*(?=\{)", "shared/atelier-regles.js (R)")
     niveaux = _objet(lire("shared/progression.js"), r"\bvar\s+NIV\s*=\s*(?=\{)", "shared/progression.js (NIV)")
     for c in codes:
         if not re.search(rf'\bid="{c}"', regles):
@@ -147,7 +147,7 @@ def _marqueurs(racine, lire, existe, reg, codes):
         if not re.search(rf'<option\b[^>]*\bvalue="{c}"', marq):
             err.append(f"marqueurs.html : {c} absent du menu de choix")
         if c not in regles_atelier:
-            err.append(f"shared/atelier.js : pas de règle R[{c}]")
+            err.append(f"shared/atelier-regles.js : pas de règle R[{c}]")
         if c not in niveaux:
             err.append(f"shared/progression.js : {c} absent de la table NIV")
     return err

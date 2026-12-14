@@ -2,7 +2,8 @@
 
 Application web pour lycéens : test diagnostic, leçons par marqueur d'erreur, exercices et règles, de A1 à C1.
 Elle fonctionne sur téléphone, s'installe sur l'écran d'accueil et marche hors ligne.
-Aucun compte : les profils d'élèves restent dans le navigateur de l'appareil.
+Aucun compte : les profils d'élèves restent dans le navigateur de l'appareil (un code à 4 chiffres facultatif évite qu'un camarade ouvre le sien sur un poste partagé).
+Enseignants et parents peuvent tout consulter sans profil : lien « Consulter sans profil » sur la page Mon profil.
 
 Site : https://dw-continental.github.io/Anglais-Autonomie/
 
@@ -19,6 +20,8 @@ Après une modification, relancez le build depuis la racine du dépôt :
 python3 sources-test/build_lecons.py
 ```
 
+Il écrit aussi l'en-tête commun de toutes les pages de la racine (entre les commentaires « entête générée ») : politique de sécurité (CSP, avec l'empreinte de chaque script inline), description et aperçu de partage. **Après avoir modifié un script écrit dans une page HTML, relancez le build** : sans nouvelle empreinte, le navigateur refuse ce script.
+
 Il contrôle d'abord la cohérence du contenu (voir plus bas), puis régénère les 34 leçons et met à jour `sw.js` : la liste des fichiers mis en cache et la version du cache, calculée à partir du contenu. Les élèves ne retéléchargent donc l'application que si quelque chose a vraiment changé. `python3 sources-test/build_lecons.py --verifier` signale les fichiers qui ne sont pas à jour ; GitHub Actions lance cette vérification à chaque push.
 
 Une leçon fait aussi partie du référentiel grammatical (`reference/`) : après une modification de leçon, des Bases, des règles ou de la bibliographie, relancez aussi `python3 reference/outils/construire.py` (voir `reference/README.md`).
@@ -32,11 +35,31 @@ Une leçon fait aussi partie du référentiel grammatical (`reference/`) : aprè
 | Fiches « Travailler un marqueur » | `marqueurs/*.html`, une par marqueur, chargée à l'ouverture ; les titres sont dans `marqueurs.html` |
 | Questions du test diagnostic | `shared/diagnostic-donnees.js` (une question par ligne, bonne réponse en premier) |
 | Questions de « Vérifier mes acquis » | `shared/questions.js` |
-| Générateur d'exercices de l'atelier | `shared/atelier.js` |
+| Règles courtes de l'atelier | `shared/atelier-regles.js` |
+| Générateurs d'exercices de l'atelier | `shared/atelier-generateurs.js` (sans accès à la page, testé par `sources-test/test_atelier.js`) |
+| Interface de l'atelier | `shared/atelier.js` |
 | Profils, sauvegarde et reprise d'un profil | `shared/stockage.js`, `profil.html` |
 | Banque d'exemples tirés des livres (phrases, marqueurs, niveaux) | `sources-exemples/exemples.csv` (puis build) ; mode d'emploi : [sources-exemples/README.md](sources-exemples/README.md) |
 
 Toutes les questions ont le même format : `[question, [options], bonne réponse, explication]` (sauf le diagnostic, qui a ses identifiants et ses marqueurs).
+
+## Architecture du JavaScript
+
+Pas de framework ni de dépendance : des scripts classiques chargés dans cet ordre par chaque page (voir `sources-lecons/template.html`).
+
+| Script | Rôle | Expose |
+| --- | --- | --- |
+| `shared/outils.js` | échappement HTML, mélange | `OUTILS.esc`, `OUTILS.melanger` |
+| `shared/registre.js` | catalogue des rubriques et des 34 leçons | `APP` |
+| `shared/quiz.js` (leçons, fiches, acquis) | questionnaires corrigés | `QUIZ_UI.construire`, `QUIZ_RENDRE` |
+| `shared/stockage.js` | profils, sauvegarde, journal ; relit le navigateur avant chaque écriture (plusieurs onglets) | `STOCK` |
+| `shared/affichage.js` | mode jour/nuit, lecture facilitée ; repérage de l'anglais (`lang="en"`) | `AFFICHAGE`, `LANGUE` |
+| `shared/nav.js` (defer) | barre de navigation, menu repliable sur téléphone | `APP.leconPour` |
+| `shared/progression.js` (defer) | verrous par niveau, mode consultation | `PROGRESSION` |
+| `shared/sommaire.js` (defer) | sommaire et navigation entre parties | `SOMMAIRE` |
+| `shared/pwa.js` (defer) | service worker, bandeau « nouvelle version » | — |
+
+Tous les styles sont dans `shared/style.css` : aucun script n'injecte de CSS. Le service worker (`sw.js`) installe une nouvelle version en arrière-plan ; l'élève la charge quand il clique sur « Mettre à jour ».
 
 ## Banque d'exemples
 
@@ -54,12 +77,31 @@ Des phrases authentiques tirées des livres du dossier Repository, par marqueur 
 
 Les fiches `marqueurs/*.html` s'affichent à l'intérieur de `marqueurs.html` : leurs liens s'écrivent depuis la racine (`lecon-v-t.html`, pas `../lecon-v-t.html`).
 
-Les tests du build et des contrôles (bibliothèque standard Python, sans dépendance) :
+Les tests, lancés aussi par GitHub Actions à chaque push :
 
 ```bash
-python3 -m unittest discover -s sources-test -v
+ruff check .                                        # analyse des scripts Python (pip install ruff)
+python3 -m unittest discover -s sources-test -v     # build et contrôles (bibliothèque standard)
+node sources-test/test_atelier.js                   # générateurs de l'atelier (Node, sans dépendance)
+pip install playwright && python3 -m playwright install chromium
+python3 -m unittest sources-test/test_navigateur.py -v   # parcours complets dans Chromium
 ```
+
+Le test navigateur rejoue les pages (ordinateur et téléphone), les fiches et les leçons, le test diagnostic interrompu puis repris, deux onglets ouverts en même temps, le code de profil, le mode consultation, le menu mobile, le hors-ligne et la mise à jour de l'application. Sans Playwright, il est ignoré.
+
+## Publication du site
+
+Sur `main`, après les tests, GitHub Actions publie le site.
+
+- **Recommandé** : dans *Settings > Pages > Build and deployment*, choisir *Source : GitHub Actions*. Le job `deployer` publie alors seulement les fichiers de l'application (`python3 sources-test/build_lecons.py --liste`) : ni les outils, ni les tests, ni le référentiel enseignant.
+- Tant que la source reste *Deploy from a branch*, GitHub publie toute la branche, comme avant.
+
+L'outil Windows n'est pas signé : à la première ouverture, Windows affiche « Windows a protégé votre ordinateur » ; cliquer sur *Informations complémentaires*, puis *Exécuter quand même* (voir [sources-exemples/README.md](sources-exemples/README.md)).
 
 ## Polices
 
 Les polices sont hébergées dans `shared/polices/` (licence OFL) : l'application ne contacte aucun service tiers, et rien ne transmet l'adresse IP des élèves à Google.
+
+## Licence
+
+Code sous licence MIT, contenus pédagogiques sous licence CC BY-NC-SA 4.0 : voir [LICENSE](LICENSE).

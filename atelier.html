@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Générateur d'exercices de grammaire anglaise organisé par marqueurs d'erreurs (domaine verbal, nominal, syntaxe, phrase complexe, lexique, orthographe, texte) et par niveau CECRL, de A1 à C1. On choisit un marqueur, un niveau et un type d'exercice, on répond et la correction s'affiche avec la règle. Une fiche personnalisée se compose à partir des erreurs relevées dans une copie.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Grammaire anglaise · Parcours">
+<meta property="og:title" content="Atelier d'exercices de grammaire anglaise">
+<meta property="og:description" content="Générateur d'exercices de grammaire anglaise organisé par marqueurs d'erreurs (domaine verbal, nominal, syntaxe, phrase complexe, lexique, orthographe, texte) et par niveau CECRL, de A1 à C1. On choisit un marqueur, un niveau et un type d'exercice, on répond et la correction s'affiche avec la règle. Une fiche personnalisée se compose à partir des erreurs relevées dans une copie.">
+<meta property="og:url" content="https://dw-continental.github.io/Anglais-Autonomie/atelier.html">
+<meta property="og:image" content="https://dw-continental.github.io/Anglais-Autonomie/icons/icon-512.png">
+<!-- fin de l'entête générée -->
 <title>Atelier d'exercices de grammaire anglaise</title>
 <meta name="claude:search" content="Générateur d'exercices de grammaire anglaise organisé par marqueurs d'erreurs (domaine verbal, nominal, syntaxe, phrase complexe, lexique, orthographe, texte) et par niveau CECRL, de A1 à C1. On choisit un marqueur, un niveau et un type d'exercice, on répond et la correction s'affiche avec la règle. Une fiche personnalisée se compose à partir des erreurs relevées dans une copie.">
+<link rel="stylesheet" href="shared/style.css">
 <style>
 :root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#b02e17;--on-acc:#fff;--ok:#1d6b3a;--bad:#b42318}
 @media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a}}
@@ -48,13 +60,14 @@ textarea{min-height:110px}
 pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:8px;font:15px/1.5 "Schibsted Grotesk",sans-serif;max-height:60vh;overflow:auto}
 [hidden]{display:none!important}
 </style>
+<script src="shared/outils.js"></script>
 <script src="shared/registre.js"></script>
 <script src="shared/nav.js" defer></script>
 <script src="shared/stockage.js"></script>
 <script src="shared/affichage.js"></script>
 <script src="shared/progression.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c8371e">
+<meta name="theme-color" content="#b02e17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grammaire EN">
@@ -96,6 +109,8 @@ pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:8px;fon
  <div class="panel"><pre id="sheet">La fiche apparaîtra ici.</pre></div>
 </section>
 </main>
+<script src="shared/atelier-regles.js"></script>
+<script src="shared/atelier-generateurs.js"></script>
 <script src="shared/atelier.js"></script>
 </body>
 </html>

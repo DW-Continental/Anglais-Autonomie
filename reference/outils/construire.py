@@ -10,7 +10,11 @@ Organisation (voir reference/README.md) :
   - sections/NN_nom.py : une section du référentiel par fichier, dans l'ordre des numéros ;
   - reference/sources/marqueurs/<CODE>/<cle>.md : un complément propre à un marqueur.
 """
-import importlib.util, json, runpy, subprocess, sys
+import importlib.util
+import json
+import runpy
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 

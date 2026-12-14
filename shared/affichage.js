@@ -29,41 +29,7 @@
   }
   appliquer();
 
-  var CLAIR = "--bg:#e7e4df;--panel:#fff;--ink:#151311;--mute:#5d5750;--line:#cfcac2;--acc:#b02e17;--on-acc:#fff;--ok:#1d6b3a;--bad:#b42318;--ex:#1b4f8a";
-  var SOMBRE = "--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a;--ex:#9cc8ff";
-  var L = ":root[data-lecture=on]";
-  var css =
-    /* Jour / nuit : le choix de l'élève l'emporte sur le réglage du système */
-    ":root{--ex:#1b4f8a}@media (prefers-color-scheme:dark){:root{--ex:#9cc8ff}}" +
-    ":root[data-theme=light]{color-scheme:light;" + CLAIR + "}" +
-    ":root[data-theme=dark]{color-scheme:dark;" + SOMBRE + "}" +
-    /* Lecture facilitée : police très lisible embarquée, lettres plus grandes, interlignes et espacements élargis,
-       pas d'italique, fond crème moins éblouissant, lignes plus courtes, texte aligné à gauche */
-    "@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(shared/polices/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}" +
-    "@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(shared/polices/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}" +
-    L + ":not([data-theme=dark]){--bg:#f3ecd9;--panel:#fdf9ee;--ink:#1e1b17;--line:#d6ccb4}" +
-    "@media (prefers-color-scheme:dark){" + L + ":not([data-theme=light]){--bg:#1c1a17;--panel:#262320;--ink:#e9e3d6}}" +
-    L + " body{font-family:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;font-size:20px;line-height:1.8;letter-spacing:.05em;word-spacing:.16em;text-align:left;hyphens:none}" +
-    L + " body :is(p,li,td,th,dd,dt,label,a,button,select,input,textarea,span,small,b,strong,summary,code,div,.fb,.box,.lv,.hint,.pv):not(h1 *,h2 *,h3 *){font-size:max(1em,18px)}" +
-    L + " :is(button,select,input,textarea,.appnav){font-family:inherit;letter-spacing:inherit}" +
-    L + " h1,"+L+" h2,"+L+" h3{font-family:inherit;letter-spacing:.02em;line-height:1.3}" +
-    L + " h3{font-size:22px}" +
-    L + " :is(i,em,cite,.ex,.model,.ex *){font-style:normal}" +
-    L + " :is(.ex,i,em,cite){color:var(--ex)}" +
-    L + " :is(p,li){margin-bottom:.7em}" +
-    L + " :is(p,li,.box,.q){max-width:68ch}" +
-    L + " :is(td,th){padding:10px 10px}" +
-    L + " u{text-decoration:none;background:color-mix(in srgb,var(--acc) 18%,transparent);border-radius:3px;padding:0 2px}" +
-    L + " .appnav{font-family:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;font-size:17px}" +
-    /* Boutons d'affichage dans la barre de navigation */
-    ".appnav .aff{display:flex;gap:8px;flex-wrap:wrap}" +
-    ".appnav .aff button{font:inherit;min-height:36px;padding:0 12px;margin:6px 0;border:2px solid #8a817a;border-radius:18px;background:none;color:#ece8e2;cursor:pointer;font-weight:600}" +
-    ".appnav .aff button[aria-pressed=true]{background:#ece8e2;color:#151311;border-color:#ece8e2}" +
-    ".appnav .aff button:focus-visible{outline:3px solid #f0a08f;outline-offset:2px}";
-  var st = document.createElement("style");
-  st.id = "ga-affichage";
-  st.textContent = css;
-  document.head.appendChild(st);
+  /* Couleurs des thèmes, lecture facilitée et boutons d'affichage : shared/style.css */
 
   function estSombre() {
     if (reglages.theme) return reglages.theme === "dark";

@@ -8,7 +8,7 @@
    - EXEMPLES.bloc(art, code) ajoute « Dans les textes » à une fiche de marqueurs.html */
 (function () {
   var cache = {};
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var esc = OUTILS.esc;
   function json(url) {
     if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function (e) { delete cache[url]; throw e; });
@@ -41,17 +41,7 @@
       '<p class="ex-meta"><span class="ex-niv">' + esc(ex.niveau) + "</span> " + source(ex) + "</p>" +
       (ex.note ? '<p class="ex-note"' + (opts && opts.masquer ? " hidden" : "") + ">" + esc(ex.note) + "</p>" : "") + "</li>";
   }
-  var css = document.createElement("style");
-  css.textContent =
-    ".ex-liste{list-style:none;margin:10px 0;padding:0}" +
-    ".ex-item{border-top:1px solid var(--line);padding:12px 0}.ex-item:first-child{border-top:0}" +
-    ".ex-phrase{margin:0;font-size:18px}" +
-    ".ex-cible{background:none;color:inherit;font-weight:700;border-bottom:3px solid var(--acc)}" +
-    ".ex-trou{all:unset;cursor:pointer;color:var(--acc);font-weight:700;letter-spacing:1px;border-bottom:2px dashed var(--acc)}" +
-    ".ex-trou:focus-visible{outline:3px solid var(--acc);outline-offset:2px}" +
-    ".ex-meta,.ex-note{margin:4px 0 0;font-size:14px;color:var(--mute)}" +
-    ".ex-niv{display:inline-block;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:4px}";
-  document.head.appendChild(css);
+  /* Styles : shared/style.css (.ex-…) */
 
   /* Un clic sur un trou le remplace par le texte caché. */
   document.addEventListener("click", function (e) {
@@ -63,7 +53,7 @@
     if (item && !item.querySelector(".ex-trou")) { var n = item.querySelector(".ex-note"); if (n) n.hidden = false; }
   });
 
-  function melanger(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+  var melanger = OUTILS.melanger;
 
   function bloc(art, code) {
     if (!art || !code || art.querySelector(".ex-bloc")) return;
