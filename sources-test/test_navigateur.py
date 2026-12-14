@@ -261,6 +261,24 @@ class Navigateur(unittest.TestCase):
             self.assertEqual(termes.get_attribute("aria-pressed"), "true")
         self.assertEqual(self.erreurs, [])
 
+    def test_atelier_correction_souple(self):
+        p = self.page()
+        self.creer_profil(p, "Atelier")
+        self.niveau(p)
+        self.aller(p, "atelier.html")
+        p.select_option("#mk", "C-COND")
+        p.select_option("#lv", "C1")
+        p.select_option("#ty", "fix")
+        p.click("#check")
+        attendue = p.inner_text("#fb0").split(" : ", 1)[1].split(". ")[0]
+        p.fill("#in0", attendue.lower().replace(",", ""))
+        p.click("#check")
+        self.assertTrue(p.inner_text("#fb0").startswith("Juste"), p.inner_text("#fb0"))
+        p.fill("#in0", p.inner_text("#list .item:first-child .q span:last-child"))  # la phrase fautive recopiée
+        p.click("#check")
+        self.assertIn("À revoir", p.inner_text("#fb0"))
+        self.assertEqual(self.erreurs, [])
+
     def test_hors_ligne_puis_nouvelle_version(self):
         ctx = self.nav.new_context(locale="fr-FR")
         try:

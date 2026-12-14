@@ -203,13 +203,13 @@ const T={
  ()=>{const x=rnd([["I have a friend ___ speaks four languages.","who"],["This is the bus ___ goes to the station.","which"],["The dog ___ lives next door barks all night.","which",1],["I know a girl ___ plays the drums.","who"],["That's the shop ___ sells old records.","which"],["We met a man ___ works at the museum.","who"],["She has a cat ___ sleeps all day.","which",1],["He's the teacher ___ helped me.","who"]]);if(x[2])return {t:"mcq",q:x[0],o:shuf(["which","who","what"]),a:["which","who"],w:"Animal : which (ou that) en général ; who est possible quand l'animal est familier et vu comme un membre de la famille (our cat, who…)."};return mcq(x[0],["who","which","what"],x[1],x[1]=="who"?"Antécédent humain : who (ou that).":"Antécédent non humain : which (ou that).")}].map((f,i)=>i==2?()=>{const x=rnd(["he said","she told me","you wrote"]);return fix(`Everything what ${x} was true.`,[`Everything that ${x} was true.`,`Everything ${x} was true.`],"everything that (ou Ø), jamais what.")}:f))(),
 "C-COND":lv=>{const v=rnd(vs(lv)),o=rnd(v.o),s=rnd(SUB);return opt([
  ()=>gap(`If ${s.w} ___ (have) more time, ${pr(s)} would ${v.b} ${o}.`,"had","Hypothèse : if + prétérit, would dans l'autre proposition."),
- ()=>fix(`If ${s.w} would have known, ${pr(s)} would have ${v.pp} ${o}.`,`If ${s.w} had known, ${pr(s)} would have ${v.pp} ${o}.`,"Jamais would après if : if + had + EN."),
+ ()=>fix(`If ${s.w} would have known, ${pr(s)} would have ${v.pp} ${o}.`,[`If ${s.w} had known, ${pr(s)} would have ${v.pp} ${o}.`,`Had ${s.w} known, ${pr(s)} would have ${v.pp} ${o}.`,`${cap(s.w)} would have ${v.pp} ${o} if ${pr(s)} had known.`],"Jamais would après if : if + had + EN."),
  ()=>gap(`If it ___ (rain) tomorrow, we will stay at home.`,"rains","if + présent, will dans l'autre proposition."),
- ()=>gap(`If I ___ (be) you, I would accept.`,"were","If I were you."),
+ ()=>({...gap(`If I ___ (be) you, I would accept.`,"were","If I were you."),av:[["was","« If I was you » se dit couramment, mais were reste la forme attendue à l'écrit."]]}),
  ()=>{const x=rnd([["I","know","known","would have come"],["she","be","been","would have told us"],["we","leave","left","would have caught the train"]]);return gap(`___ (${x[0]}/${x[1]}) earlier, ${x[0]} ${x[3]}.`.replace(`___ (${x[0]}/${x[1]}) earlier`,`___ ___ ___ (${x[0]}, ${x[1]}) earlier`),[`Had ${x[0]} ${x[2]}`],"Hypothèse passée sans if : inversion had + sujet + EN.")},
  ()=>{const x=rnd([["take","taken","that job last year","I would be rich now"],["study","studied","medicine","I would be a doctor today"],["listen","listened","to my parents","I wouldn't be in trouble now"]]);return gap(`If I ___ (${x[0]}) ${x[2]}, ${x[3]}.`,`had ${x[1]}`,"Hypothèse mixte : condition passée (had + EN), conséquence présente (would + base verbale).")},
  ()=>{const x=rnd(CR),s=rnd(SUB);return gap(`If ${s.w} ___ (${x[0]}) ${x[2]}, ${pr(s)} ${x[3]}.`,s.p==3?x[1]:x[0],"Condition réelle : if + présent, will dans l'autre proposition.")},
- ()=>{const x=rnd(CR),s=rnd(SUB);return fix(`If ${s.w} will ${x[0]} ${x[2]}, ${pr(s)} ${x[3]}.`,`If ${s.w} ${s.p==3?x[1]:x[0]} ${x[2]}, ${pr(s)} ${x[3]}.`,"Pas de will après if : if + présent.")}])()},
+ ()=>{const x=rnd(CR),s=rnd(SUB),f=s.p==3?x[1]:x[0];return fix(`If ${s.w} will ${x[0]} ${x[2]}, ${pr(s)} ${x[3]}.`,[`If ${s.w} ${f} ${x[2]}, ${pr(s)} ${x[3]}.`,`${cap(s.w)} ${x[3]} if ${pr(s)} ${f} ${x[2]}.`],"Pas de will après if : if + présent.")}])()},
 "C-IND":lv=>{const s=rnd(S3);const a=rnd(["tired","happy","late","hungry"]);return opt([
  ()=>fix(`${cap(s.w)} said me that ${pr(s)} was ${a}.`,[`${cap(s.w)} told me that ${pr(s)} was ${a}.`,`${cap(s.w)} told me ${pr(s)} was ${a}.`],"tell + personne ; say sans personne."),
  ()=>gap(`${cap(s.w)} said: "I am ${a}." → ${cap(s.w)} said that ${pr(s)} ___ ${a}.`,"was","Discours indirect après said : recul des temps, am → was."),
@@ -247,7 +247,7 @@ function elargir(it){if(!it||!it.a||!NEUTRE.test(it.q||""))return it;const out=n
  it.a.forEach(a=>{if(a==null)return;out.add(a);
   [["his","him","he"],["her","her","she"],["their","them","they"]].forEach(([p,o,s])=>{
    let b=a.replace(/\b(her|his|their)\b(?= to\b)/g,o).replace(/\b(her|his|their)\b(?! to\b)/g,p).replace(/\b(him|them)\b/g,o).replace(/\b(she|he|they)\b/g,s);
-   if(s=="they")b=b.replace(/\bthey was\b/g,"they were").replace(/\bthey is\b/g,"they are").replace(/\bthey has\b/g,"they have");
+   if(s=="they"){b=b.replace(/\bthey was\b/g,"they were").replace(/\bthey is\b/g,"they are").replace(/\bthey has\b/g,"they have");V.concat(CR.map(x=>({b:x[0],s:x[1]}))).forEach(v=>{b=b.replace(new RegExp(`\\bthey ${v.s}\\b`,"g"),`they ${v.b}`)})}
    if(s!="they")b=b.replace(/\b(she|he) were\b/g,"$1 was");
    out.add(b)})});
  it.a=[...out];return it}

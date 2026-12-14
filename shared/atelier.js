@@ -17,12 +17,23 @@ const render=()=>{
  $("endrow").hidden=!items.length;$("score").textContent="";
 };
 $("list").addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const w=b.parentElement;w.querySelectorAll("button").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false")});b.classList.add("sel");b.setAttribute("aria-pressed","true");items[+w.dataset.i].pick=b.dataset.v});
-$("check").addEventListener("click",()=>{let ok=0,cmpN=0,rep=0;items.forEach((it,i)=>{const v=it.t=="mcq"?(it.pick||""):$("in"+i).value;if(norm(v))rep++;const cmp=STRICT.has($("mk").value)?strict:norm;const good=(it.a||[]).some(a=>cmp(a)==cmp(v));if(good)ok++;
+$("check").addEventListener("click",()=>{let ok=0,cmpN=0,rep=0;const code=$("mk").value;items.forEach((it,i)=>{const v=it.t=="mcq"?(it.pick||""):$("in"+i).value;if(norm(v))rep++;
+ /* correction souple (shared/correction.js) : contractions, zone de l'erreur, faute de frappe, phrase entière dans un trou, variantes */
+ const j=it.t=="mcq"?{verdict:(it.a||[]).some(a=>a==v)?"ok":"bad"}:CORRECTION.juger(it,v,code);const good=j.verdict!="bad";if(good)ok++;
+ const mod=j.modele||(it.a||[])[0],ex=LANGUE.marquer(it.w||"",esc),en=x=>`<span${LANGUE.attr(x)}>${pt(x)}</span>`;
  /* réécriture libre : une réponse différente du modèle n'est pas forcément fausse ; on la fait comparer, sans la compter */
- if(!good&&it.open&&norm(v)&&norm(v)!=norm(it.q)){cmpN++;$("fb"+i).innerHTML=`<span class="cmp">Comparez avec ce modèle :</span> <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `+LANGUE.marquer(it.w||"",esc);return}
- $("fb"+i).innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `)+LANGUE.marquer(it.w||"",esc)});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"");
+ if(!good&&it.open&&norm(v)&&norm(v)!=norm(it.q)){cmpN++;$("fb"+i).innerHTML=`<span class="cmp">Comparez avec ce modèle :</span> ${en((it.a||[])[0])} `+ex;return}
+ let h;
+ if(!good)h=`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : ${en((it.a||[])[0])} `;
+ else if(j.verdict=="presque")h=`<span class="ok">Presque juste.</span> Le point travaillé est juste ; vérifiez l'orthographe : ${j.fautes.map(([m,b])=>`<span lang="en">${esc(m)}</span> → <span lang="en">${esc(b)}</span>`).join(", ")}. `;
+ else if(j.verdict=="variante")h=`<span class="ok">Accepté.</span> ${esc(j.note||"")} Forme de référence : ${en((it.a||[])[0])} `;
+ else if(j.comment=="fragment")h=`<span class="ok">Juste.</span> Phrase complète : ${en(mod)} `;
+ else if(j.comment=="entier")h=`<span class="ok">Juste.</span> Seul le trou était à remplir : ${en((it.a||[])[0])} `;
+ else if(j.comment=="ailleurs")h=`<span class="ok">Juste pour le point travaillé.</span> Ailleurs, votre phrase s'écarte du modèle : comparez avec ${en(mod)} `;
+ else h=`<span class="ok">Juste.</span> `;
+ $("fb"+i).innerHTML=h+ex});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"");
  /* Statistiques : la série compte une fois, sur les questions répondues (les réponses « à comparer » n'entrent pas dans le taux) */
- if(!items._note&&window.STOCK&&STOCK.stats&&rep>cmpN){items._note=true;STOCK.stats.noter({s:"atelier",m:$("mk").value,n:$("lv").value,ok,tot:rep-cmpN})}});
+ if(!items._note&&window.STOCK&&STOCK.stats&&rep>cmpN){items._note=true;STOCK.stats.noter({s:"atelier",m:code,n:$("lv").value,ok,tot:rep-cmpN})}});
 const run=()=>{items=make($("mk").value,$("lv").value,$("ty").value,+$("nb").value);$("st").textContent=items.length?`${items.length} phrases tirées.`+(items.length<+$("nb").value?" La banque de ce marqueur est encore petite.":"")+($("ty").value!="mix"&&items.some(it=>it.t!=$("ty").value)?" Ce marqueur n'a pas assez d'exercices du type choisi : d'autres types sont mélangés à la série.":""):"Pas d'exercice pour ce marqueur à ce niveau : ce point relève d'un niveau CECRL plus avancé.";render()};
 $("gen").addEventListener("click",run);
 $("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEach(x=>$(x).addEventListener("change",run));{const h=decodeURIComponent(location.hash.slice(1));if(R[h])$("mk").value=h}showRule();run();window.addEventListener("DOMContentLoaded",showRule);
