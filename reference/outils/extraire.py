@@ -2,9 +2,12 @@
 glossaire et bibliographie. Appelé par construire.py (fonction extraire()).
 Lancé seul, écrit le résultat brut dans reference/outils/extrait.json, pour le déboguer :
   python3 reference/outils/extraire.py   (depuis la racine du dépôt)"""
-import json, re, subprocess, sys, copy, datetime
+import json
+import re
+import subprocess
+import copy
 from pathlib import Path
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup
 
 RACINE = Path(__file__).resolve().parents[2]
 REF = RACINE / "reference"
@@ -109,7 +112,7 @@ def extraire():
             continue
         sec = nettoyer(copy.copy(sec))
         h2 = sec.find("h2"); lettre = sid[4:]
-        intro_html = entre(h2, {"h3"}) 
+        intro_html = entre(h2, {"h3"})
         h3s = sec.find_all("h3")
         intro_parts = [intro_html] if intro_html.strip() else []
         for h3 in h3s:

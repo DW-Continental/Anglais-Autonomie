@@ -112,7 +112,7 @@ class Ordre(Base):
 class Lecture(Base):
     def test_mise_en_forme_libre(self):
         self.remplacer("shared/registre.js", '{code: "V-T",', '{ code :  "V-T" ,')
-        self.remplacer("shared/atelier.js", "const R={", "const R = {")
+        self.remplacer("shared/atelier-regles.js", "const R={", "const R = {")
         s = self.lire("shared/questions.js")
         i = s.index("\n[", s.index("s2: ["))
         self.ecrire("shared/questions.js", s[:i] + "\n[\n  " + s[i + 2:])  # une question sur deux lignes
@@ -253,3 +253,28 @@ class OutilWindows(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EnteteGeneree(Base):
+    def test_toutes_les_pages_ont_csp_et_description(self):
+        import glob
+        for p in glob.glob(os.path.join(self.depot, "*.html")):
+            s = self.lire(os.path.basename(p))
+            self.assertIn('http-equiv="Content-Security-Policy"', s, p)
+            self.assertIn('<meta name="description"', s, p)
+            self.assertIn('property="og:title"', s, p)
+
+    def test_script_inline_modifie_sans_build_detecte(self):
+        self.remplacer("index.html", "const esc=OUTILS.esc;", "const esc=OUTILS.esc;/* modifié */")
+        r = self.build("--verifier")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("index.html", r.stdout)
+        self.assertEqual(self.build().returncode, 0)
+        self.assertEqual(self.build("--verifier").returncode, 0)
+
+    def test_liste_des_fichiers_publies(self):
+        r = self.build("--liste")
+        liste = r.stdout.split()
+        self.assertIn("index.html", liste)
+        self.assertIn("sw.js", liste)
+        self.assertFalse([f for f in liste if f.startswith(("sources-", "reference/", ".github"))], liste)

@@ -1,13 +1,19 @@
 {
+ "id": "./",
  "name": "Grammaire anglaise · Parcours",
  "short_name": "Grammaire EN",
- "description": "Comprendre ses erreurs à l'écrit en anglais et s'entraîner, de A1 à C1.",
+ "description": "Test diagnostic, leçons, exercices corrigés et règles de grammaire anglaise pour lycéens, de A1 à C1. Fonctionne hors ligne, sans compte : la progression reste sur l'appareil.",
  "lang": "fr",
+ "dir": "ltr",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
+ "orientation": "any",
  "background_color": "#e7e4df",
- "theme_color": "#c8371e",
+ "theme_color": "#b02e17",
+ "categories": [
+  "education"
+ ],
  "icons": [
   {
    "src": "icons/icon-192.png",
@@ -24,6 +30,22 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "captures/accueil-mobile.webp",
+   "sizes": "720x1440",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Accueil sur téléphone"
+  },
+  {
+   "src": "captures/lecon-large.webp",
+   "sizes": "1280x800",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "Une leçon sur ordinateur"
   }
  ]
 }

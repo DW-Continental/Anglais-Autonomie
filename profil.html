@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sRJe3ueGDMbiZEcrzs9xTLzhHtSTnzG1SmypjlovcKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic, ses déblocages et ses statistiques.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Grammaire anglaise · Parcours">
+<meta property="og:title" content="Mon profil">
+<meta property="og:description" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic, ses déblocages et ses statistiques.">
+<meta property="og:url" content="https://dw-continental.github.io/Anglais-Autonomie/profil.html">
+<meta property="og:image" content="https://dw-continental.github.io/Anglais-Autonomie/icons/icon-512.png">
+<!-- fin de l'entête générée -->
 <title>Mon profil</title>
 <meta name="claude:search" content="Profils d'élèves de l'application de grammaire anglaise : créer un profil avec un pseudo, le choisir, en changer ; chaque profil garde son résultat au test diagnostic, ses déblocages et ses statistiques.">
 <link rel="stylesheet" href="shared/style.css">
@@ -20,17 +31,20 @@
 .petit{font-size:14px;min-height:36px;padding:0 12px}
 button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 .note{font-size:15px;color:var(--mute)}
+.creer input.code4,.profils input.code4{width:7em;letter-spacing:.3em}
+.profils form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sauvegarde .bar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 .sauvegarde textarea{font:inherit;font-size:14px;width:100%;min-height:5em;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);box-sizing:border-box}
 .sauvegarde label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 </style>
+<script src="shared/outils.js"></script>
 <script src="shared/registre.js"></script>
 <script src="shared/nav.js" defer></script>
 <script src="shared/stockage.js"></script>
 <script src="shared/affichage.js"></script>
 <script src="shared/progression.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c8371e">
+<meta name="theme-color" content="#b02e17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grammaire EN">
@@ -47,15 +61,19 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <section class="s">
 <h2 id="titreActif">Qui êtes-vous ?</h2>
 <p id="etatActif"></p>
-<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="stats.html">📊 Mes statistiques</a><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
+<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="stats.html">📊 Mes statistiques</a><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="btnCode">Ajouter un code</button><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
+<form class="creer" id="formCode" hidden autocomplete="off"><div id="blocAncien"><label for="ancienCode">Code actuel</label><input id="ancienCode" class="code4" inputmode="numeric" maxlength="4" autocomplete="off"></div><div><label for="nouveauCode">Nouveau code (vide : retirer le code)</label><input id="nouveauCode" class="code4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></div><button type="submit">Enregistrer le code</button><button type="button" class="ghost" id="annulerCode">Annuler</button></form>
 <h3>Profils sur cet appareil</h3>
 <ul class="profils" id="liste"></ul>
 <p class="note" id="vide" hidden>Aucun profil pour l'instant. Créez le vôtre ci-dessous.</p>
 <h3>Créer un profil</h3>
 <form class="creer" id="form" autocomplete="off">
 <div><label for="pseudo">Pseudo (un surnom plutôt que votre vrai prénom, 30 caractères au plus)</label><input id="pseudo" maxlength="30" required></div>
+<div><label for="nvCode">Code à 4 chiffres (facultatif)</label><input id="nvCode" class="code4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-describedby="aideCode"></div>
 <button type="submit">Créer et utiliser</button>
 </form>
+<p class="note">Enseignant ou parent ? <a href="index.html" id="consulter">Consulter sans profil</a> : tout est ouvert dans cet onglet, rien n'est enregistré.</p>
+<p class="note" id="aideCode">Le code évite qu'un camarade ouvre ou supprime votre profil sur un ordinateur partagé. Ce n'est pas un mot de passe : ne réutilisez pas un code important.</p>
 <p class="msg" id="msg" role="status"></p>
 <section class="sauvegarde" aria-labelledby="titreSauv">
 <h3 id="titreSauv">Sauvegarder ou changer d'appareil</h3>
@@ -70,7 +88,7 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <div class="bar"><button type="button" class="ghost" id="importer">Reprendre ce code</button></div>
 </section>
 <details><summary><b>Ce qui est enregistré</b></summary>
-<p class="note">Seulement le pseudo, la date de création, le résultat du test diagnostic, le niveau débloqué, le journal des exercices corrigés (marqueur, date, nombre de bonnes réponses, pour la page « Mes statistiques ») et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat et ses statistiques.</p>
+<p class="note">Seulement le pseudo, le code s'il y en a un (sous forme d'empreinte, jamais en clair), la date de création, le résultat du test diagnostic, le niveau débloqué, le journal des exercices corrigés (marqueur, date, nombre de bonnes réponses, pour la page « Mes statistiques ») et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat et ses statistiques.</p>
 </details>
 </section>
 </main>
@@ -80,36 +98,65 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 const $=id=>document.getElementById(id);
 const P=window.STOCK&&STOCK.profils;
 if(!P){$("msg").textContent="Les profils ne sont pas disponibles dans ce navigateur.";return}
-const confirmer={};
+/* Retour vers la page demandée avant le choix du profil (profil.html?retour=lecon-v-t.html) : une page de l'application seulement */
+const retour=(()=>{const r=new URLSearchParams(location.search).get("retour")||"";return /^[a-z0-9-]+\.html(#[A-Za-z0-9_-]*)?$/.test(r)&&r!=="profil.html"?r:""})();
+const ensuite=()=>{if(retour)location.href=retour;else location.reload()};
+const confirmer={};let saisie=null;
+const champCode=(id,label)=>{const i=document.createElement("input");i.className="code4";i.inputMode="numeric";i.maxLength=4;i.autocomplete="off";i.id=id;i.setAttribute("aria-label",label);return i};
 function rendre(){
   const a=P.actif(),l=P.liste();
   $("titreActif").textContent=a?"Bonjour "+a.pseudo:"Qui êtes-vous ?";
   const d=a?STOCK.get("ga-diagnostic"):null;
   $("etatActif").textContent=a?(d?"Dernier test : niveau "+d.niveau+", le "+new Date(d.date).toLocaleDateString("fr-FR")+".":"Vous n'avez pas encore passé le test diagnostic : il débloque les leçons de votre niveau."):"Choisissez votre profil dans la liste, ou créez-le s'il n'existe pas encore.";
   $("actionsActif").hidden=!a;$("exporter").hidden=!a;
+  if(a){$("btnCode").textContent=a.protege?"Changer le code":"Ajouter un code";$("blocAncien").hidden=!a.protege}
+  if(!a)$("formCode").hidden=true;
   $("lienTest").textContent=d?"Repasser le test diagnostic":"Passer le test diagnostic";
   $("vide").hidden=l.length>0;
   const ul=$("liste");ul.textContent="";
   l.forEach(p=>{
     const li=document.createElement("li");if(a&&a.id===p.id)li.className="actif";
-    const ps=document.createElement("span");ps.className="ps";ps.textContent=p.pseudo;
+    const ps=document.createElement("span");ps.className="ps";ps.textContent=p.pseudo+(p.protege?" 🔒":"");
     const nv=document.createElement("span");nv.className="niv";nv.textContent=p.niveau?"Niveau "+p.niveau:"Test non passé";
     li.append(ps,nv);
-    if(!(a&&a.id===p.id)){const b=document.createElement("button");b.type="button";b.className="petit";b.textContent="C'est moi";b.onclick=()=>{P.choisir(p.id);location.reload()};li.append(b)}
+    /* Saisie du code d'un profil protégé, pour le choisir ou le supprimer */
+    if(saisie&&saisie.id===p.id){
+      const f=document.createElement("form");const c=champCode("code-"+p.id,"Code du profil "+p.pseudo);
+      const ok=document.createElement("button");ok.type="submit";ok.className="petit";ok.textContent=saisie.action==="supprimer"?"Supprimer":"Valider";if(saisie.action==="supprimer")ok.className="danger petit";
+      const an=document.createElement("button");an.type="button";an.className="ghost petit";an.textContent="Annuler";an.onclick=()=>{saisie=null;rendre()};
+      f.append(c,ok,an);f.onsubmit=e=>{e.preventDefault();agir(p,saisie.action,c.value)};
+      li.append(f);ul.append(li);setTimeout(()=>c.focus(),0);return;
+    }
+    if(!(a&&a.id===p.id)){const b=document.createElement("button");b.type="button";b.className="petit";b.textContent="C'est moi";b.onclick=()=>{if(p.protege){saisie={id:p.id,action:"choisir"};rendre()}else agir(p,"choisir")};li.append(b)}
     const del=document.createElement("button");del.type="button";del.className="danger petit";
     del.textContent=confirmer[p.id]?"Confirmer la suppression":"Supprimer";
     del.onclick=()=>{if(!confirmer[p.id]){confirmer[p.id]=true;rendre();setTimeout(()=>{delete confirmer[p.id];rendre()},5000);return}
-      const etaitActif=a&&a.id===p.id;P.supprimer(p.id);delete confirmer[p.id];
-      $("msg").textContent="Profil « "+p.pseudo+" » supprimé.";if(etaitActif)location.reload();else rendre()};
+      delete confirmer[p.id];if(p.protege){saisie={id:p.id,action:"supprimer"};rendre()}else agir(p,"supprimer")};
     li.append(del);ul.append(li);
   });
 }
-$("form").addEventListener("submit",e=>{e.preventDefault();const v=$("pseudo").value;const r=P.creer(v);
+function agir(p,action,code){
+  if(action==="choisir"){if(P.choisir(p.id,code)){ensuite();return}$("msg").textContent="Code incorrect.";return}
+  const a=P.actif(),etaitActif=a&&a.id===p.id;
+  if(!P.supprimer(p.id,code)){$("msg").textContent="Code incorrect : le profil n'est pas supprimé.";return}
+  saisie=null;$("msg").textContent="Profil « "+p.pseudo+" » supprimé.";if(etaitActif)location.reload();else rendre();
+}
+$("form").addEventListener("submit",e=>{e.preventDefault();const v=$("pseudo").value,c=$("nvCode").value.trim();
+  if(c&&!/^\d{4}$/.test(c)){$("msg").textContent="Le code doit compter exactement 4 chiffres.";return}
+  const r=P.creer(v,c);
   if(!r){$("msg").textContent="Écrivez un pseudo.";return}
-  P.choisir(r.id);
-  if(r.existe){$("msg").textContent="Ce pseudo existe déjà : il est maintenant choisi."}
-  location.reload()});
+  if(r.existe){if(r.protege){$("msg").textContent="Ce pseudo existe déjà et il est protégé : choisissez-le dans la liste et tapez son code.";return}
+    P.choisir(r.id);$("msg").textContent="Ce pseudo existe déjà : il est maintenant choisi.";ensuite();return}
+  P.choisir(r.id,c);ensuite()});
 $("quitter").onclick=()=>{P.quitter();location.reload()};
+$("consulter").onclick=e=>{e.preventDefault();try{sessionStorage.setItem("ga-consultation","1")}catch(x){}P.quitter();location.href=retour||"index.html"};
+$("btnCode").onclick=()=>{$("formCode").hidden=!$("formCode").hidden;if(!$("formCode").hidden)($("blocAncien").hidden?$("nouveauCode"):$("ancienCode")).focus()};
+$("annulerCode").onclick=()=>{$("formCode").hidden=true};
+$("formCode").addEventListener("submit",e=>{e.preventDefault();const a=P.actif();if(!a)return;const n=$("nouveauCode").value.trim();
+  if(n&&!/^\d{4}$/.test(n)){$("msg").textContent="Le code doit compter exactement 4 chiffres.";return}
+  if(!P.definirCode(a.id,$("ancienCode").value.trim(),n)){$("msg").textContent="Code actuel incorrect.";return}
+  $("ancienCode").value=$("nouveauCode").value="";$("formCode").hidden=true;$("msg").textContent=n?"Code enregistré.":"Code retiré.";rendre()});
+if(retour&&!P.actif())$("msg").textContent="Choisissez ou créez votre profil : vous reviendrez ensuite à la page demandée.";
 /* Sauvegarde : fichier JSON, ou le même contenu en code texte (« GA1. » + base64) à coller ailleurs */
 const versCode=o=>"GA1."+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
 const depuisTexte=t=>{t=String(t||"").trim();
@@ -117,9 +164,11 @@ const depuisTexte=t=>{t=String(t||"").trim();
 function reprendre(texte){
   const r=P.importer(depuisTexte(texte));
   if(!r){$("msg").textContent="Cette sauvegarde n'est pas lisible : vérifiez que le code est complet, ou choisissez le bon fichier.";return}
+  $("code").value="";$("fichier").value="";
+  if(r.protege&&!P.choisir(r.id)){saisie={id:r.id,action:"choisir"};$("msg").textContent="Sauvegarde reprise. Ce profil est protégé : tapez son code pour l'ouvrir.";rendre();return}
   P.choisir(r.id);
   $("msg").textContent=(r.fusion?"Sauvegarde ajoutée au profil « ":"Profil « ")+r.pseudo+(r.fusion?" » (le meilleur résultat est gardé).":" » repris et choisi.");
-  $("code").value="";$("fichier").value="";rendre();
+  rendre();
 }
 $("telecharger").onclick=()=>{const a=P.actif();if(!a)return;const sv=P.exporter(a.id);
   const url=URL.createObjectURL(new Blob([JSON.stringify(sv,null,1)],{type:"application/json"}));
@@ -131,7 +180,7 @@ $("copier").onclick=()=>{const a=P.actif();if(!a)return;const c=versCode(P.expor
   if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>fini(true),()=>fini(false));else fini(false)};
 $("importer").onclick=()=>reprendre($("code").value);
 $("fichier").onchange=()=>{const f=$("fichier").files[0];if(f)f.text().then(reprendre)};
-STOCK.surChange(rendre);
+STOCK.surChange(()=>{if(!saisie)rendre()});
 rendre();
 })();
 </script>

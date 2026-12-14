@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Test diagnostic initial de grammaire anglaise : questionnaire à choix multiple par paliers CECRL (A1 à C1), auto-évaluation de l'écrit, résultat par niveau et par marqueur d'erreur avec leçons conseillées.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Grammaire anglaise · Parcours">
+<meta property="og:title" content="Test diagnostic">
+<meta property="og:description" content="Test diagnostic initial de grammaire anglaise : questionnaire à choix multiple par paliers CECRL (A1 à C1), auto-évaluation de l'écrit, résultat par niveau et par marqueur d'erreur avec leçons conseillées.">
+<meta property="og:url" content="https://dw-continental.github.io/Anglais-Autonomie/diagnostic.html">
+<meta property="og:image" content="https://dw-continental.github.io/Anglais-Autonomie/icons/icon-512.png">
+<!-- fin de l'entête générée -->
 <title>Test diagnostic</title>
 <meta name="claude:search" content="Test diagnostic initial de grammaire anglaise : questionnaire à choix multiple par paliers CECRL (A1 à C1), auto-évaluation de l'écrit, résultat par niveau et par marqueur d'erreur avec leçons conseillées.">
 <link rel="stylesheet" href="shared/style.css">
@@ -43,13 +54,14 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 .note{font-size:15px;color:var(--mute)}
 @media print{.appnav,.noprint,footer{display:none!important}body{background:#fff;color:#000}section.s{border:0;padding:0}}
 </style>
+<script src="shared/outils.js"></script>
 <script src="shared/registre.js"></script>
 <script src="shared/nav.js" defer></script>
 <script src="shared/stockage.js"></script>
 <script src="shared/affichage.js"></script>
 <script src="shared/progression.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c8371e">
+<meta name="theme-color" content="#b02e17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grammaire EN">
@@ -71,7 +83,7 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 <ul>
 <li><b>Ce n'est pas une note.</b> Le test sert à savoir par où commencer. Il ne classe personne.</li>
 <li><b>Par paliers.</b> On commence au palier A1. Si vous réussissez un palier, vous passez au suivant (A2, B1, B2, C1). Sinon, le test s'arrête : inutile de répondre à des questions trop difficiles.</li>
-<li><b>12 questions par palier</b>, tirées parmi cinq versions de chaque question (les questions déjà vues sont évitées quand vous repassez le test), une à la fois : phrases à trou et « phrase correcte » à choisir parmi quatre. Comptez de 10 à 30 minutes.</li>
+<li><b>12 questions par palier</b>, tirées parmi cinq versions de chaque question (les questions déjà vues sont évitées quand vous repassez le test), une à la fois : phrases à trou et « phrase correcte » à choisir parmi quatre. Comptez de 10 à 30 minutes. Votre avancée est gardée : vous pouvez reprendre le test là où vous l'avez laissé.</li>
 <li><b>Ne devinez pas.</b> Si vous ne savez pas, choisissez « Je ne sais pas » : le résultat sera plus juste.</li>
 <li>Les corrections et les explications de vos erreurs s'affichent <b>à la fin</b>, avec les leçons conseillées.</li>
 </ul>
@@ -121,10 +133,10 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 <h3>À travailler en priorité</h3>
 <ol class="prio" id="rPrio"></ol>
 <h3>Résultat par marqueur</h3>
-<p class="note">Les marqueurs des paliers non atteints ne sont pas évalués : ils viendront plus tard dans la progression.</p>
+<p class="note">Les marqueurs des paliers non atteints ne sont pas évalués : ils viendront plus tard dans la progression. Le statut d'un marqueur repose sur les seules questions qui le testaient, souvent une ou deux (colonne du milieu) : c'est une indication, à confirmer avec les exercices de l'atelier et le regard du professeur.</p>
 <div id="rMarqueurs"></div>
 <details class="revue"><summary><b>Revoir mes erreurs et les explications</b></summary><div id="rRevue"></div></details>
-<div class="bar noprint"><button type="button" onclick="print()">Imprimer ou enregistrer en PDF</button><button type="button" class="ghost" id="rRefaire">Repasser le test</button></div>
+<div class="bar noprint"><button type="button" id="rImprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="ghost" id="rRefaire">Repasser le test</button></div>
 <p class="note" id="rSauve"></p>
 </section>
 </main>

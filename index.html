@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5zBt4xLJEzzHGeXFz+c+j5fBknDlqV6fxzwF158jLlQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Application de grammaire anglaise pour lycéens et étudiants, de A1 à C1 : bases de la grammaire avec questions d'auto-vérification, atelier d'exercices par marqueur d'erreur, leçons détaillées par marqueur, toutes les règles par catégorie et bibliographie. Conçue pour accueillir de nouvelles leçons au fur et à mesure.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Grammaire anglaise · Parcours">
+<meta property="og:title" content="Grammaire anglaise · Parcours">
+<meta property="og:description" content="Application de grammaire anglaise pour lycéens et étudiants, de A1 à C1 : bases de la grammaire avec questions d'auto-vérification, atelier d'exercices par marqueur d'erreur, leçons détaillées par marqueur, toutes les règles par catégorie et bibliographie. Conçue pour accueillir de nouvelles leçons au fur et à mesure.">
+<meta property="og:url" content="https://dw-continental.github.io/Anglais-Autonomie/">
+<meta property="og:image" content="https://dw-continental.github.io/Anglais-Autonomie/icons/icon-512.png">
+<!-- fin de l'entête générée -->
 <title>Grammaire anglaise · Parcours</title>
 <meta name="claude:search" content="Application de grammaire anglaise pour lycéens et étudiants, de A1 à C1 : bases de la grammaire avec questions d'auto-vérification, atelier d'exercices par marqueur d'erreur, leçons détaillées par marqueur, toutes les règles par catégorie et bibliographie. Conçue pour accueillir de nouvelles leçons au fur et à mesure.">
 <link rel="stylesheet" href="shared/style.css">
+<script src="shared/outils.js"></script>
 <script src="shared/registre.js"></script>
 <script src="shared/nav.js" defer></script>
 <script src="shared/stockage.js"></script>
@@ -13,7 +25,7 @@
 <script src="shared/progression.js" defer></script>
 <style>#leconsList h3.dom{font-size:26px;line-height:1.2;margin:30px 0 4px}</style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c8371e">
+<meta name="theme-color" content="#b02e17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grammaire EN">
@@ -48,7 +60,7 @@
 <footer>Contenus fondés sur Munro, Meyer, Gardelle, Adamczewski et Delmas, Sitayeb et Grellet, avec la grammaire de Spiers (1848) comme point de comparaison historique. Niveaux d'après le CECRL et le programme d'anglais du lycée.</footer>
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const esc=OUTILS.esc;
 document.getElementById("modules").innerHTML=APP.modules.map(m=>`<a class="card" href="${esc(m.href)}"><b>${esc(m.titre)}</b><span>${esc(m.desc)}</span></a>`).join("");
 {const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
 const carte=l=>`<a class="card" href="${esc(l.href)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b></a>`;

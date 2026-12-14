@@ -159,7 +159,7 @@ def lire_motifs(chemin=MOTIFS, texte=None):
         try:
             rx = re.compile(motif)
         except re.error as e:
-            raise SystemExit(f"motifs.csv, ligne {n} ({code}) : motif invalide ({e})")
+            raise SystemExit(f"motifs.csv, ligne {n} ({code}) : motif invalide ({e})") from None
         motifs[code].append((rx, niveau, (l.get("description") or "").strip()))
     return motifs
 
@@ -261,7 +261,7 @@ def extraire(args, motifs):
         try:
             motifs = {codes[0]: [(re.compile(args.motif), args.niveau or "B1", args.note or "")]}
         except re.error as e:
-            raise SystemExit(f"--motif invalide : {e}")
+            raise SystemExit(f"--motif invalide : {e}") from None
     inconnus = [c for c in codes if c not in motifs]
     if inconnus:
         raise SystemExit(f"Pas de motif pour {', '.join(inconnus)} dans motifs.csv. "
@@ -285,7 +285,7 @@ def extraire(args, motifs):
     try:
         banque.ecrire(lignes + nouvelles)
     except PermissionError:
-        raise SystemExit("\nImpossible d'écrire exemples.csv : fermez-le dans le tableur, puis relancez.")
+        raise SystemExit("\nImpossible d'écrire exemples.csv : fermez-le dans le tableur, puis relancez.") from None
     print(f"\nAjouté à {banque.CSV} avec le statut « candidat ».\n"
           "Relisez-les dans le tableur (statut : valide ou rejete), puis lancez : python3 sources-test/build_lecons.py")
 

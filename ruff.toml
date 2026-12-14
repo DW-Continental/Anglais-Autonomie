@@ -1,0 +1,5 @@
+# Analyse des scripts Python (lancée par la CI : ruff check .)
+[lint]
+select = ["E", "F", "W", "B"]
+# Lignes longues et instructions sur une ligne : style assumé du dépôt. B023 : faux positif (lambda appelée aussitôt).
+ignore = ["E501", "E701", "E702", "E731", "E741", "B023"]

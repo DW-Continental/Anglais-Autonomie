@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : 1c7b5de 2026-12-13). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
+Version 2026-12-13-2, construite à partir de l'application (dernière modification des pages : c4150b3 2026-12-14). Deuxième version du 13 décembre 2026, préparée pour l'application : règles d'analyse de la phrase (Bases 4 à 6, compléments de V-MOD) et niveaux CECRL de ces règles (section 5), validés par l'enseignant le 13 décembre 2026 ; repères de V-NF 1, V-NF 3 et S-ORD 4 alignés sur l'English Grammar Profile. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json

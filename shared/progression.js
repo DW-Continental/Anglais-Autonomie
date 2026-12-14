@@ -29,8 +29,15 @@
   var page = (location.pathname.split("/").pop() || "index.html");
   var S = window.STOCK || { get: function () { return null; }, set: function () {}, surChange: function () {} };
 
+  /* Mode consultation (enseignants, parents) : tout est ouvert dans cet onglet, sans profil, et rien n'est
+     enregistré. Il se choisit sur la page de profil ou depuis l'écran « Choisissez d'abord votre profil ». */
+  var CONSULT = "ga-consultation";
+  function consultation() { try { return sessionStorage.getItem(CONSULT) === "1" && !(S.profils && S.profils.actif()); } catch (e) { return false; } }
+  function changerConsultation(on) { try { if (on) sessionStorage.setItem(CONSULT, "1"); else sessionStorage.removeItem(CONSULT); } catch (e) {} reconstruire(); }
+
   var etat = {};
   function calculer() {
+    if (consultation()) { etat = { consult: true, d: null, travail: PAL.length - 1 }; return; }
     var d = S.get("ga-diagnostic");
     var atteint = d ? PAL.indexOf(d.palierAtteint) : -1;
     var memo = S.get("ga-progression") || {};
@@ -43,23 +50,11 @@
     }
     etat = { d: d, travail: d ? Math.min(PAL.length - 1, Math.max(0, PALIER_SUIVANT_OUVERT ? atteint + 1 : atteint)) : -1 };
   }
-  function ouvert(code) { return !!etat.d && NIV[code] !== undefined && NIV[code] <= etat.travail; }
+  function ouvert(code) { return NIV[code] !== undefined && (etat.consult || (!!etat.d && NIV[code] <= etat.travail)); }
   function niveauDe(code) { return NIV[code] === undefined ? null : PAL[NIV[code]]; }
   function texteNiveau() { return etat.d ? "Vous travaillez jusqu'au niveau " + PAL[etat.travail] + " (test du " + new Date(etat.d.date).toLocaleDateString("fr-FR") + ")." : ""; }
 
-  var css = document.createElement("style");
-  css.textContent =
-    ".verrou-box{border:2px dashed var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;background:var(--bg)}" +
-    ".verrou-box b{display:block;font-size:19px;margin-bottom:4px}" +
-    ".verrou-box a{color:var(--acc);font-weight:600}" +
-    ".pv-page-box{margin:22px 0}" +
-    ".pv-cache{display:none!important}" +
-    ".card.verrou{opacity:.55}.card.verrou .code::after{content:' · 🔒 ' attr(data-niv)}" +
-    ".appnav a.verrou::after{content:' 🔒';font-size:.85em}" +
-    "section.s.verrou h2{color:var(--mute)}" +
-    ".sommaire .lock{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}" +
-    ".pv-note{font-size:15px;color:var(--mute);margin:10px 0 0}";
-  document.head.appendChild(css);
+  /* Styles des verrous : shared/style.css */
 
   function boite(titre, texte, cls) {
     var b = document.createElement("div");
@@ -112,6 +107,17 @@
     var d = etat.d;
     var main = document.querySelector("main");
 
+    if (etat.consult) {
+      var hd = document.querySelector("header");
+      if (hd) {
+        var bc = document.createElement("p"); bc.className = "consultation pv-ajout";
+        bc.innerHTML = "<span><b>Mode consultation</b> : tout est ouvert, rien n'est enregistré.</span>";
+        var bq = document.createElement("button"); bq.type = "button"; bq.className = "ghost"; bq.textContent = "Quitter ce mode";
+        bq.addEventListener("click", function () { changerConsultation(false); });
+        bc.appendChild(bq); hd.appendChild(bc);
+      }
+      return;
+    }
     /* Menu : rubriques verrouillées avant le premier test */
     if (!d) document.querySelectorAll(".appnav a").forEach(function (a) {
       var h = (a.getAttribute("href") || "").split("#")[0];
@@ -126,7 +132,7 @@
 
     var profil = S.profils ? S.profils.actif() : { pseudo: "" };
     if (!profil && main && (LIBRES.indexOf(page) < 0 || page === "diagnostic.html")) {
-      pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. Les onglets ouverts depuis un lien de l'application le reprennent ; un onglet ouvert autrement demande de le choisir à nouveau : c'est voulu, pour que plusieurs élèves puissent utiliser le même ordinateur. <a href=\"profil.html\">Créer ou choisir mon profil</a>");
+      pageEntiere("Choisissez d'abord votre profil", "Chaque élève a son profil : c'est lui qui garde le résultat du test et ce que vous avez débloqué. Les onglets ouverts depuis un lien de l'application le reprennent ; un onglet ouvert autrement demande de le choisir à nouveau : c'est voulu, pour que plusieurs élèves puissent utiliser le même ordinateur. <a href=\"profil.html?retour=" + encodeURIComponent(page + location.hash) + "\">Créer ou choisir mon profil</a>, puis vous reviendrez ici.<br><span class=\"pv-note\">Enseignant ou parent ? <a href=\"#\" data-consulter>Consulter sans profil</a> : tout est ouvert dans cet onglet, rien n'est enregistré.</span>");
       return;
     }
     if (!d && LIBRES.indexOf(page) < 0 && main) {
@@ -227,11 +233,18 @@
     }
   }
 
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-consulter]");
+    if (a) { e.preventDefault(); changerConsultation(true); }
+  });
+
   window.PROGRESSION = {
     appliquer: appliquer,
     ouvert: function (c) { return ouvert(c); },
     niveauDe: niveauDe,
     fait: function () { return !!etat.d; },
+    consultation: function () { return !!etat.consult; },
+    consulter: changerConsultation,
     niveauTravail: function () { return etat.d ? PAL[etat.travail] : null; },
     PAL: PAL, NIV: NIV
   };
@@ -242,7 +255,15 @@
     if (window.SOMMAIRE_INIT && !document.querySelector(".sommaire")) window.SOMMAIRE_INIT();
     else if (window.SOMMAIRE) window.SOMMAIRE.route();
   }
-  S.surChange(function (cles) { if (cles.indexOf("ga-diagnostic") >= 0 || cles.indexOf("ga-progression") >= 0) reconstruire(); });
-  /* Un test passé dans un autre onglet */
-  window.addEventListener("storage", function (e) { if (e.key && e.key.indexOf("ga-diagnostic") === 0) location.reload(); });
+  /* Un résultat arrivé de l'espace en ligne ou d'un autre onglet : seulement s'il concerne le profil actif,
+     et sans recharger la page (les réponses en cours d'un questionnaire sont gardées). */
+  S.surChange(function (vues, cles) {
+    var a = S.profils && S.profils.actif();
+    var utile = (cles || vues).some(function (k) {
+      var base = k.replace(/@.*$/, ""), qui = k.indexOf("@") > 0 ? k.slice(k.indexOf("@") + 1) : null;
+      if (base === "ga-profils") return true;
+      return (base === "ga-diagnostic" || base === "ga-progression") && (!qui || (a && qui === a.id));
+    });
+    if (utile) reconstruire();
+  });
 })();
