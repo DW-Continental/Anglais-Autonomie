@@ -104,4 +104,6 @@ Les polices sont hébergées dans `shared/polices/` (licence OFL) : l'applicatio
 
 ## Licence
 
+Auteur : Maël Esnault, agrégé d'anglais.
+
 Code sous licence MIT, contenus pédagogiques sous licence CC BY-NC-SA 4.0 : voir [LICENSE](LICENSE).
