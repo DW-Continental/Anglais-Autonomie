@@ -104,7 +104,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:8px;fon
   <div><label for="lv2">Niveau CECRL de l'élève</label><select id="lv2"><option value="A1">A1 · Introductif</option><option value="A2">A2 · Intermédiaire</option><option value="B1" selected>B1 · Seuil</option><option value="B2">B2 · Avancé</option><option value="C1">C1 · Autonome</option></select></div>
   <div class="row"><button id="mkSheet">Composer la fiche</button><button id="cp" class="ghost" disabled>Copier la fiche</button></div>
   <div class="status" id="st2" role="status"></div>
-  <p class="note">La fiche reprend, pour chaque marqueur, la règle et des exercices, en commençant par les erreurs les plus fréquentes. Le corrigé est placé à la fin.</p>
+  <p class="note">La fiche reprend, pour chaque marqueur, la règle et des exercices, en commençant par les erreurs les plus fréquentes (à égalité, les plus fréquentes chez les francophones et les plus gênantes pour le lecteur). Elle signale un prérequis relevé dans la même copie. Le corrigé est placé à la fin.</p>
  </div>
  <div class="panel"><pre id="sheet">La fiche apparaîtra ici.</pre></div>
 </section>
@@ -112,6 +112,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:8px;fon
 <script src="shared/atelier-regles.js"></script>
 <script src="shared/atelier-generateurs.js"></script>
 <script src="shared/correction.js"></script>
+<script src="shared/ponderation.js"></script>
 <script src="shared/atelier.js"></script>
 </body>
 </html>

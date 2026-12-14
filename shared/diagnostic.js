@@ -1,7 +1,9 @@
-/* Test diagnostic : déroulement, calcul du niveau et résultats. Données : shared/diagnostic-donnees.js */
+/* Test diagnostic : déroulement, calcul du niveau et résultats. Données : shared/diagnostic-donnees.js.
+   Mesure (seuil de chaque palier selon la difficulté des questions tirées, position sur l'échelle) :
+   shared/mesure.js ; leçons conseillées : shared/recommandation.js. */
 (function(){
 const D=window.DIAG;
-const PAL=D.paliers, SEUIL=8, ENCOURS=6, KEY="ga-diagnostic", KEY_ENCOURS="ga-diag-encours", ENCOURS_MS=7*24*3600*1000;
+const PAL=D.paliers, SEUIL=8, ENCOURS=6, M=window.MESURE, KEY="ga-diagnostic", KEY_ENCOURS="ga-diag-encours", ENCOURS_MS=7*24*3600*1000;
 const DOM={V:"Domaine verbal",N:"Domaine nominal",S:"Syntaxe",C:"Phrase complexe",L:"Lexique",O:"Orthographe",T:"Texte"};
 const $=id=>document.getElementById(id);
 const esc=OUTILS.esc, shuffle=OUTILS.melanger;
@@ -72,15 +74,20 @@ $("qChoix").addEventListener("click",e=>{const b=e.target.closest("button");if(!
 $("qValider").onclick=()=>{
   if(S.choix===null)return;
   const q=S.questions[S.i];
-  S.reponses.push({id:q.id,palier:PAL[S.pal],m:q.m,t:q.t,bonne:q.o[0],choix:S.choix,ok:S.choix===q.o[0],e:q.e});
+  S.reponses.push({id:q.id,palier:PAL[S.pal],m:q.m,t:q.t,bonne:q.o[0],choix:S.choix,ok:S.choix===q.o[0],e:q.e,d:typeof q.d==="number"?q.d:0});
   S.i++;
   if(S.i<S.questions.length){sauverEncours();question();return}
   finPalier();
 };
-function scorePalier(lv){const r=S.reponses.filter(x=>x.palier===lv);return{ok:r.filter(x=>x.ok).length,total:r.length}}
+/* Score d'un palier et seuils adaptés à la difficulté des questions tirées (8 et 6 sur 12 à difficulté égale) */
+function scorePalier(lv){const r=S.reponses.filter(x=>x.palier===lv),s={ok:r.filter(x=>x.ok).length,total:r.length};
+  if(M&&r.length){s.seuil=M.seuil(r,lv,M.SEUIL_REUSSI);s.seuilEnCours=M.seuil(r,lv,M.SEUIL_EN_COURS)}
+  else{s.seuil=SEUIL*r.length/12;s.seuilEnCours=ENCOURS*r.length/12}
+  return s}
+const reussi=s=>s.ok>=(s.seuil!=null?s.seuil:SEUIL)-1e-9, enCours=s=>s.ok>=(s.seuilEnCours!=null?s.seuilEnCours:ENCOURS)-1e-9;
 function finPalier(){
   const lv=PAL[S.pal],sc=scorePalier(lv);
-  if(sc.ok>=SEUIL&&S.pal<PAL.length-1){
+  if(reussi(sc)&&S.pal<PAL.length-1){
     $("pTitre").textContent=`Palier ${lv} terminé`;
     $("pTexte").textContent=`Bravo, vous passez au palier ${PAL[S.pal+1]}. Les questions vont devenir plus difficiles : prenez votre temps et n'hésitez pas à répondre « Je ne sais pas ».`;
     S.pal++;S.questions=[];S.i=0;sauverEncours();ecran("e-pause");$("pSuite").onclick=debutPalier;return;
@@ -92,7 +99,7 @@ function finPalier(){
 function terminer(){
   const paliers={};PAL.forEach(p=>{const s=scorePalier(p);if(s.total)paliers[p]=s});
   let atteint=null,encours=null;
-  for(const p of PAL){const s=paliers[p];if(!s)break;if(s.ok>=SEUIL)atteint=p;else{if(s.ok>=ENCOURS)encours=p;break}}
+  for(const p of PAL){const s=paliers[p];if(!s)break;if(reussi(s))atteint=p;else{if(enCours(s))encours=p;break}}
   let niveau,phrase;
   if(!atteint){niveau=encours?"A1 en cours":"A1 non atteint";
     phrase=encours?"Le palier A1 est presque réussi : quelques points de base sont encore à fixer.":"Les bases du niveau A1 sont à reprendre : c'est le bon point de départ."}
@@ -101,8 +108,10 @@ function terminer(){
   const mk={};
   S.reponses.forEach(r=>{const m=mk[r.m]||(mk[r.m]={ok:0,total:0,niveaux:[],echecs:[]});m.total++;if(r.ok)m.ok++;else if(!m.echecs.includes(r.palier))m.echecs.push(r.palier);if(!m.niveaux.includes(r.palier))m.niveaux.push(r.palier)});
   Object.values(mk).forEach(m=>{m.statut=m.ok===m.total?"acquis":m.ok*2>=m.total?"consolider":"travailler"});
+  const pos=M?M.estimer(S.reponses):null;
   const res={v:1,date:new Date().toISOString(),niveau,phrase,palierAtteint:atteint,palierEnCours:encours,paliers,autoEval:S.auto,marqueurs:mk,
-    reponses:S.reponses.map(r=>({id:r.id,palier:r.palier,m:r.m,t:r.t,bonne:r.bonne,choix:r.choix,ok:r.ok,e:r.e}))};
+    theta:pos?pos.theta:null,se:pos?pos.se:null,
+    reponses:S.reponses.map(r=>({id:r.id,palier:r.palier,m:r.m,t:r.t,bonne:r.bonne,choix:r.choix,ok:r.ok,e:r.e,d:r.d||0}))};
   const ok=ecrire(res);oublierEncours();
   if(window.STOCK&&STOCK.stats)STOCK.stats.noter([{s:"test",niv:niveau,n:atteint}].concat(Object.entries(mk).map(([m,x])=>({s:"diag",m,ok:x.ok,tot:x.total}))));
   /* Questions déjà vues par ce profil : on les évite au prochain passage (une case dont toutes les versions ont été vues repart de zéro) */
@@ -114,7 +123,9 @@ function terminer(){
 
 /* Affichage du résultat */
 function badge(st){return{acquis:'<span class="st st-acquis">Acquis</span>',consolider:'<span class="st st-consolider">À consolider</span>',travailler:'<span class="st st-travailler">À travailler</span>'}[st]||'<span class="st st-non">Non évalué</span>'}
+let affiche=null;
 function resultats(r,sauve){
+  affiche=r;
   const pr=window.STOCK&&STOCK.profils?STOCK.profils.actif():null;
   $("rDate").textContent=(pr?"Profil « "+pr.pseudo+" » · ":"")+"Test passé le "+new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
   $("rNiveau").textContent=r.niveau;
@@ -124,12 +135,19 @@ function resultats(r,sauve){
   const ia=PAL.indexOf(r.autoEval),it=r.palierAtteint?PAL.indexOf(r.palierAtteint):-1;
   $("rAuto").innerHTML=!r.autoEval?"":"Votre auto-évaluation : <b>"+r.autoEval+"</b>. "+(ia===it?"Elle correspond au résultat du test.":ia>it?"Vous vous situez un peu plus haut que le test : la leçon et les exercices des marqueurs ci-dessous aideront à faire le point.":"Vous vous situez plus bas que le test : vous en savez sans doute plus que vous ne le pensez.");
   $("rPaliers").innerHTML="<tr><th>Palier</th><th>Bonnes réponses</th></tr>"+PAL.map(p=>{const s=r.paliers[p];
-    return `<tr><td><b>${p}</b></td><td>${s?`<span class="barre"><i style="width:${100*s.ok/s.total}%"></i></span>${s.ok} / ${s.total} ${s.ok>=SEUIL?"· réussi":s.ok>=ENCOURS?"· en cours":"· non réussi"}`:'<span class="note">non passé</span>'}</td></tr>`}).join("");
+    return `<tr><td><b>${p}</b></td><td>${s?`<span class="barre"><i style="width:${100*s.ok/s.total}%"></i></span>${s.ok} / ${s.total} ${reussi(s)?"· réussi":enCours(s)?"· en cours":"· non réussi"}${s.seuil!=null&&Math.abs(s.seuil-Math.round(s.seuil))>0.005?` <span class="note">(seuil ${String(s.seuil).replace(".",",")}, selon la difficulté des questions)</span>`:""}`:'<span class="note">non passé</span>'}</td></tr>`}).join("");
+  $("rPosition").innerHTML=position(r);
   const ordre=Object.keys(DOM);
   const codes=(window.APP?APP.lecons.map(l=>l.code):Object.keys(r.marqueurs));
-  const prio=Object.entries(r.marqueurs).filter(([c,m])=>m.statut!=="acquis")
-    .sort((a,b)=>(a[1].statut===b[1].statut?0:a[1].statut==="travailler"?-1:1)||PAL.indexOf(a[1].echecs[0])-PAL.indexOf(b[1].echecs[0]));
-  $("rPrio").innerHTML=prio.length?prio.slice(0,6).map(([c,m])=>{const l=lecon(c);return `<li><b>${c}</b> ${esc(nomMk(c))} ${badge(m.statut)} <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span><br><span class="note">${l?`<a href="${esc(l.href)}">Leçon</a> · `:""}<a href="marqueurs.html#${c}">Travailler le marqueur</a> · <a href="atelier.html#${c}">Exercices</a></span></li>`}).join(""):"<li>Aucun marqueur en difficulté sur les paliers passés. Continuez avec les leçons du niveau suivant.</li>";
+  /* Leçons conseillées : priorité = besoin × (fréquence, gravité, écart de niveau), prérequis d'abord (shared/recommandation.js) */
+  const liens=c=>{const l=lecon(c);return `<span class="note">${l?`<a href="${esc(l.href)}">Leçon</a> · `:""}<a href="marqueurs.html#${c}">Travailler le marqueur</a> · <a href="atelier.html#${c}">Exercices</a></span>`};
+  let prio;
+  if(window.RECO){prio=RECO.pourDiagnostic(r).filter(x=>x.besoin>=0.5).slice(0,6).map(x=>{const m=r.marqueurs[x.code];
+    return `<li><b>${x.code}</b> ${esc(nomMk(x.code))} ${badge(m&&m.statut)}${m?` <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span>`:""}<br><span class="note">${esc(x.raisons.join(" ; "))}</span><br>${liens(x.code)}</li>`})}
+  else{prio=Object.entries(r.marqueurs).filter(([c,m])=>m.statut!=="acquis")
+    .sort((a,b)=>(a[1].statut===b[1].statut?0:a[1].statut==="travailler"?-1:1)||PAL.indexOf(a[1].echecs[0])-PAL.indexOf(b[1].echecs[0]))
+    .slice(0,6).map(([c,m])=>`<li><b>${c}</b> ${esc(nomMk(c))} ${badge(m.statut)} <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span><br>${liens(c)}</li>`)}
+  $("rPrio").innerHTML=prio.length?prio.join(""):"<li>Aucun marqueur en difficulté sur les paliers passés. Continuez avec les leçons du niveau suivant.</li>";
   $("rMarqueurs").innerHTML=ordre.map(d=>{const cs=codes.filter(c=>c[0]===d);if(!cs.length)return"";
     return `<h4>${d} · ${DOM[d]}</h4><div class="tw"><table class="mk">`+cs.map(c=>{const m=r.marqueurs[c],l=lecon(c);
       return `<tr><td>${c}</td><td>${l?`<a href="${esc(l.href)}">${esc(nomMk(c))}</a>`:esc(nomMk(c))}</td><td>${m?m.ok+" / "+m.total:""}</td><td>${badge(m&&m.statut)}</td></tr>`}).join("")+"</table></div>"}).join("");
@@ -137,6 +155,24 @@ function resultats(r,sauve){
   $("rSauve").textContent=window.PROGRESSION&&PROGRESSION.consultation&&PROGRESSION.consultation()?"Mode consultation : ce résultat n'est pas enregistré.":sauve===false?"Votre navigateur n'a pas permis d'enregistrer ce résultat durablement : imprimez-le ou enregistrez-le en PDF pour le garder.":"Ce résultat est enregistré dans ce navigateur. Il servira de point de départ à votre progression dans les leçons.";
   ecran("e-res");
 }
+/* Position sur l'échelle A1-C1, avec la marge d'incertitude (± une erreur type) */
+function position(r){
+  if(!M||typeof r.theta!=="number")return"";
+  const E=M.ECHELLE,bas=E.A1-1,haut=E.C1+2,x=v=>Math.max(0,Math.min(100,100*(v-bas)/(haut-bas))),f=v=>String(v).replace(".",",");
+  const a=r.theta-r.se,b=r.theta+r.se,na=M.niveauDe(a),nb=M.niveauDe(b);
+  const txt=na===nb?(na?`au niveau ${na}`:"avant le niveau A1"):`entre ${na||"le début de A1"} et ${nb}`;
+  return `<p>Votre position estimée sur l'échelle : <b>${txt}</b>. <span class="note">La bande colorée montre la marge d'incertitude : un seul test ne mesure pas tout. Position ${f(r.theta)} ± ${f(r.se)} (en logits).</span></p>`+
+    `<div class="echelle" role="img" aria-label="Position ${txt}"><span class="bande" style="left:${x(a)}%;width:${x(b)-x(a)}%"></span><span class="point" style="left:${x(r.theta)}%"></span>`+
+    PAL.map(p=>`<span class="cran" style="left:${x(E[p]+M.SEUIL_REUSSI)}%">${p}</span>`).join("")+`</div>`;
+}
+/* Export anonyme des réponses (CSV) : pour la calibration du test par l'enseignant. Aucun nom : un identifiant tiré au hasard. */
+$("rExporter").onclick=()=>{
+  const r=affiche;if(!r||!r.reponses||!r.reponses.length){$("rSauve").textContent="Aucune réponse à exporter.";return}
+  const id=Math.random().toString(36).slice(2,10);
+  const csv="id_aleatoire;palier;question;marqueur;reussite\n"+r.reponses.map(x=>[id,x.palier,x.id,x.m,x.ok?1:0].join(";")).join("\n")+"\n";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="reponses-test-"+id+".csv";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+};
 $("rImprimer").onclick=()=>window.print();
 $("rRefaire").onclick=()=>{nouveau();$("autoForm").reset();$("goTest").disabled=true;ecran("e-auto")};
 
