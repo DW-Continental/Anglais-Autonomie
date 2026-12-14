@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-14-2, construite à partir de l'application (dernière modification des pages : 97444ba 2026-12-14). Deuxième version du 14 décembre 2026 : niveaux CECRL élargis selon les décisions 5 et 6 de l'enseignant (14 décembre 2026) : étendues de V-T, V-PASS, V-NF (A1-C1) et de C-IND (A2-C1), Repères de 27 parties de leçon, pour que chaque cible de la banque d'exemples tombe dans le Repère de sa partie. Détail dans le journal des changements.  
+Version 2026-12-14-3, construite à partir de l'application (dernière modification des pages : daa5330 2026-12-14). Troisième version du 14 décembre 2026 : structure des leçons précisée (décision de l'enseignant du 14 décembre 2026) : parties 5 de V-MOD (locutions modales), V-NF (propositions non finies) et C-SUB (complétive), V-PASS 1 et 4 regroupées, bored / boring en N-ADJ 1, gentle, trivial, editor en L-FA 1. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -1033,6 +1033,16 @@ Un seul modal par groupe verbal : *\*I will can come* → *I'll be able to come.
 
 > **Termes anglais :** modal = *modal verb* ; valeur radicale = *root / deontic* ; valeur épistémique = *epistemic*.
 
+##### 5. Locutions modales et emplois particuliers (Repère CECRL : B1-B2)
+
+Ces locutions complètent les modaux ; elles se conjuguent (sauf *had better*) et prennent *to*, sauf *would rather* et *had better*.
+
+- Habitude passée révolue : *I used to live in Paris.* (B1) ; avec un verbe d'action, aussi *would* : *Every summer we would go to the sea.* (B2). Pas de *would* avec un verbe d'état : *\*I would live in Paris*.
+- Préférence : *I'd rather stay at home.* (+ BV, sans *to*).
+- Ce qui est attendu ou permis : *You're supposed to arrive at eight. / We aren't allowed to use phones.*
+- Ce qui est prévu ou ordonné, *be to* + BV (B2, écrit) : *The President is to visit Rome next week. / You are to stay here.*
+- Capacité passée : *He could swim when he was five* (capacité générale) ; pour une réussite ponctuelle, *was able to* ou *managed to* : *He was able to escape* (pas *\*he could escape* pour un fait réussi).
+
 ##### Compléments d'analyse : locutions modales, could, should hypothétique
 
 Ces compléments servent à l'analyse d'un énoncé ; ils ne forment pas une partie de leçon. Pour rattacher ces formes à une partie : *had better, have to, ought to, need* à la partie 3 ; *would rather, be to, dare*, *could* et *should* hypothétique à la partie 2 ; *used to* à V-NF, partie 4 ; *be going to* à V-T, partie 4.
@@ -1101,7 +1111,7 @@ Certains verbes prennent un COD sans préposition en anglais, alors que le fran�
 
 À l'inverse : *listen to, wait for, look at*.
 
-##### 3. Verbes sans double complément (Repère CECRL : B1)
+##### 3. Verbes sans double complément (Repère CECRL : A2-B1)
 
 *give, tell, show, send, offer* acceptent verbe + COI + COD : *She gave me a book.*
 
@@ -1197,10 +1207,8 @@ Seuls les verbes **transitifs** se mettent au passif, et certains transitifs le 
 
 Be (au temps voulu) + participe passé (EN)
 
-- *The house was built in 1900.* (prétérit)
-- *The room is being cleaned.* (présent, Be + ing)
-- *The house has been sold.* (Have + EN)
-- *It must be done.* (modal)
+- *English is spoken here. / It is made of wood.* (présent)
+- *The house was built in 1900. / I was born in Lyon.* (prétérit)
 
 L'agent est introduit par *by* seulement s'il est utile.
 
@@ -1216,7 +1224,9 @@ Le COI peut devenir sujet : *They offered me a job → I was offered a job.* Mai
 
 Ou par *people / they / someone* : *People say he is rich.* *One* est rare et soutenu.
 
-##### 4. Constructions particulières (Repère CECRL : B2-C1)
+##### 4. Formes composées et constructions particulières (Repère CECRL : B1-C1)
+
+Formes composées : *The room is being cleaned* (Be + ing, B1) ; *The house has been sold* (Have + EN) ; *It must be done* (modal, B2) ; *He wants to be seen* (infinitif, B2). Passif en *get*, plus familier : *They got married. He got hurt.* (B1). Verbe à particule : la particule reste après le verbe (*The children were looked after*).
 
 - Actif à sens passif : *This book sells well.*
 - *need* + -ing : *The car needs washing / needs to be washed* (pas *\*needs to wash*).
@@ -1287,6 +1297,14 @@ But : *to* + BV, jamais *for to* : *I went to the library to work* (Spiers le no
 *begin, start* acceptent les deux formes, mais elles ne sont pas toujours équivalentes : avec un verbe d'état, on emploie *to* (*I began to want my breakfast*, plutôt que *? I began wanting*). *Start* marque un déclenchement voulu par le sujet (*I started walking to the hotel*).
 
 > **Termes anglais :** forme non conjuguée = *non-finite form* ; infinitif = *to-infinitive* ; forme en -ing = *-ing form, gerund* ; base verbale = *bare infinitive*.
+
+##### 5. Propositions non finies (Repère CECRL : B2-C1)
+
+- Forme composée, pour une action antérieure : *Having finished his homework, he went out.* (B2)
+- Participiale en tête de phrase : *Walking home, I saw an accident.* Le sujet implicite est celui de la principale : *\*Walking home, an accident happened* → *Walking home, I saw an accident.*
+- Au passif : *Built in 1900, the house needs repairs.*
+
+> **Termes anglais :** proposition participiale = *participle clause* ; participe « orphelin » = *dangling participle*.
 
 *Sources de la leçon : Munro ch. 14 et 15 ; Sitayeb, fiche 13 ; Swan PEU ; Spiers 1848, § 153.*
 
@@ -1590,6 +1608,8 @@ Les adjectifs de nationalité prennent une majuscule : *a French journal.*
 *\*They are reds cars* → *They are red cars.*
 
 Après *something, anything, nothing* : *something interesting, nothing unusual*.
+
+-ed ou -ing (A2) : -ed pour ce qu'on ressent, -ing pour ce qui le provoque. *I am bored. The film is boring.* (*\*I am boring* veut dire « je suis ennuyeux »).
 
 ##### 2. L'ordre de plusieurs adjectifs (Repère CECRL : B1)
 
@@ -1959,6 +1979,14 @@ Dans une subordonnée de temps qui parle de l'avenir, on emploie le présent (ou
 
 > **Termes anglais :** subordonnée conjonctive = *adverbial / subordinate clause* ; conjonction de subordination = *subordinating conjunction*.
 
+##### 5. La complétive (Repère CECRL : A2-B1)
+
+Après un verbe d'opinion ou de parole, la complétive est introduite par *that*, souvent omis : *I think (that) she's right. / He said (that) he was tired.*
+
+- Pas de virgule devant *that* : *\*I think, that he is right* (O-PONC).
+- Pas de *that* après *want* : *I want you to come*, jamais *\*I want that you come* (V-NF).
+- Quand *it* annonce la complétive (*It's true that…*), on note aussi S-SUJ 3.
+
 *Sources de la leçon : Munro ch. 13 et 16 ; Sitayeb, fiches 31 et 36 ; Gardelle ; Spiers 1848, § 139.*
 
 #### C-REL : Les propositions relatives
@@ -2170,7 +2198,7 @@ Même règle dans une question polie : *Can you tell me where the station is?*
 
 **Règle détaillée par niveau**
 
-##### 1. Les plus fréquents (Repère CECRL : A2-B1)
+##### 1. Les plus fréquents (Repère CECRL : A2-B2)
 
 | Mot anglais | Sens réel | Pour dire… |
 |---|---|---|
@@ -2180,6 +2208,9 @@ Même règle dans une question polie : *Can you tell me where the station is?*
 | sensible | raisonnable | sensible → *sensitive* |
 | attend | assister à | attendre → *wait for* |
 | college | enseignement supérieur | collège → *secondary school* |
+| gentle | doux | gentil → *kind, nice* |
+| trivial | insignifiant | trivial → *coarse, vulgar* |
+| editor | rédacteur en chef | éditeur → *publisher* |
 
 ##### 2. Faux amis partiels (Repère CECRL : B1-B2)
 

@@ -1,11 +1,11 @@
 {
   "titre": "Référentiel grammatical de l'application « Grammaire anglaise · Parcours »",
-  "version": "2026-12-14-2",
+  "version": "2026-12-14-3",
   "date_version": "2026-12-14",
-  "version_note": "Deuxième version du 14 décembre 2026 : niveaux CECRL élargis selon les décisions 5 et 6 de l'enseignant (14 décembre 2026) : étendues de V-T, V-PASS, V-NF (A1-C1) et de C-IND (A2-C1), Repères de 27 parties de leçon, pour que chaque cible de la banque d'exemples tombe dans le Repère de sa partie. Détail dans le journal des changements.",
+  "version_note": "Troisième version du 14 décembre 2026 : structure des leçons précisée (décision de l'enseignant du 14 décembre 2026) : parties 5 de V-MOD (locutions modales), V-NF (propositions non finies) et C-SUB (complétive), V-PASS 1 et 4 regroupées, bored / boring en N-ADJ 1, gentle, trivial, editor en L-FA 1. Détail dans le journal des changements.",
   "source_application": "https://dw-continental.github.io/Anglais-Autonomie/",
   "depot": "https://github.com/DW-Continental/Anglais-Autonomie",
-  "pages_au_commit": "97444ba 2026-12-14",
+  "pages_au_commit": "daa5330 2026-12-14",
   "url_markdown": "https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md",
   "url_json": "https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json",
   "objet": "Ce fichier rassemble en un seul endroit tout ce qui définit l'application « Grammaire anglaise · Parcours » sur le plan grammatical et pédagogique : le cadre théorique et les choix tranchés entre les ouvrages, la terminologie française et anglaise, les notations, le système des 34 marqueurs d'erreur répartis en 7 domaines, la convention d'annotation des copies, le rattachement aux niveaux du CECRL, les règles complètes de chaque marqueur et les formats des contenus. Il est autonome : on peut le fournir à une autre application, à un agent ou à une personne sans fournir l'application elle-même. Tout contenu produit pour enrichir l'application doit employer ces termes, ces codes et ces niveaux, et respecter ces positions.",
@@ -413,6 +413,11 @@
           "titre": "4. Modal + have + EN",
           "cecrl": "B2-C1",
           "contenu_markdown": "- Reproche : *He should have told me.* (il aurait dû)\n- Déduction sur le passé : *He must have forgotten.*\n- Possibilité passée : *She may / might have missed the bus.*\n- *You needn't have cooked* : tu l'as fait, mais ce n'était pas nécessaire.\n\n> **Deux visions :** Munro présente *can/could, will/would* comme des paires présent/prétérit ; Adamczewski et Gardelle refusent cette lecture : *Could you open the window?* ne parle pas du passé. L'anglais n'a ni futur ni conditionnel : *will* et *would* sont des modaux.\n\n> **Termes anglais :** modal = *modal verb* ; valeur radicale = *root / deontic* ; valeur épistémique = *epistemic*."
+        },
+        {
+          "titre": "5. Locutions modales et emplois particuliers",
+          "cecrl": "B1-B2",
+          "contenu_markdown": "Ces locutions complètent les modaux ; elles se conjuguent (sauf *had better*) et prennent *to*, sauf *would rather* et *had better*.\n\n- Habitude passée révolue : *I used to live in Paris.* (B1) ; avec un verbe d'action, aussi *would* : *Every summer we would go to the sea.* (B2). Pas de *would* avec un verbe d'état : *\\*I would live in Paris*.\n- Préférence : *I'd rather stay at home.* (+ BV, sans *to*).\n- Ce qui est attendu ou permis : *You're supposed to arrive at eight. / We aren't allowed to use phones.*\n- Ce qui est prévu ou ordonné, *be to* + BV (B2, écrit) : *The President is to visit Rome next week. / You are to stay here.*\n- Capacité passée : *He could swim when he was five* (capacité générale) ; pour une réussite ponctuelle, *was able to* ou *managed to* : *He was able to escape* (pas *\\*he could escape* pour un fait réussi)."
         }
       ],
       "sources_lecon": "Munro ch. 7 et 9 ; Adamczewski ch. 4 ; Gardelle ; Sitayeb, fiches 16 à 20 ; Grellet 3.4.",
@@ -443,7 +448,7 @@
         },
         {
           "titre": "3. Verbes sans double complément",
-          "cecrl": "B1",
+          "cecrl": "A2-B1",
           "contenu_markdown": "*give, tell, show, send, offer* acceptent verbe + COI + COD : *She gave me a book.*\n\n*explain, describe, suggest, say, introduce* le refusent : *\\*Can you explain me this rule?* → *Can you explain this rule to me?*\n\nAu passif : *\\*I was explained the rule* → *The rule was explained to me.*"
         },
         {
@@ -500,7 +505,7 @@
         {
           "titre": "1. La forme",
           "cecrl": "A1-A2",
-          "contenu_markdown": "Be (au temps voulu) + participe passé (EN)\n\n- *The house was built in 1900.* (prétérit)\n- *The room is being cleaned.* (présent, Be + ing)\n- *The house has been sold.* (Have + EN)\n- *It must be done.* (modal)\n\nL'agent est introduit par *by* seulement s'il est utile."
+          "contenu_markdown": "Be (au temps voulu) + participe passé (EN)\n\n- *English is spoken here. / It is made of wood.* (présent)\n- *The house was built in 1900. / I was born in Lyon.* (prétérit)\n\nL'agent est introduit par *by* seulement s'il est utile."
         },
         {
           "titre": "2. Quels verbes ?",
@@ -513,9 +518,9 @@
           "contenu_markdown": "« On » se rend très souvent par un passif : *On m'a volé mon vélo → My bike was stolen. On m'a dit… → I was told…*\n\nOu par *people / they / someone* : *People say he is rich.* *One* est rare et soutenu."
         },
         {
-          "titre": "4. Constructions particulières",
-          "cecrl": "B2-C1",
-          "contenu_markdown": "- Actif à sens passif : *This book sells well.*\n- *need* + -ing : *The car needs washing / needs to be washed* (pas *\\*needs to wash*).\n- Causatif : *I had my hair cut.* (je me suis fait couper)\n- *make* au passif prend *to* : *We were made to wait.*\n- *He is said to be rich. / It is believed that…*\n\n> **Termes anglais :** voix passive = *passive voice* ; complément d'agent = *agent, by-phrase* ; causatif = *causative*."
+          "titre": "4. Formes composées et constructions particulières",
+          "cecrl": "B1-C1",
+          "contenu_markdown": "Formes composées : *The room is being cleaned* (Be + ing, B1) ; *The house has been sold* (Have + EN) ; *It must be done* (modal, B2) ; *He wants to be seen* (infinitif, B2). Passif en *get*, plus familier : *They got married. He got hurt.* (B1). Verbe à particule : la particule reste après le verbe (*The children were looked after*).\n\n- Actif à sens passif : *This book sells well.*\n- *need* + -ing : *The car needs washing / needs to be washed* (pas *\\*needs to wash*).\n- Causatif : *I had my hair cut.* (je me suis fait couper)\n- *make* au passif prend *to* : *We were made to wait.*\n- *He is said to be rich. / It is believed that…*\n\n> **Termes anglais :** voix passive = *passive voice* ; complément d'agent = *agent, by-phrase* ; causatif = *causative*."
         }
       ],
       "sources_lecon": "Munro p. 69 ; Sitayeb, fiche 21 ; Adamczewski ch. 7 ; Grellet 4.3.",
@@ -549,6 +554,11 @@
           "titre": "4. Changement de sens",
           "cecrl": "B2-C1",
           "contenu_markdown": "| \\+ to + BV | \\+ -ing |\n|---|---|\n| *Remember to lock the door. (à faire)* | *I remember locking the door. (déjà fait)* |\n| *He stopped to smoke. (pour fumer)* | *He stopped smoking. (il a arrêté)* |\n| *Try to open it. (essayer, effort)* | *Try opening it. (essayer, test)* |\n\n*used to* + BV (habitude révolue) ≠ *be used to* + -ing (être habitué).\n\n*begin, start* acceptent les deux formes, mais elles ne sont pas toujours équivalentes : avec un verbe d'état, on emploie *to* (*I began to want my breakfast*, plutôt que *? I began wanting*). *Start* marque un déclenchement voulu par le sujet (*I started walking to the hotel*).\n\n> **Termes anglais :** forme non conjuguée = *non-finite form* ; infinitif = *to-infinitive* ; forme en -ing = *-ing form, gerund* ; base verbale = *bare infinitive*."
+        },
+        {
+          "titre": "5. Propositions non finies",
+          "cecrl": "B2-C1",
+          "contenu_markdown": "- Forme composée, pour une action antérieure : *Having finished his homework, he went out.* (B2)\n- Participiale en tête de phrase : *Walking home, I saw an accident.* Le sujet implicite est celui de la principale : *\\*Walking home, an accident happened* → *Walking home, I saw an accident.*\n- Au passif : *Built in 1900, the house needs repairs.*\n\n> **Termes anglais :** proposition participiale = *participle clause* ; participe « orphelin » = *dangling participle*."
         }
       ],
       "sources_lecon": "Munro ch. 14 et 15 ; Sitayeb, fiche 13 ; Swan PEU ; Spiers 1848, § 153.",
@@ -703,7 +713,7 @@
         {
           "titre": "1. Place et invariabilité",
           "cecrl": "A1-B1",
-          "contenu_markdown": "*a red car, two red cars* : devant le nom, sans -s.\n\n*\\*They are reds cars* → *They are red cars.*\n\nAprès *something, anything, nothing* : *something interesting, nothing unusual*."
+          "contenu_markdown": "*a red car, two red cars* : devant le nom, sans -s.\n\n*\\*They are reds cars* → *They are red cars.*\n\nAprès *something, anything, nothing* : *something interesting, nothing unusual*.\n\n-ed ou -ing (A2) : -ed pour ce qu'on ressent, -ing pour ce qui le provoque. *I am bored. The film is boring.* (*\\*I am boring* veut dire « je suis ennuyeux »)."
         },
         {
           "titre": "2. L'ordre de plusieurs adjectifs",
@@ -917,6 +927,11 @@
           "titre": "4. Even though / even if",
           "cecrl": "B2-C1",
           "contenu_markdown": "*Even though he is rich* : il l'est (fait réel). *Even if he is rich* : hypothèse.\n\n> **Termes anglais :** subordonnée conjonctive = *adverbial / subordinate clause* ; conjonction de subordination = *subordinating conjunction*."
+        },
+        {
+          "titre": "5. La complétive",
+          "cecrl": "A2-B1",
+          "contenu_markdown": "Après un verbe d'opinion ou de parole, la complétive est introduite par *that*, souvent omis : *I think (that) she's right. / He said (that) he was tired.*\n\n- Pas de virgule devant *that* : *\\*I think, that he is right* (O-PONC).\n- Pas de *that* après *want* : *I want you to come*, jamais *\\*I want that you come* (V-NF).\n- Quand *it* annonce la complétive (*It's true that…*), on note aussi S-SUJ 3."
         }
       ],
       "sources_lecon": "Munro ch. 13 et 16 ; Sitayeb, fiches 31 et 36 ; Gardelle ; Spiers 1848, § 139.",
@@ -1032,8 +1047,8 @@
       "regle_par_niveau": [
         {
           "titre": "1. Les plus fréquents",
-          "cecrl": "A2-B1",
-          "contenu_markdown": "| Mot anglais | Sens réel | Pour dire… |\n|---|---|---|\n| actually | en fait | actuellement → *currently, at the moment* |\n| eventually | finalement | éventuellement → *possibly* |\n| library | bibliothèque | librairie → *bookshop* |\n| sensible | raisonnable | sensible → *sensitive* |\n| attend | assister à | attendre → *wait for* |\n| college | enseignement supérieur | collège → *secondary school* |"
+          "cecrl": "A2-B2",
+          "contenu_markdown": "| Mot anglais | Sens réel | Pour dire… |\n|---|---|---|\n| actually | en fait | actuellement → *currently, at the moment* |\n| eventually | finalement | éventuellement → *possibly* |\n| library | bibliothèque | librairie → *bookshop* |\n| sensible | raisonnable | sensible → *sensitive* |\n| attend | assister à | attendre → *wait for* |\n| college | enseignement supérieur | collège → *secondary school* |\n| gentle | doux | gentil → *kind, nice* |\n| trivial | insignifiant | trivial → *coarse, vulgar* |\n| editor | rédacteur en chef | éditeur → *publisher* |"
         },
         {
           "titre": "2. Faux amis partiels",
