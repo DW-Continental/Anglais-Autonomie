@@ -231,3 +231,27 @@ footer .sources summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .schema li+li::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}
 .cta{width:100%;justify-content:center}
 }
+/* Accueil sur téléphone : textes plus compacts, pour voir les deux entrées plus vite */
+@media (max-width:600px){
+body.accueil{font-size:15px;line-height:1.5}
+.accueil header{padding-top:18px}
+.accueil h1{font-size:25px;line-height:1.15;margin-bottom:4px}
+.accueil header p{font-size:14px}
+.accueil h2{font-size:20px}
+.accueil h3,.accueil #leconsList h3.dom{font-size:17px}
+.accueil .entrees{gap:12px;margin:14px 0}
+.accueil .entree,.accueil section.s{padding:16px}
+.accueil section.s{margin:14px 0}
+.accueil .entree-q{font-size:11px}
+.accueil .cta{font-size:16px;min-height:46px;padding:8px 18px}
+.accueil .cta-meta,.accueil .note,.accueil .pv-note{font-size:13px}
+.accueil #cherche{font-size:16px;min-height:44px}
+.accueil .card{padding:12px 14px}
+.accueil .card.etape{padding:12px 14px 12px 52px}
+.accueil .card .etape-n{top:12px;left:14px}
+.accueil .card b{font-size:16px}
+.accueil .card span{font-size:13px}
+.accueil .schema-c{font-size:14px}
+.accueil .tuiles b{font-size:22px}
+.accueil .puce{min-height:32px;font-size:13px}
+}
