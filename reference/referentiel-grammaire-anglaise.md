@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-14-4, construite à partir de l'application (dernière modification des pages : e868255 2026-12-14). Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et Q-matrix des questions du test, doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements.  
+Version 2026-12-14-4, construite à partir de l'application (dernière modification des pages : fb4b1cf 2026-12-14). Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et Q-matrix des questions du test (fréquences tirées de Dagneaux et al. 1998 et de Bestgen et al. 2012), doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
@@ -2673,9 +2673,10 @@ Ces ouvrages sont cités dans les leçons et les fiches de marqueurs. Ils n'éta
 
 Études sur corpus d'apprenants (pour l'essentiel le Centre for English Corpus Linguistics de l'UCLouvain). Elles fournissent les erreurs attestées, les fréquences et les priorités des marqueurs.
 
-- DAGNEAUX, Estelle, DENNESS, Sharon, et GRANGER, Sylviane. « Computer-aided error analysis ». *System*, vol. 26, n° 2, 1998, p. 163-174. DOI 10.1016/S0346-251X(98)00001-3. Taxinomie d'erreurs de Louvain (codes GVN, GVAUX, GVNF, GVT) ; part des erreurs verbales chez les francophones ; can, auxiliaire le plus fautif (V-S, V-AUX, V-MOD, V-GV, V-PASS).
+- BESTGEN, Yves, GRANGER, Sylviane, et THEWISSEN, Jennifer. « Error patterns and automatic L1 identification ». In JARVIS, Scott, et CROSSLEY, Scott A. (dir.), *Approaching Language Transfer through Text Classification*. Bristol : Multilingual Matters, 2012, p. 127-153. DOI 10.21832/9781847696991-006. Fréquence des types d'erreurs pour 100 mots chez les francophones de l'ICLE (lexique, locutions, articles, orthographe, nombre du nom, connecteurs, ponctuation) : appui des poids de fréquence (organisation pondérée).
+- DAGNEAUX, Estelle, DENNESS, Sharon, et GRANGER, Sylviane. « Computer-aided error analysis ». *System*, vol. 26, n° 2, 1998, p. 163-174. DOI 10.1016/S0346-251X(98)00001-3. Taxinomie d'erreurs de Louvain (codes GVN, GVAUX, GVNF, GVT) ; part des erreurs verbales chez les francophones ; can, auxiliaire le plus fautif (V-S, V-AUX, V-MOD, V-GV, V-PASS). Tableau 1 (effectifs par catégorie, 6 551 erreurs d'intermédiaires) : appui principal des poids de fréquence (organisation pondérée).
 - DUPONT, Maïté, et GRANGER, Sylviane. « Connector placement in EFL learner writing: Focus on *however* ». Version en ligne, UCLouvain, non datée. Publié ensuite sous le titre « A multi-corpus approach to the placement of *however*: Nativeness vs expertise ». *ITL – International Journal of Applied Linguistics*, vol. 176, n° 2, 2025. Place de however dans la phrase, 24 populations d'apprenants de l'ICLE (T-LIEN).
-- GARNIER, Marie. Thèse de doctorat sur la détection et la correction automatiques des erreurs d'anglais des francophones. Toulouse, 2014, sous la direction de Dennis Philps et Patrick Saint-Dizier. HAL : tel-01257640. Titre exact à compléter (page HAL inaccessible) ; thèse non consultée. Signalée pour les erreurs sur les noms composés N + N (N-GEN).
+- GARNIER, Marie. *Utilisation de méthodes linguistiques pour la détection et la correction automatisées d'erreurs produites par des francophones écrivant en anglais*. Thèse de doctorat, Université Toulouse le Mirail - Toulouse II, soutenue le 19 septembre 2014, sous la direction de Dennis Philps et Patrick Saint-Dizier. HAL : tel-01257640. Place des adverbes (dont *also*) et noms composés N + N, parmi les six erreurs les plus relevées dans son corpus (S-ORD, N-GEN).
 - GILQUIN, Gaëtanelle. « To err is not all. What corpus and elicitation can reveal about the use of collocations by learners ». *Zeitschrift für Anglistik und Amerikanistik*, vol. 55, n° 3, 2007, p. 273-291. Collocations en make et do chez les francophones (ICLE-FR et LOCNESS) : make sous-employé, make a step, take a decision (L-MOT, L-CALQ).
 - GILQUIN, Gaëtanelle. « Lexical infelicity in English causative constructions. Comparing native and learner collostructions ». Manuscrit non daté (brouillon), en ligne sur le site du CECL, UCLouvain. Constructions causatives (make + verbe) jugées non natives plutôt que fautives (L-MOT).
 - GILQUIN, Gaëtanelle. « The use of phrasal verbs by French-speaking EFL learners. A constructional and collostructional corpus-based approach ». *Corpus Linguistics and Linguistic Theory*, vol. 11, n° 1, 2015, p. 51-88. DOI 10.1515/cllt-2014-0005. Signalé pour les verbes à particule ; article non consulté.
@@ -2736,7 +2737,7 @@ Cette grammaire du XIXe siècle sert de point de comparaison. Elle a moins de po
 
 ## 11. Organisation pondérée : poids, prérequis, test diagnostic
 
-Statut : proposition à valider par l'enseignant (version 2026-12-14). Source : `shared/ponderation.js`. Ces données rendent explicites des décisions didactiques ; l'application s'en sert pour classer les leçons conseillées, signaler les prérequis et mesurer le test diagnostic. Aucune ne verrouille un contenu.
+Statut : fréquences tirées des études sur corpus ; gravité et prérequis proposés, à valider par l'enseignant (version 2026-12-14). Source : `shared/ponderation.js`. Ces données rendent explicites des décisions didactiques ; l'application s'en sert pour classer les leçons conseillées, signaler les prérequis et mesurer le test diagnostic. Aucune ne verrouille un contenu.
 
 ### 11.1 Poids des marqueurs et priorité
 
@@ -2748,44 +2749,44 @@ Statut : proposition à valider par l'enseignant (version 2026-12-14). Source : 
 - Prérequis : un marqueur dont un prérequis fort a un besoin d'au moins 0,5 passe après ce prérequis, qui reçoit au moins la même priorité.
 - Seuls les marqueurs ouverts (niveau atteint + 1 palier) sont recommandés.
 
-Fréquence : Ordres de grandeur d'après l'analyse d'erreurs assistée par ordinateur des apprenants francophones (Dagneaux, Denness et Granger 1998 ; Thewissen 2013 ; Garnier 2014 pour la place des adverbes et les noms composés). À confirmer par les copies des élèves (fréquence rapportée au nombre d'occasions quand c'est possible). Gravité : Choix didactique : gêne pour la compréhension du lecteur.
+Fréquence : Valeurs relatives tirées des effectifs publiés pour les apprenants francophones : Dagneaux, Denness et Granger 1998 (tableau 1, 6 551 erreurs d'étudiants intermédiaires) et Bestgen, Granger et Thewissen 2012 (ICLE-FR, fréquences pour 100 mots). Lexique simple = 1 ; ces corpus sont universitaires et argumentatifs : les erreurs de base y sont sous-représentées. Sans chiffre publié, la valeur reste un choix didactique (voir « appui »). À remplacer peu à peu par les copies des élèves. Gravité : Choix didactique : gêne pour la compréhension du lecteur.
 
-| Code | Fréquence (littérature) | Gravité |
-|---|---|---|
-| V-S | 0,7 | 0,3 |
-| V-ED | 0,5 | 0,4 |
-| V-T | 0,8 | 0,8 |
-| V-ASP | 0,6 | 0,6 |
-| V-MOD | 0,5 | 0,7 |
-| V-GV | 0,6 | 0,5 |
-| V-AUX | 0,5 | 0,5 |
-| V-PASS | 0,3 | 0,6 |
-| V-NF | 0,5 | 0,5 |
-| V-PART | 0,4 | 0,6 |
-| N-DET | 0,9 | 0,4 |
-| N-NB | 0,7 | 0,4 |
-| N-GEN | 0,5 | 0,5 |
-| N-ADJ | 0,5 | 0,3 |
-| N-PRO | 0,5 | 0,6 |
-| N-QT | 0,4 | 0,4 |
-| S-ORD | 0,7 | 0,6 |
-| S-SUJ | 0,4 | 0,5 |
-| S-PREP | 0,8 | 0,5 |
-| C-SUB | 0,3 | 0,5 |
-| C-REL | 0,4 | 0,6 |
-| C-COND | 0,4 | 0,7 |
-| C-IND | 0,3 | 0,5 |
-| L-FA | 0,6 | 0,8 |
-| L-CALQ | 0,7 | 0,7 |
-| L-MOT | 0,9 | 0,7 |
-| L-REG | 0,4 | 0,4 |
-| O-ORTH | 0,7 | 0,3 |
-| O-HOM | 0,4 | 0,4 |
-| O-MAJ | 0,5 | 0,1 |
-| O-PONC | 0,5 | 0,3 |
-| T-LIEN | 0,5 | 0,6 |
-| T-REF | 0,3 | 0,7 |
-| T-REP | 0,4 | 0,2 |
+| Code | Fréquence | Gravité | Appui de la fréquence |
+|---|---|---|---|
+| V-S | 0,6 | 0,3 | accord (GVN), partie des 534 erreurs verbales ; corpus universitaire : erreur de base sous-représentée, valeur relevée pour le lycée |
+| V-ED | 0,4 | 0,4 | morphologie verbale (GVM), petite part des 534 erreurs verbales ; corpus universitaire : erreur de base sous-représentée, valeur relevée pour le lycée |
+| V-T | 0,6 | 0,8 | temps (GVT) : 2e catégorie verbale chez les intermédiaires, 1re chez les avancés, progrès de 35 % seulement (Dagneaux et al. 1998 ; Granger 1999) |
+| V-ASP | 0,4 | 0,6 | aspect, compté avec les temps (GVT) dans la taxinomie de Louvain ; Littré 2014 |
+| V-MOD | 0,5 | 0,7 | auxiliaires (GVAUX) : 41 % des erreurs verbales des intermédiaires, can est l'auxiliaire le plus fautif (Dagneaux et al. 1998) |
+| V-GV | 0,4 | 0,5 | complémentation (XVCO, XNCO…) : 120 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) |
+| V-AUX | 0,4 | 0,5 | auxiliaires (GVAUX), partagés avec V-MOD (Dagneaux et al. 1998) |
+| V-PASS | 0,3 | 0,6 | voix (GVV) : rare dans les erreurs verbales (Dagneaux et al. 1998) |
+| V-NF | 0,4 | 0,5 | forme finie ou non finie (GVNF), partie des erreurs verbales (Dagneaux et al. 1998) |
+| V-PART | 0,4 | 0,6 | pas de chiffre ; verbes à particule sous-employés par les francophones (Gilquin 2015) |
+| N-DET | 0,9 | 0,4 | articles (GA) : 581 erreurs sur 6 551, environ un quart des erreurs de grammaire (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,50 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| N-NB | 0,6 | 0,4 | noms (GN) 250 + dénombrable / indénombrable (XNUC) 83, progrès de 16 % seulement (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; nombre du nom (GNN) 0,23 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| N-GEN | 0,4 | 0,5 | pas de chiffre propre (cas du nom, GNC) ; noms composés N + N parmi les six erreurs les plus relevées (Garnier 2014) |
+| N-ADJ | 0,3 | 0,3 | adjectifs (GADJ) : 34 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; ordre des adjectifs (GADJO) très rare chez les francophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| N-PRO | 0,8 | 0,6 | pronoms (GP) : 477 erreurs, environ un quart des erreurs de grammaire, progrès de 41 % (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) |
+| N-QT | 0,3 | 0,4 | pas de chiffre propre ; une partie des erreurs de déterminant et de dénombrable |
+| S-ORD | 0,5 | 0,6 | ordre des mots (WO) : 126 erreurs (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; place des adverbes parmi les six erreurs les plus relevées (Garnier 2014) |
+| S-SUJ | 0,3 | 0,5 | mot manquant (WM) : 115 erreurs, toutes causes confondues (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) |
+| S-PREP | 0,7 | 0,5 | prépositions dépendantes (XPR) : 198 erreurs, progrès de 39 % seulement (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; s'y ajoutent les prépositions des locutions (Thewissen 2008) |
+| C-SUB | 0,2 | 0,5 | conjonctions de subordination (LCS) : 0,06 pour 100 mots, moins que chez les germanophones et les hispanophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| C-REL | 0,3 | 0,6 | pas de chiffre propre (pronoms relatifs comptés avec les pronoms) |
+| C-COND | 0,3 | 0,7 | pas de chiffre propre (compté avec les temps et les auxiliaires) |
+| C-IND | 0,3 | 0,5 | pas de chiffre propre (compté avec les temps) |
+| L-FA | 0,6 | 0,8 | part des erreurs de lexique simple (LS), la catégorie la plus fréquente (Dagneaux et al. 1998 ; Granger et Swallow 1988) |
+| L-CALQ | 0,7 | 0,7 | locutions (LP) : 467 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,64 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| L-MOT | 1,0 | 0,7 | lexique simple (LS) : 1 048 erreurs sur 6 551, la catégorie la plus fréquente (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 1,80 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| L-REG | 0,7 | 0,4 | registre (R) : 801 erreurs sur 6 551, 2e catégorie (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; essais universitaires argumentatifs, à rapporter au type de copie |
+| O-ORTH | 0,9 | 0,3 | orthographe (FS) : 577 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,62 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| O-HOM | 0,4 | 0,4 | comptées avec l'orthographe (FS) dans la taxinomie de Louvain |
+| O-MAJ | 0,5 | 0,1 | pas de chiffre ; majuscules des jours, mois et nationalités, transfert du français |
+| O-PONC | 0,6 | 0,3 | ponctuation à la place d'une coordination ou l'inverse (QL) : 0,16 pour 100 mots, trait propre aux francophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| T-LIEN | 0,8 | 0,6 | connecteurs (LC) : 528 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; indeed surutilisé, however, yet, therefore manquants (Granger et Tyson 1996) |
+| T-REF | 0,4 | 0,7 | référence pronominale peu claire (GPU) : 0,10 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots)) |
+| T-REP | 0,3 | 0,2 | style (S) : 325 erreurs, catégorie plus large que la répétition (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) |
 
 ### 11.2 Prérequis entre marqueurs
 

@@ -2,10 +2,10 @@
   "titre": "Référentiel grammatical de l'application « Grammaire anglaise · Parcours »",
   "version": "2026-12-14-4",
   "date_version": "2026-12-14",
-  "version_note": "Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et Q-matrix des questions du test, doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements.",
+  "version_note": "Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et Q-matrix des questions du test (fréquences tirées de Dagneaux et al. 1998 et de Bestgen et al. 2012), doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements.",
   "source_application": "https://dw-continental.github.io/Anglais-Autonomie/",
   "depot": "https://github.com/DW-Continental/Anglais-Autonomie",
-  "pages_au_commit": "e868255 2026-12-14",
+  "pages_au_commit": "fb4b1cf 2026-12-14",
   "url_markdown": "https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md",
   "url_json": "https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json",
   "objet": "Ce fichier rassemble en un seul endroit tout ce qui définit l'application « Grammaire anglaise · Parcours » sur le plan grammatical et pédagogique : le cadre théorique et les choix tranchés entre les ouvrages, la terminologie française et anglaise, les notations, le système des 34 marqueurs d'erreur répartis en 7 domaines, la convention d'annotation des copies, le rattachement aux niveaux du CECRL, les règles complètes de chaque marqueur, les formats des contenus et l'organisation pondérée (poids, prérequis, mesure du test). Il est autonome : on peut le fournir à une autre application, à un agent ou à une personne sans fournir l'application elle-même. Tout contenu produit pour enrichir l'application doit employer ces termes, ces codes et ces niveaux, et respecter ces positions.",
@@ -2000,9 +2000,9 @@
       "anglais": "vocative, appositive"
     }
   ],
-  "bibliographie_markdown": "### Grammaires et ouvrages de linguistique anglaise\n\n- ADAMCZEWSKI, Henri, et DELMAS, Claude. *Grammaire linguistique de l'anglais*. 5e édition. Paris : Armand Colin, 1998 (1re édition 1982). ISBN 2-200-01994-7. Grammaire énonciative : opérations, phases 1 et 2, Be + ing, Have + EN, modaux, DO, passif, to et -ing. Notation BV, EN, ED.\n- GARDELLE, Laure, et LACASSAIN-LAGOIN, Christelle. *Analyse linguistique de l'anglais : méthodologie et pratique*. Préface de Paul Larreya. Rennes : Presses universitaires de Rennes, coll. « Didact Anglais », 2012. ISBN 978-2-7535-2096-7. Terminologie (tête, déterminant), détermination du nom (Ø, a, the, one), quantifieurs (some, any, every, each), refus des étiquettes « conditionnel » et « futur ».\n- GRELLET, Françoise. *The Mirrored Image : initiation au thème anglais*. Paris : Hachette Éducation, 1992. ISBN 2-01-019021-1. Contrastes français-anglais : articles, génitif et noms composés, voix passive, prépositions, majuscules, calques.\n- GRELLET, Françoise. *« The Word against the Word » : initiation à la version anglaise*. Paris : Hachette, 1985. (ISBN non indiqué sur l'exemplaire numérisé.) Consulté pour les faux amis et le lexique.\n- MEYER, Charles F. *Introducing English Linguistics*. Cambridge : Cambridge University Press, coll. « Cambridge Introductions to Language and Linguistics », 2009. ISBN 978-0-521-83350-9 (relié), 978-0-521-54122-0 (broché). Forme et fonction, classes de mots, syntagmes et noyau, fonctions dans la proposition (subject, predicator, object, complement, adverbial), comparatifs.\n- MUNRO, Murray J. *Workbook for Linguistics 200 (Spring 2009) : Introduction to English Grammatical Description*. Support de cours, © 2008 Murray J. Munro. Burnaby (Canada) : Simon Fraser University, Department of Linguistics. Vocabulaire de référence de l'application : classes de mots et tests de position, main verb constituent, temps, aspect et voix, modaux, noun phrase, fonctions (Subj, DO, IO, PN, OC), types de verbes, types de propositions, erreurs fréquentes.\n- SITAYEB, Stéphane. *No more mistakes! Grammaire et traduction en anglais*. Paris : Ellipses, 2022. ISBN 978-2-340-06768-4 (version papier ; version numérique consultée). Erreurs fréquentes des francophones : présent, Be + ing, expression du futur, modaux, passif, comparatifs, some/any, subordonnées ; plusieurs points discutés dans « Divergences entre les ouvrages ».\n- SWAN, Michael. *Practical English Usage*. 4e édition, *International Edition*. Oxford : Oxford University Press, 2016. ISBN 978-0-19-420246-6. Abrégé PEU dans l'application ; les entrées sont numérotées de 1 à 635. Ouvrage le plus cité (plus de cent renvois) : entrées d'usage (say and tell, explain, suggest, since/for/ago, will/shall, used to, can/could, must/have to, irregular verbs, prononciation de -ed et -s, relatives, if, discours indirect, singular they). Renvois contrôlés sur l'exemplaire.\n\n### Grammaires de référence citées par chapitre ou par entrée\n\nCes ouvrages sont cités dans les leçons et les fiches de marqueurs. Ils n'étaient pas dans le corpus fourni et n'ont pas pu être consultés en ligne : les renvois (chapitre, entrée) ont été faits d'après leur contenu connu. À contrôler sur l'exemplaire papier.\n\n- BIBER, Douglas, JOHANSSON, Stig, LEECH, Geoffrey, CONRAD, Susan, et FINEGAN, Edward. *Longman Grammar of Spoken and Written English*. Harlow : Pearson Education (Longman), 1999. Accord sujet-verbe (ch. 3), there is + pluriel à l'oral, sujet it/there (ch. 5), connecteurs adverbiaux (ch. 10).\n- HALLIDAY, M. A. K., et HASAN, Ruqaiya. *Cohesion in English*. Londres : Longman, 1976. Référence (reprise par it, he, she, they), substitution et ellipse (so, not), classement des connecteurs (T-REF, T-REP, T-LIEN).\n- HUDDLESTON, Rodney, et PULLUM, Geoffrey K. *The Cambridge Grammar of the English Language*. Cambridge : Cambridge University Press, 2002. Auxiliaires et subjonctif (ch. 3), compléments ditransitifs (ch. 4), accord (ch. 5), relatives (ch. 12), verbes de perception (ch. 14).\n- LARREYA, Paul, et RIVIÈRE, Claude. *Grammaire explicative de l'anglais*. Montreuil : Pearson. Dernière édition : 5e édition revue, 2019, avec Ruth Huart et Emmanuelle Mathiot, ISBN 978-2-326-00225-8. (Édition utilisée non précisée.) Present perfect et équivalents de « depuis », modaux (pouvoir, devoir), modal + have + EN.\n- QUIRK, Randolph, GREENBAUM, Sidney, LEECH, Geoffrey, et SVARTVIK, Jan. *A Comprehensive Grammar of the English Language*. Londres : Longman, 1985. Verbes irréguliers (ch. 3), modaux et verbes d'état (ch. 4), ordre des adverbes (ch. 8), accord (ch. 10, « concord »), complémentation du verbe (ch. 16).\n- VAN ROEY, Jacques, GRANGER, Sylviane, et SWALLOW, Helen. *Dictionnaire des faux amis français-anglais*. Paris et Gembloux : Duculot, 1988. Mentionné d'après Keogh (2012) comme dictionnaire de référence des faux amis (L-FA).\n\n### Recherche sur les erreurs des francophones\n\nÉtudes sur corpus d'apprenants (pour l'essentiel le Centre for English Corpus Linguistics de l'UCLouvain). Elles fournissent les erreurs attestées, les fréquences et les priorités des marqueurs.\n\n- DAGNEAUX, Estelle, DENNESS, Sharon, et GRANGER, Sylviane. « Computer-aided error analysis ». *System*, vol. 26, n° 2, 1998, p. 163-174. DOI 10.1016/S0346-251X(98)00001-3. Taxinomie d'erreurs de Louvain (codes GVN, GVAUX, GVNF, GVT) ; part des erreurs verbales chez les francophones ; can, auxiliaire le plus fautif (V-S, V-AUX, V-MOD, V-GV, V-PASS).\n- DUPONT, Maïté, et GRANGER, Sylviane. « Connector placement in EFL learner writing: Focus on *however* ». Version en ligne, UCLouvain, non datée. Publié ensuite sous le titre « A multi-corpus approach to the placement of *however*: Nativeness vs expertise ». *ITL – International Journal of Applied Linguistics*, vol. 176, n° 2, 2025. Place de however dans la phrase, 24 populations d'apprenants de l'ICLE (T-LIEN).\n- GARNIER, Marie. Thèse de doctorat sur la détection et la correction automatiques des erreurs d'anglais des francophones. Toulouse, 2014, sous la direction de Dennis Philps et Patrick Saint-Dizier. HAL : tel-01257640. Titre exact à compléter (page HAL inaccessible) ; thèse non consultée. Signalée pour les erreurs sur les noms composés N + N (N-GEN).\n- GILQUIN, Gaëtanelle. « To err is not all. What corpus and elicitation can reveal about the use of collocations by learners ». *Zeitschrift für Anglistik und Amerikanistik*, vol. 55, n° 3, 2007, p. 273-291. Collocations en make et do chez les francophones (ICLE-FR et LOCNESS) : make sous-employé, make a step, take a decision (L-MOT, L-CALQ).\n- GILQUIN, Gaëtanelle. « Lexical infelicity in English causative constructions. Comparing native and learner collostructions ». Manuscrit non daté (brouillon), en ligne sur le site du CECL, UCLouvain. Constructions causatives (make + verbe) jugées non natives plutôt que fautives (L-MOT).\n- GILQUIN, Gaëtanelle. « The use of phrasal verbs by French-speaking EFL learners. A constructional and collostructional corpus-based approach ». *Corpus Linguistics and Linguistic Theory*, vol. 11, n° 1, 2015, p. 51-88. DOI 10.1515/cllt-2014-0005. Signalé pour les verbes à particule ; article non consulté.\n- GILQUIN, Gaëtanelle, et PAQUOT, Magali. « Too chatty: Learner academic writing and register variation ». *English Text Construction*, vol. 1, n° 1, 2008, p. 41-61. DOI 10.1075/etc.1.1.05gil. Traits de l'oral dans les écrits académiques d'apprenants, transfert de la langue maternelle (L-REG).\n- GRANGER, Sylviane. « Use of tenses by advanced EFL learners: evidence from an error-tagged computer corpus ». In HASSELGÅRD, Hilde, et OKSEFJELL, Signe (dir.), *Out of Corpora: Studies in Honour of Stig Johansson*. Amsterdam et Atlanta : Rodopi, 1999, p. 191-202. Source la plus citée sur les temps : répartition des erreurs de temps, present perfect et prétérit, past perfect en trop, continuité des temps dans le texte (V-T, V-ASP, V-ED).\n- GRANGER, Sylviane, et SWALLOW, Helen. « False friends: a kaleidoscope of translation difficulties ». *Le Langage et l'Homme*, vol. 23, n° 2, 1988, p. 107-120. Classement des faux amis, doublets de registre (obtain/get), conseil de ne pas présenter le mot transparent comme traduction de base (L-FA, L-REG).\n- GRANGER, Sylviane, et TYSON, Stephanie. « Connector usage in the English essay writing of native and non-native EFL speakers of English ». *World Englishes*, vol. 15, n° 1, 1996, p. 17-27. Indeed surutilisé, manque de however, yet, therefore, thus chez les francophones (T-LIEN).\n- KEOGH, Deborah. « Awareness of cross-lexical differences among advanced second-language learners of French ». *Synergies Royaume-Uni et Irlande*, n° 5, 2012, p. 219-228. Paires actuel/actual, anniversaire/anniversary ; classement de Ringbom (2001) des transferts lexicaux (L-FA, L-CALQ). Les apprenants étudiés sont anglophones et apprennent le français.\n- LITTRÉ, Damien. *A cognitive, longitudinal study of the use of the English present progressive by intermediate and advanced French-speaking learners*. Thèse de doctorat en langues et lettres, Université catholique de Louvain, 2014, sous la direction de Fanny Meunier. Valeurs non temporelles de Be + ing chez les francophones (corpus LONGDALE) ; cite De Wit et Brisard (2013) et Bardovi-Harlig (V-ASP).\n- THEWISSEN, Jennifer. « The phraseological errors of French-, German- and Spanish-speaking EFL learners: evidence from an error-tagged learner corpus ». Communication au 8e colloque *Teaching and Language Corpora* (TaLC 8), Lisbonne, 2008. Texte en ligne sur le site du CECL, UCLouvain. Erreurs phraséologiques dans l'ICLE français : prépositions dépendantes, collocations, omission de a dans les locutions figées (S-PREP, L-MOT).\n- ZUFFEREY, Sandrine, et DEGAND, Liesbeth. « Mastering connectives in a second language ». Ch. 9 de *Connectives and Discourse Relations*. Cambridge : Cambridge University Press, 2024, p. 188-208. DOI 10.1017/9781108966573.009. Synthèse des travaux de Granger et Tyson : registre et place des connecteurs (T-LIEN). Cité dans l'application sous la forme « Cambridge ch. 9 ».\n\n#### Corpus d'apprenants mentionnés\n\n- GRANGER, Sylviane, DUPONT, Maïté, MEUNIER, Fanny, NAETS, Hubert, et PAQUOT, Magali. *The International Corpus of Learner English. Version 3* (ICLE). Louvain-la-Neuve : Presses universitaires de Louvain, 2020. Le sous-corpus français est noté ICLE-FR.\n- *LOCNESS (Louvain Corpus of Native English Essays)* et *LONGDALE (Longitudinal Database of Learner English)*. Centre for English Corpus Linguistics, UCLouvain.\n- *Cambridge Learner Corpus*. Cambridge University Press & Assessment. Utilisé à travers l'English Grammar Profile.\n\n### Autres ouvrages du corpus\n\nCes documents faisaient partie du corpus fourni. Ils n'ont pas servi directement aux règles de grammaire, qui portent sur l'écrit, mais restent des références utiles.\n\n- DAWSON, Hope C., HERNANDEZ, Antonio, et SHAIN, Cory (dir.), Department of Linguistics, The Ohio State University. *Language Files : Materials for an Introduction to Language and Linguistics*. 13e édition. Columbus : The Ohio State University Press, 2022. ISBN 978-0-8142-8218-2 (version numérique).\n- DE LACY, Paul (dir.). *The Cambridge Handbook of Phonology*. Cambridge : Cambridge University Press, 2007. ISBN 978-0-511-27786-3 (version numérique).\n- MIGNOT, Élise, et AQUIEN, Pascal. *Linguistique anglaise*. Paris : Armand Colin, 2016. ISBN 978-2-200-61227-6 (papier), 978-2-200-61556-7 (version numérique).\n- ROACH, Peter. *English Phonetics and Phonology : A Practical Course*. 4e édition. Cambridge : Cambridge University Press, 2009 (1re édition 1983). (Les ISBN de l'exemplaire numérisé sont illisibles.)\n- WIDDOWSON, H. G. *Linguistics*. Oxford : Oxford University Press, coll. « Oxford Introductions to Language Study », 1996.\n- *Agrégation : French-to-English Translation Course*, 2023-2024. Document de cours (auteur non indiqué).\n\n### Ressources en ligne\n\nPages consultées en 2026 pour vérifier un usage, un niveau ou une liste d'erreurs fréquentes.\n\n- BRITISH COUNCIL. *LearnEnglish*, fiches de grammaire : « Capital letters and apostrophes » ; « Verbs followed by -ing or infinitive » (A1-A2) ; « Present perfect simple and continuous » (B1-B2). learnenglish.britishcouncil.org.\n- CAMBRIDGE ENGLISH. *English Grammar Profile* (EGP), présentation « Grammar Spotlight ». Cambridge University Press & Assessment. Niveau CECRL d'apparition de certaines structures (passif, expression du futur). Base complète (1 239 points, tirés du Cambridge Learner Corpus) consultée le 13 décembre 2026 dans sa copie publiée sur GitHub (ninja33/EGP), le site englishprofile.org ne servant plus la base en ligne : source des niveaux des règles d'analyse (section 5). Présentation : englishprofile.org/?menu=english-grammar-profile.\n- CAMBRIDGE UNIVERSITY PRESS. « Common English errors when a learner's first language is French ». Fiches *in Use*, 2020. Orthographe (wich, compagny, tomorow), confusions lexicales (travel/trip, job/work).\n- CAMBRIDGE NETWORK. « Research highlights the most misspelled words globally by people learning English », 20 mai 2013 (données du Cambridge English Corpus). Cité « Cambridge English 2013 ».\n- CAMBRIDGE ENGLISH. Liste de fautes fréquentes d'apprenants néerlandophones (document PDF « common mistakes »). Utilisée avec réserve : elle ne concerne pas les francophones.\n- CAMBRIDGE ENGLISH. « Patterns after verbs » (PDF). Cité d'après son titre seul, document non ouvert.\n- OFFICE QUÉBÉCOIS DE LA LANGUE FRANÇAISE. *Banque de dépannage linguistique*, « Espacement avant et après les signes de ponctuation et les symboles ».\n- OXFORD LEARNER'S DICTIONARIES, entrée « lend ». Oxford University Press.\n- SCRIBENDI. « Is French Your First Language? Avoid These 5 Common English Errors ». scribendi.com, non daté.\n- UNIVERSITY OF TORONTO, University College Writing Centre. « Comma splices ».\n- UNIVERSITY OF YORK. *Academic language*, guide « Formal ». subjectguides.york.ac.uk.\n- WIKTIONNAIRE. « Annexe:Faux-amis anglais-français ». Licence CC BY-SA 4.0.\n\n### Grammaire historique\n\nCette grammaire du XIXe siècle sert de point de comparaison. Elle a moins de poids que les ouvrages universitaires récents : là où elle s'écarte de l'usage moderne, l'outil suit les grammaires actuelles et signale l'écart.\n\n- SPIERS, Alexander. *Grammaire raisonnée de la langue anglaise et cours de thèmes*. 9e édition. Paris : Baudry, Librairie européenne, 1848. Vérifications croisées : article, génitif, comparatifs, relatifs, présent et prétérit, négation et interrogation. Écarts avec l'usage moderne (shall/will, « futur », « conditionnel », subjonctif, orthographes anciennes) listés dans « Divergences entre les ouvrages ».\n\n### Textes de référence institutionnels\n\n- CONSEIL DE L'EUROPE, Unité des Politiques linguistiques. *Cadre européen commun de référence pour les langues : apprendre, enseigner, évaluer*. Strasbourg : Conseil de l'Europe ; Paris : Didier, 2001. Niveaux A1 à C1, échelles « étendue linguistique » et « correction grammaticale » (descripteur C1).\n- MINISTÈRE DE L'ÉDUCATION NATIONALE. « Programme d'anglais pour les classes de lycée général et technologique », annexe 4 de l'arrêté publié au *Bulletin officiel* n° 22 du 29 mai 2025 (réf. MENE2504621A). Niveaux visés par classe et listes « Grammaire » (A1+ à B2), qui fixent le niveau CECRL de chaque point dans les exercices et les leçons.\n- MINISTÈRE DE L'ÉDUCATION NATIONALE et FRANCE ÉDUCATION INTERNATIONAL. *Ev@lang*, test national de positionnement en anglais (collège). Principes repris pour le test diagnostic : questions à choix multiple à quatre propositions, phrases à trou en contexte, résultat exprimé en niveau CECRL.",
+  "bibliographie_markdown": "### Grammaires et ouvrages de linguistique anglaise\n\n- ADAMCZEWSKI, Henri, et DELMAS, Claude. *Grammaire linguistique de l'anglais*. 5e édition. Paris : Armand Colin, 1998 (1re édition 1982). ISBN 2-200-01994-7. Grammaire énonciative : opérations, phases 1 et 2, Be + ing, Have + EN, modaux, DO, passif, to et -ing. Notation BV, EN, ED.\n- GARDELLE, Laure, et LACASSAIN-LAGOIN, Christelle. *Analyse linguistique de l'anglais : méthodologie et pratique*. Préface de Paul Larreya. Rennes : Presses universitaires de Rennes, coll. « Didact Anglais », 2012. ISBN 978-2-7535-2096-7. Terminologie (tête, déterminant), détermination du nom (Ø, a, the, one), quantifieurs (some, any, every, each), refus des étiquettes « conditionnel » et « futur ».\n- GRELLET, Françoise. *The Mirrored Image : initiation au thème anglais*. Paris : Hachette Éducation, 1992. ISBN 2-01-019021-1. Contrastes français-anglais : articles, génitif et noms composés, voix passive, prépositions, majuscules, calques.\n- GRELLET, Françoise. *« The Word against the Word » : initiation à la version anglaise*. Paris : Hachette, 1985. (ISBN non indiqué sur l'exemplaire numérisé.) Consulté pour les faux amis et le lexique.\n- MEYER, Charles F. *Introducing English Linguistics*. Cambridge : Cambridge University Press, coll. « Cambridge Introductions to Language and Linguistics », 2009. ISBN 978-0-521-83350-9 (relié), 978-0-521-54122-0 (broché). Forme et fonction, classes de mots, syntagmes et noyau, fonctions dans la proposition (subject, predicator, object, complement, adverbial), comparatifs.\n- MUNRO, Murray J. *Workbook for Linguistics 200 (Spring 2009) : Introduction to English Grammatical Description*. Support de cours, © 2008 Murray J. Munro. Burnaby (Canada) : Simon Fraser University, Department of Linguistics. Vocabulaire de référence de l'application : classes de mots et tests de position, main verb constituent, temps, aspect et voix, modaux, noun phrase, fonctions (Subj, DO, IO, PN, OC), types de verbes, types de propositions, erreurs fréquentes.\n- SITAYEB, Stéphane. *No more mistakes! Grammaire et traduction en anglais*. Paris : Ellipses, 2022. ISBN 978-2-340-06768-4 (version papier ; version numérique consultée). Erreurs fréquentes des francophones : présent, Be + ing, expression du futur, modaux, passif, comparatifs, some/any, subordonnées ; plusieurs points discutés dans « Divergences entre les ouvrages ».\n- SWAN, Michael. *Practical English Usage*. 4e édition, *International Edition*. Oxford : Oxford University Press, 2016. ISBN 978-0-19-420246-6. Abrégé PEU dans l'application ; les entrées sont numérotées de 1 à 635. Ouvrage le plus cité (plus de cent renvois) : entrées d'usage (say and tell, explain, suggest, since/for/ago, will/shall, used to, can/could, must/have to, irregular verbs, prononciation de -ed et -s, relatives, if, discours indirect, singular they). Renvois contrôlés sur l'exemplaire.\n\n### Grammaires de référence citées par chapitre ou par entrée\n\nCes ouvrages sont cités dans les leçons et les fiches de marqueurs. Ils n'étaient pas dans le corpus fourni et n'ont pas pu être consultés en ligne : les renvois (chapitre, entrée) ont été faits d'après leur contenu connu. À contrôler sur l'exemplaire papier.\n\n- BIBER, Douglas, JOHANSSON, Stig, LEECH, Geoffrey, CONRAD, Susan, et FINEGAN, Edward. *Longman Grammar of Spoken and Written English*. Harlow : Pearson Education (Longman), 1999. Accord sujet-verbe (ch. 3), there is + pluriel à l'oral, sujet it/there (ch. 5), connecteurs adverbiaux (ch. 10).\n- HALLIDAY, M. A. K., et HASAN, Ruqaiya. *Cohesion in English*. Londres : Longman, 1976. Référence (reprise par it, he, she, they), substitution et ellipse (so, not), classement des connecteurs (T-REF, T-REP, T-LIEN).\n- HUDDLESTON, Rodney, et PULLUM, Geoffrey K. *The Cambridge Grammar of the English Language*. Cambridge : Cambridge University Press, 2002. Auxiliaires et subjonctif (ch. 3), compléments ditransitifs (ch. 4), accord (ch. 5), relatives (ch. 12), verbes de perception (ch. 14).\n- LARREYA, Paul, et RIVIÈRE, Claude. *Grammaire explicative de l'anglais*. Montreuil : Pearson. Dernière édition : 5e édition revue, 2019, avec Ruth Huart et Emmanuelle Mathiot, ISBN 978-2-326-00225-8. (Édition utilisée non précisée.) Present perfect et équivalents de « depuis », modaux (pouvoir, devoir), modal + have + EN.\n- QUIRK, Randolph, GREENBAUM, Sidney, LEECH, Geoffrey, et SVARTVIK, Jan. *A Comprehensive Grammar of the English Language*. Londres : Longman, 1985. Verbes irréguliers (ch. 3), modaux et verbes d'état (ch. 4), ordre des adverbes (ch. 8), accord (ch. 10, « concord »), complémentation du verbe (ch. 16).\n- VAN ROEY, Jacques, GRANGER, Sylviane, et SWALLOW, Helen. *Dictionnaire des faux amis français-anglais*. Paris et Gembloux : Duculot, 1988. Mentionné d'après Keogh (2012) comme dictionnaire de référence des faux amis (L-FA).\n\n### Recherche sur les erreurs des francophones\n\nÉtudes sur corpus d'apprenants (pour l'essentiel le Centre for English Corpus Linguistics de l'UCLouvain). Elles fournissent les erreurs attestées, les fréquences et les priorités des marqueurs.\n\n- BESTGEN, Yves, GRANGER, Sylviane, et THEWISSEN, Jennifer. « Error patterns and automatic L1 identification ». In JARVIS, Scott, et CROSSLEY, Scott A. (dir.), *Approaching Language Transfer through Text Classification*. Bristol : Multilingual Matters, 2012, p. 127-153. DOI 10.21832/9781847696991-006. Fréquence des types d'erreurs pour 100 mots chez les francophones de l'ICLE (lexique, locutions, articles, orthographe, nombre du nom, connecteurs, ponctuation) : appui des poids de fréquence (organisation pondérée).\n- DAGNEAUX, Estelle, DENNESS, Sharon, et GRANGER, Sylviane. « Computer-aided error analysis ». *System*, vol. 26, n° 2, 1998, p. 163-174. DOI 10.1016/S0346-251X(98)00001-3. Taxinomie d'erreurs de Louvain (codes GVN, GVAUX, GVNF, GVT) ; part des erreurs verbales chez les francophones ; can, auxiliaire le plus fautif (V-S, V-AUX, V-MOD, V-GV, V-PASS). Tableau 1 (effectifs par catégorie, 6 551 erreurs d'intermédiaires) : appui principal des poids de fréquence (organisation pondérée).\n- DUPONT, Maïté, et GRANGER, Sylviane. « Connector placement in EFL learner writing: Focus on *however* ». Version en ligne, UCLouvain, non datée. Publié ensuite sous le titre « A multi-corpus approach to the placement of *however*: Nativeness vs expertise ». *ITL – International Journal of Applied Linguistics*, vol. 176, n° 2, 2025. Place de however dans la phrase, 24 populations d'apprenants de l'ICLE (T-LIEN).\n- GARNIER, Marie. *Utilisation de méthodes linguistiques pour la détection et la correction automatisées d'erreurs produites par des francophones écrivant en anglais*. Thèse de doctorat, Université Toulouse le Mirail - Toulouse II, soutenue le 19 septembre 2014, sous la direction de Dennis Philps et Patrick Saint-Dizier. HAL : tel-01257640. Place des adverbes (dont *also*) et noms composés N + N, parmi les six erreurs les plus relevées dans son corpus (S-ORD, N-GEN).\n- GILQUIN, Gaëtanelle. « To err is not all. What corpus and elicitation can reveal about the use of collocations by learners ». *Zeitschrift für Anglistik und Amerikanistik*, vol. 55, n° 3, 2007, p. 273-291. Collocations en make et do chez les francophones (ICLE-FR et LOCNESS) : make sous-employé, make a step, take a decision (L-MOT, L-CALQ).\n- GILQUIN, Gaëtanelle. « Lexical infelicity in English causative constructions. Comparing native and learner collostructions ». Manuscrit non daté (brouillon), en ligne sur le site du CECL, UCLouvain. Constructions causatives (make + verbe) jugées non natives plutôt que fautives (L-MOT).\n- GILQUIN, Gaëtanelle. « The use of phrasal verbs by French-speaking EFL learners. A constructional and collostructional corpus-based approach ». *Corpus Linguistics and Linguistic Theory*, vol. 11, n° 1, 2015, p. 51-88. DOI 10.1515/cllt-2014-0005. Signalé pour les verbes à particule ; article non consulté.\n- GILQUIN, Gaëtanelle, et PAQUOT, Magali. « Too chatty: Learner academic writing and register variation ». *English Text Construction*, vol. 1, n° 1, 2008, p. 41-61. DOI 10.1075/etc.1.1.05gil. Traits de l'oral dans les écrits académiques d'apprenants, transfert de la langue maternelle (L-REG).\n- GRANGER, Sylviane. « Use of tenses by advanced EFL learners: evidence from an error-tagged computer corpus ». In HASSELGÅRD, Hilde, et OKSEFJELL, Signe (dir.), *Out of Corpora: Studies in Honour of Stig Johansson*. Amsterdam et Atlanta : Rodopi, 1999, p. 191-202. Source la plus citée sur les temps : répartition des erreurs de temps, present perfect et prétérit, past perfect en trop, continuité des temps dans le texte (V-T, V-ASP, V-ED).\n- GRANGER, Sylviane, et SWALLOW, Helen. « False friends: a kaleidoscope of translation difficulties ». *Le Langage et l'Homme*, vol. 23, n° 2, 1988, p. 107-120. Classement des faux amis, doublets de registre (obtain/get), conseil de ne pas présenter le mot transparent comme traduction de base (L-FA, L-REG).\n- GRANGER, Sylviane, et TYSON, Stephanie. « Connector usage in the English essay writing of native and non-native EFL speakers of English ». *World Englishes*, vol. 15, n° 1, 1996, p. 17-27. Indeed surutilisé, manque de however, yet, therefore, thus chez les francophones (T-LIEN).\n- KEOGH, Deborah. « Awareness of cross-lexical differences among advanced second-language learners of French ». *Synergies Royaume-Uni et Irlande*, n° 5, 2012, p. 219-228. Paires actuel/actual, anniversaire/anniversary ; classement de Ringbom (2001) des transferts lexicaux (L-FA, L-CALQ). Les apprenants étudiés sont anglophones et apprennent le français.\n- LITTRÉ, Damien. *A cognitive, longitudinal study of the use of the English present progressive by intermediate and advanced French-speaking learners*. Thèse de doctorat en langues et lettres, Université catholique de Louvain, 2014, sous la direction de Fanny Meunier. Valeurs non temporelles de Be + ing chez les francophones (corpus LONGDALE) ; cite De Wit et Brisard (2013) et Bardovi-Harlig (V-ASP).\n- THEWISSEN, Jennifer. « The phraseological errors of French-, German- and Spanish-speaking EFL learners: evidence from an error-tagged learner corpus ». Communication au 8e colloque *Teaching and Language Corpora* (TaLC 8), Lisbonne, 2008. Texte en ligne sur le site du CECL, UCLouvain. Erreurs phraséologiques dans l'ICLE français : prépositions dépendantes, collocations, omission de a dans les locutions figées (S-PREP, L-MOT).\n- ZUFFEREY, Sandrine, et DEGAND, Liesbeth. « Mastering connectives in a second language ». Ch. 9 de *Connectives and Discourse Relations*. Cambridge : Cambridge University Press, 2024, p. 188-208. DOI 10.1017/9781108966573.009. Synthèse des travaux de Granger et Tyson : registre et place des connecteurs (T-LIEN). Cité dans l'application sous la forme « Cambridge ch. 9 ».\n\n#### Corpus d'apprenants mentionnés\n\n- GRANGER, Sylviane, DUPONT, Maïté, MEUNIER, Fanny, NAETS, Hubert, et PAQUOT, Magali. *The International Corpus of Learner English. Version 3* (ICLE). Louvain-la-Neuve : Presses universitaires de Louvain, 2020. Le sous-corpus français est noté ICLE-FR.\n- *LOCNESS (Louvain Corpus of Native English Essays)* et *LONGDALE (Longitudinal Database of Learner English)*. Centre for English Corpus Linguistics, UCLouvain.\n- *Cambridge Learner Corpus*. Cambridge University Press & Assessment. Utilisé à travers l'English Grammar Profile.\n\n### Autres ouvrages du corpus\n\nCes documents faisaient partie du corpus fourni. Ils n'ont pas servi directement aux règles de grammaire, qui portent sur l'écrit, mais restent des références utiles.\n\n- DAWSON, Hope C., HERNANDEZ, Antonio, et SHAIN, Cory (dir.), Department of Linguistics, The Ohio State University. *Language Files : Materials for an Introduction to Language and Linguistics*. 13e édition. Columbus : The Ohio State University Press, 2022. ISBN 978-0-8142-8218-2 (version numérique).\n- DE LACY, Paul (dir.). *The Cambridge Handbook of Phonology*. Cambridge : Cambridge University Press, 2007. ISBN 978-0-511-27786-3 (version numérique).\n- MIGNOT, Élise, et AQUIEN, Pascal. *Linguistique anglaise*. Paris : Armand Colin, 2016. ISBN 978-2-200-61227-6 (papier), 978-2-200-61556-7 (version numérique).\n- ROACH, Peter. *English Phonetics and Phonology : A Practical Course*. 4e édition. Cambridge : Cambridge University Press, 2009 (1re édition 1983). (Les ISBN de l'exemplaire numérisé sont illisibles.)\n- WIDDOWSON, H. G. *Linguistics*. Oxford : Oxford University Press, coll. « Oxford Introductions to Language Study », 1996.\n- *Agrégation : French-to-English Translation Course*, 2023-2024. Document de cours (auteur non indiqué).\n\n### Ressources en ligne\n\nPages consultées en 2026 pour vérifier un usage, un niveau ou une liste d'erreurs fréquentes.\n\n- BRITISH COUNCIL. *LearnEnglish*, fiches de grammaire : « Capital letters and apostrophes » ; « Verbs followed by -ing or infinitive » (A1-A2) ; « Present perfect simple and continuous » (B1-B2). learnenglish.britishcouncil.org.\n- CAMBRIDGE ENGLISH. *English Grammar Profile* (EGP), présentation « Grammar Spotlight ». Cambridge University Press & Assessment. Niveau CECRL d'apparition de certaines structures (passif, expression du futur). Base complète (1 239 points, tirés du Cambridge Learner Corpus) consultée le 13 décembre 2026 dans sa copie publiée sur GitHub (ninja33/EGP), le site englishprofile.org ne servant plus la base en ligne : source des niveaux des règles d'analyse (section 5). Présentation : englishprofile.org/?menu=english-grammar-profile.\n- CAMBRIDGE UNIVERSITY PRESS. « Common English errors when a learner's first language is French ». Fiches *in Use*, 2020. Orthographe (wich, compagny, tomorow), confusions lexicales (travel/trip, job/work).\n- CAMBRIDGE NETWORK. « Research highlights the most misspelled words globally by people learning English », 20 mai 2013 (données du Cambridge English Corpus). Cité « Cambridge English 2013 ».\n- CAMBRIDGE ENGLISH. Liste de fautes fréquentes d'apprenants néerlandophones (document PDF « common mistakes »). Utilisée avec réserve : elle ne concerne pas les francophones.\n- CAMBRIDGE ENGLISH. « Patterns after verbs » (PDF). Cité d'après son titre seul, document non ouvert.\n- OFFICE QUÉBÉCOIS DE LA LANGUE FRANÇAISE. *Banque de dépannage linguistique*, « Espacement avant et après les signes de ponctuation et les symboles ».\n- OXFORD LEARNER'S DICTIONARIES, entrée « lend ». Oxford University Press.\n- SCRIBENDI. « Is French Your First Language? Avoid These 5 Common English Errors ». scribendi.com, non daté.\n- UNIVERSITY OF TORONTO, University College Writing Centre. « Comma splices ».\n- UNIVERSITY OF YORK. *Academic language*, guide « Formal ». subjectguides.york.ac.uk.\n- WIKTIONNAIRE. « Annexe:Faux-amis anglais-français ». Licence CC BY-SA 4.0.\n\n### Grammaire historique\n\nCette grammaire du XIXe siècle sert de point de comparaison. Elle a moins de poids que les ouvrages universitaires récents : là où elle s'écarte de l'usage moderne, l'outil suit les grammaires actuelles et signale l'écart.\n\n- SPIERS, Alexander. *Grammaire raisonnée de la langue anglaise et cours de thèmes*. 9e édition. Paris : Baudry, Librairie européenne, 1848. Vérifications croisées : article, génitif, comparatifs, relatifs, présent et prétérit, négation et interrogation. Écarts avec l'usage moderne (shall/will, « futur », « conditionnel », subjonctif, orthographes anciennes) listés dans « Divergences entre les ouvrages ».\n\n### Textes de référence institutionnels\n\n- CONSEIL DE L'EUROPE, Unité des Politiques linguistiques. *Cadre européen commun de référence pour les langues : apprendre, enseigner, évaluer*. Strasbourg : Conseil de l'Europe ; Paris : Didier, 2001. Niveaux A1 à C1, échelles « étendue linguistique » et « correction grammaticale » (descripteur C1).\n- MINISTÈRE DE L'ÉDUCATION NATIONALE. « Programme d'anglais pour les classes de lycée général et technologique », annexe 4 de l'arrêté publié au *Bulletin officiel* n° 22 du 29 mai 2025 (réf. MENE2504621A). Niveaux visés par classe et listes « Grammaire » (A1+ à B2), qui fixent le niveau CECRL de chaque point dans les exercices et les leçons.\n- MINISTÈRE DE L'ÉDUCATION NATIONALE et FRANCE ÉDUCATION INTERNATIONAL. *Ev@lang*, test national de positionnement en anglais (collège). Principes repris pour le test diagnostic : questions à choix multiple à quatre propositions, phrases à trou en contexte, résultat exprimé en niveau CECRL.",
   "ponderation": {
-    "statut": "proposition à valider par l'enseignant",
+    "statut": "fréquences tirées des études sur corpus ; gravité et prérequis proposés, à valider par l'enseignant",
     "version": "2026-12-14",
     "formule": {
       "texte": "priorité = besoin × (0,4 × fréquence + 0,3 × gravité + 0,3 × écart de niveau)",
@@ -2031,177 +2031,211 @@
     },
     "marqueurs": {
       "V-S": {
-        "frequence": 0.7,
+        "frequence": 0.6,
         "gravite": 0.3,
+        "appui": "accord (GVN), partie des 534 erreurs verbales ; corpus universitaire : erreur de base sous-représentée, valeur relevée pour le lycée",
         "niveaux_cecrl": "A1-C1"
       },
       "V-ED": {
-        "frequence": 0.5,
+        "frequence": 0.4,
         "gravite": 0.4,
+        "appui": "morphologie verbale (GVM), petite part des 534 erreurs verbales ; corpus universitaire : erreur de base sous-représentée, valeur relevée pour le lycée",
         "niveaux_cecrl": "A1-B2"
       },
       "V-T": {
-        "frequence": 0.8,
+        "frequence": 0.6,
         "gravite": 0.8,
+        "appui": "temps (GVT) : 2e catégorie verbale chez les intermédiaires, 1re chez les avancés, progrès de 35 % seulement (Dagneaux et al. 1998 ; Granger 1999)",
         "niveaux_cecrl": "A1-C1"
       },
       "V-ASP": {
-        "frequence": 0.6,
+        "frequence": 0.4,
         "gravite": 0.6,
+        "appui": "aspect, compté avec les temps (GVT) dans la taxinomie de Louvain ; Littré 2014",
         "niveaux_cecrl": "A1-C1"
       },
       "V-MOD": {
         "frequence": 0.5,
         "gravite": 0.7,
+        "appui": "auxiliaires (GVAUX) : 41 % des erreurs verbales des intermédiaires, can est l'auxiliaire le plus fautif (Dagneaux et al. 1998)",
         "niveaux_cecrl": "A1-C1"
       },
       "V-GV": {
-        "frequence": 0.6,
+        "frequence": 0.4,
         "gravite": 0.5,
+        "appui": "complémentation (XVCO, XNCO…) : 120 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))",
         "niveaux_cecrl": "A1-B2"
       },
       "V-AUX": {
-        "frequence": 0.5,
+        "frequence": 0.4,
         "gravite": 0.5,
+        "appui": "auxiliaires (GVAUX), partagés avec V-MOD (Dagneaux et al. 1998)",
         "niveaux_cecrl": "A1-B2"
       },
       "V-PASS": {
         "frequence": 0.3,
         "gravite": 0.6,
+        "appui": "voix (GVV) : rare dans les erreurs verbales (Dagneaux et al. 1998)",
         "niveaux_cecrl": "A1-C1"
       },
       "V-NF": {
-        "frequence": 0.5,
+        "frequence": 0.4,
         "gravite": 0.5,
+        "appui": "forme finie ou non finie (GVNF), partie des erreurs verbales (Dagneaux et al. 1998)",
         "niveaux_cecrl": "A1-C1"
       },
       "V-PART": {
         "frequence": 0.4,
         "gravite": 0.6,
+        "appui": "pas de chiffre ; verbes à particule sous-employés par les francophones (Gilquin 2015)",
         "niveaux_cecrl": "A2-C1"
       },
       "N-DET": {
         "frequence": 0.9,
         "gravite": 0.4,
+        "appui": "articles (GA) : 581 erreurs sur 6 551, environ un quart des erreurs de grammaire (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,50 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A1-B2"
       },
       "N-NB": {
-        "frequence": 0.7,
+        "frequence": 0.6,
         "gravite": 0.4,
+        "appui": "noms (GN) 250 + dénombrable / indénombrable (XNUC) 83, progrès de 16 % seulement (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; nombre du nom (GNN) 0,23 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A1-B2"
       },
       "N-GEN": {
-        "frequence": 0.5,
+        "frequence": 0.4,
         "gravite": 0.5,
+        "appui": "pas de chiffre propre (cas du nom, GNC) ; noms composés N + N parmi les six erreurs les plus relevées (Garnier 2014)",
         "niveaux_cecrl": "A1-B2"
       },
       "N-ADJ": {
-        "frequence": 0.5,
+        "frequence": 0.3,
         "gravite": 0.3,
+        "appui": "adjectifs (GADJ) : 34 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; ordre des adjectifs (GADJO) très rare chez les francophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A1-C1"
       },
       "N-PRO": {
-        "frequence": 0.5,
+        "frequence": 0.8,
         "gravite": 0.6,
+        "appui": "pronoms (GP) : 477 erreurs, environ un quart des erreurs de grammaire, progrès de 41 % (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))",
         "niveaux_cecrl": "A1-C1"
       },
       "N-QT": {
-        "frequence": 0.4,
+        "frequence": 0.3,
         "gravite": 0.4,
+        "appui": "pas de chiffre propre ; une partie des erreurs de déterminant et de dénombrable",
         "niveaux_cecrl": "A1-C1"
       },
       "S-ORD": {
-        "frequence": 0.7,
+        "frequence": 0.5,
         "gravite": 0.6,
+        "appui": "ordre des mots (WO) : 126 erreurs (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; place des adverbes parmi les six erreurs les plus relevées (Garnier 2014)",
         "niveaux_cecrl": "A1-C1"
       },
       "S-SUJ": {
-        "frequence": 0.4,
+        "frequence": 0.3,
         "gravite": 0.5,
+        "appui": "mot manquant (WM) : 115 erreurs, toutes causes confondues (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))",
         "niveaux_cecrl": "A1-B2"
       },
       "S-PREP": {
-        "frequence": 0.8,
+        "frequence": 0.7,
         "gravite": 0.5,
+        "appui": "prépositions dépendantes (XPR) : 198 erreurs, progrès de 39 % seulement (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; s'y ajoutent les prépositions des locutions (Thewissen 2008)",
         "niveaux_cecrl": "A1-C1"
       },
       "C-SUB": {
-        "frequence": 0.3,
+        "frequence": 0.2,
         "gravite": 0.5,
+        "appui": "conjonctions de subordination (LCS) : 0,06 pour 100 mots, moins que chez les germanophones et les hispanophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A2-C1"
       },
       "C-REL": {
-        "frequence": 0.4,
+        "frequence": 0.3,
         "gravite": 0.6,
+        "appui": "pas de chiffre propre (pronoms relatifs comptés avec les pronoms)",
         "niveaux_cecrl": "A2-C1"
       },
       "C-COND": {
-        "frequence": 0.4,
+        "frequence": 0.3,
         "gravite": 0.7,
+        "appui": "pas de chiffre propre (compté avec les temps et les auxiliaires)",
         "niveaux_cecrl": "A2-C1"
       },
       "C-IND": {
         "frequence": 0.3,
         "gravite": 0.5,
+        "appui": "pas de chiffre propre (compté avec les temps)",
         "niveaux_cecrl": "A2-C1"
       },
       "L-FA": {
         "frequence": 0.6,
         "gravite": 0.8,
+        "appui": "part des erreurs de lexique simple (LS), la catégorie la plus fréquente (Dagneaux et al. 1998 ; Granger et Swallow 1988)",
         "niveaux_cecrl": "A2-C1"
       },
       "L-CALQ": {
         "frequence": 0.7,
         "gravite": 0.7,
+        "appui": "locutions (LP) : 467 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,64 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A1-C1"
       },
       "L-MOT": {
-        "frequence": 0.9,
+        "frequence": 1.0,
         "gravite": 0.7,
+        "appui": "lexique simple (LS) : 1 048 erreurs sur 6 551, la catégorie la plus fréquente (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 1,80 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A2-C1"
       },
       "L-REG": {
-        "frequence": 0.4,
+        "frequence": 0.7,
         "gravite": 0.4,
+        "appui": "registre (R) : 801 erreurs sur 6 551, 2e catégorie (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; essais universitaires argumentatifs, à rapporter au type de copie",
         "niveaux_cecrl": "B1-C1"
       },
       "O-ORTH": {
-        "frequence": 0.7,
+        "frequence": 0.9,
         "gravite": 0.3,
+        "appui": "orthographe (FS) : 577 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; 0,62 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A1-C1"
       },
       "O-HOM": {
         "frequence": 0.4,
         "gravite": 0.4,
+        "appui": "comptées avec l'orthographe (FS) dans la taxinomie de Louvain",
         "niveaux_cecrl": "A1-B2"
       },
       "O-MAJ": {
         "frequence": 0.5,
         "gravite": 0.1,
+        "appui": "pas de chiffre ; majuscules des jours, mois et nationalités, transfert du français",
         "niveaux_cecrl": "A1-B1"
       },
       "O-PONC": {
-        "frequence": 0.5,
+        "frequence": 0.6,
         "gravite": 0.3,
+        "appui": "ponctuation à la place d'une coordination ou l'inverse (QL) : 0,16 pour 100 mots, trait propre aux francophones (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "A2-C1"
       },
       "T-LIEN": {
-        "frequence": 0.5,
+        "frequence": 0.8,
         "gravite": 0.6,
+        "appui": "connecteurs (LC) : 528 erreurs sur 6 551 (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs)) ; indeed surutilisé, however, yet, therefore manquants (Granger et Tyson 1996)",
         "niveaux_cecrl": "A2-C1"
       },
       "T-REF": {
-        "frequence": 0.3,
+        "frequence": 0.4,
         "gravite": 0.7,
+        "appui": "référence pronominale peu claire (GPU) : 0,10 pour 100 mots (Bestgen, Granger et Thewissen 2012 (ICLE-FR, pour 100 mots))",
         "niveaux_cecrl": "B1-C1"
       },
       "T-REP": {
-        "frequence": 0.4,
+        "frequence": 0.3,
         "gravite": 0.2,
+        "appui": "style (S) : 325 erreurs, catégorie plus large que la répétition (Dagneaux et al. 1998, tableau 1 (intermédiaires, 6 551 erreurs))",
         "niveaux_cecrl": "B1-C1"
       }
     },
-    "source_frequence": "Ordres de grandeur d'après l'analyse d'erreurs assistée par ordinateur des apprenants francophones (Dagneaux, Denness et Granger 1998 ; Thewissen 2013 ; Garnier 2014 pour la place des adverbes et les noms composés). À confirmer par les copies des élèves (fréquence rapportée au nombre d'occasions quand c'est possible).",
+    "source_frequence": "Valeurs relatives tirées des effectifs publiés pour les apprenants francophones : Dagneaux, Denness et Granger 1998 (tableau 1, 6 551 erreurs d'étudiants intermédiaires) et Bestgen, Granger et Thewissen 2012 (ICLE-FR, fréquences pour 100 mots). Lexique simple = 1 ; ces corpus sont universitaires et argumentatifs : les erreurs de base y sont sous-représentées. Sans chiffre publié, la valeur reste un choix didactique (voir « appui »). À remplacer peu à peu par les copies des élèves.",
     "source_gravite": "Choix didactique : gêne pour la compréhension du lecteur."
   },
   "prerequis": {
