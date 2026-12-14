@@ -235,13 +235,13 @@ const T={
  ()=>{const x=rnd([["I have a friend ___ speaks four languages.","who"],["This is the bus ___ goes to the station.","which"],["The dog ___ lives next door barks all night.","which",1],["I know a girl ___ plays the drums.","who"],["That's the shop ___ sells old records.","which"],["We met a man ___ works at the museum.","who"],["She has a cat ___ sleeps all day.","which",1],["He's the teacher ___ helped me.","who"]]);if(x[2])return {t:"mcq",q:x[0],o:shuf(["which","who","what"]),a:["which","who"],w:"Animal : which (ou that) en général ; who est possible quand l'animal est familier et vu comme un membre de la famille (our cat, who…)."};return mcq(x[0],["who","which","what"],x[1],x[1]=="who"?"Antécédent humain : who (ou that).":"Antécédent non humain : which (ou that).")}].map((f,i)=>i==2?()=>{const x=rnd(["he said","she told me","you wrote"]);return fix(`Everything what ${x} was true.`,[`Everything that ${x} was true.`,`Everything ${x} was true.`],"everything that (ou Ø), jamais what.")}:f))(),
 "C-COND":lv=>{const v=rnd(vs(lv)),o=rnd(v.o),s=rnd(SUB);return opt([
  ()=>gap(`If ${s.w} ___ (have) more time, ${pr(s)} would ${v.b} ${o}.`,"had","Hypothèse : if + prétérit, would dans l'autre proposition."),
- ()=>fix(`If ${s.w} would have known, ${pr(s)} would have ${v.pp} ${o}.`,`If ${s.w} had known, ${pr(s)} would have ${v.pp} ${o}.`,"Jamais would après if : if + had + EN."),
+ ()=>fix(`If ${s.w} would have known, ${pr(s)} would have ${v.pp} ${o}.`,[`If ${s.w} had known, ${pr(s)} would have ${v.pp} ${o}.`,`Had ${s.w} known, ${pr(s)} would have ${v.pp} ${o}.`,`${cap(s.w)} would have ${v.pp} ${o} if ${pr(s)} had known.`],"Jamais would après if : if + had + EN."),
  ()=>gap(`If it ___ (rain) tomorrow, we will stay at home.`,"rains","if + présent, will dans l'autre proposition."),
- ()=>gap(`If I ___ (be) you, I would accept.`,"were","If I were you."),
+ ()=>({...gap(`If I ___ (be) you, I would accept.`,"were","If I were you."),av:[["was","« If I was you » se dit couramment, mais were reste la forme attendue à l'écrit."]]}),
  ()=>{const x=rnd([["I","know","known","would have come"],["she","be","been","would have told us"],["we","leave","left","would have caught the train"]]);return gap(`___ (${x[0]}/${x[1]}) earlier, ${x[0]} ${x[3]}.`.replace(`___ (${x[0]}/${x[1]}) earlier`,`___ ___ ___ (${x[0]}, ${x[1]}) earlier`),[`Had ${x[0]} ${x[2]}`],"Hypothèse passée sans if : inversion had + sujet + EN.")},
  ()=>{const x=rnd([["take","taken","that job last year","I would be rich now"],["study","studied","medicine","I would be a doctor today"],["listen","listened","to my parents","I wouldn't be in trouble now"]]);return gap(`If I ___ (${x[0]}) ${x[2]}, ${x[3]}.`,`had ${x[1]}`,"Hypothèse mixte : condition passée (had + EN), conséquence présente (would + base verbale).")},
  ()=>{const x=rnd(CR),s=rnd(SUB);return gap(`If ${s.w} ___ (${x[0]}) ${x[2]}, ${pr(s)} ${x[3]}.`,s.p==3?x[1]:x[0],"Condition réelle : if + présent, will dans l'autre proposition.")},
- ()=>{const x=rnd(CR),s=rnd(SUB);return fix(`If ${s.w} will ${x[0]} ${x[2]}, ${pr(s)} ${x[3]}.`,`If ${s.w} ${s.p==3?x[1]:x[0]} ${x[2]}, ${pr(s)} ${x[3]}.`,"Pas de will après if : if + présent.")}])()},
+ ()=>{const x=rnd(CR),s=rnd(SUB),f=s.p==3?x[1]:x[0];return fix(`If ${s.w} will ${x[0]} ${x[2]}, ${pr(s)} ${x[3]}.`,[`If ${s.w} ${f} ${x[2]}, ${pr(s)} ${x[3]}.`,`${cap(s.w)} ${x[3]} if ${pr(s)} ${f} ${x[2]}.`],"Pas de will après if : if + présent.")}])()},
 "C-IND":lv=>{const s=rnd(S3);const a=rnd(["tired","happy","late","hungry"]);return opt([
  ()=>fix(`${cap(s.w)} said me that ${pr(s)} was ${a}.`,[`${cap(s.w)} told me that ${pr(s)} was ${a}.`,`${cap(s.w)} told me ${pr(s)} was ${a}.`],"tell + personne ; say sans personne."),
  ()=>gap(`${cap(s.w)} said: "I am ${a}." → ${cap(s.w)} said that ${pr(s)} ___ ${a}.`,"was","Discours indirect après said : recul des temps, am → was."),
@@ -279,7 +279,7 @@ function elargir(it){if(!it||!it.a||!NEUTRE.test(it.q||""))return it;const out=n
  it.a.forEach(a=>{if(a==null)return;out.add(a);
   [["his","him","he"],["her","her","she"],["their","them","they"]].forEach(([p,o,s])=>{
    let b=a.replace(/\b(her|his|their)\b(?= to\b)/g,o).replace(/\b(her|his|their)\b(?! to\b)/g,p).replace(/\b(him|them)\b/g,o).replace(/\b(she|he|they)\b/g,s);
-   if(s=="they")b=b.replace(/\bthey was\b/g,"they were").replace(/\bthey is\b/g,"they are").replace(/\bthey has\b/g,"they have");
+   if(s=="they"){b=b.replace(/\bthey was\b/g,"they were").replace(/\bthey is\b/g,"they are").replace(/\bthey has\b/g,"they have");V.concat(CR.map(x=>({b:x[0],s:x[1]}))).forEach(v=>{b=b.replace(new RegExp(`\\bthey ${v.s}\\b`,"g"),`they ${v.b}`)})}
    if(s!="they")b=b.replace(/\b(she|he) were\b/g,"$1 was");
    out.add(b)})});
  it.a=[...out];return it}
@@ -294,11 +294,8 @@ function make(code,level,type,n){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
-/* O-MAJ et O-PONC : la casse et la ponctuation sont l'objet même de l'exercice, comparaison exacte (espaces multiples, apostrophes et guillemets courbes seulement normalisés) */
-const strict=s=>String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
 /* réponse affichée suivie d'un point, sans le doubler */
 const pt=x=>{x=String(x==null?"":x);return esc(x)+(/[.!?…»”"]$/.test(x)?"":".")};
-const STRICT=new Set(["O-MAJ","O-PONC"]);
 $("mk").innerHTML=G.map(([k,n])=>`<optgroup label="${n}">${Object.keys(R).filter(c=>c[0]==k).map(c=>`<option value="${c}">${c} · ${R[c][0]}</option>`).join("")}</optgroup>`).join("");
 let items=[];
 const showRule=()=>{if(!$("mk")||!$("rule"))return;const c=$("mk").value,r=R[c];const L=window.APP&&APP.leconPour?APP.leconPour(c):null;$("rule").innerHTML=`<b>${esc(c)} · ${esc(r[0])}</b>${LANGUE.marquer(r[1],esc)}`+`<br>`+(L?`<a class="lessonlink" href="${esc(L.href)}">Leçon : ${esc(L.titre)}</a> · `:"")+`<a class="lessonlink" href="marqueurs.html#${esc(c)}">Exercices corrigés et production</a> · `+`<a class="lessonlink" href="regles.html#${esc(c)}">Fiche complète</a>`};
@@ -310,12 +307,23 @@ const render=()=>{
  $("endrow").hidden=!items.length;$("score").textContent="";
 };
 $("list").addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const w=b.parentElement;w.querySelectorAll("button").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false")});b.classList.add("sel");b.setAttribute("aria-pressed","true");items[+w.dataset.i].pick=b.dataset.v});
-$("check").addEventListener("click",()=>{let ok=0,cmpN=0,rep=0;items.forEach((it,i)=>{const v=it.t=="mcq"?(it.pick||""):$("in"+i).value;if(norm(v))rep++;const cmp=STRICT.has($("mk").value)?strict:norm;const good=(it.a||[]).some(a=>cmp(a)==cmp(v));if(good)ok++;
+$("check").addEventListener("click",()=>{let ok=0,cmpN=0,rep=0;const code=$("mk").value;items.forEach((it,i)=>{const v=it.t=="mcq"?(it.pick||""):$("in"+i).value;if(norm(v))rep++;
+ /* correction souple (shared/correction.js) : contractions, zone de l'erreur, faute de frappe, phrase entière dans un trou, variantes */
+ const j=it.t=="mcq"?{verdict:(it.a||[]).some(a=>a==v)?"ok":"bad"}:CORRECTION.juger(it,v,code);const good=j.verdict!="bad";if(good)ok++;
+ const mod=j.modele||(it.a||[])[0],ex=LANGUE.marquer(it.w||"",esc),en=x=>`<span${LANGUE.attr(x)}>${pt(x)}</span>`;
  /* réécriture libre : une réponse différente du modèle n'est pas forcément fausse ; on la fait comparer, sans la compter */
- if(!good&&it.open&&norm(v)&&norm(v)!=norm(it.q)){cmpN++;$("fb"+i).innerHTML=`<span class="cmp">Comparez avec ce modèle :</span> <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `+LANGUE.marquer(it.w||"",esc);return}
- $("fb"+i).innerHTML=(good?`<span class="ok">Juste.</span> `:`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : <span${LANGUE.attr((it.a||[])[0])}>${pt((it.a||[])[0])}</span> `)+LANGUE.marquer(it.w||"",esc)});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"");
+ if(!good&&it.open&&norm(v)&&norm(v)!=norm(it.q)){cmpN++;$("fb"+i).innerHTML=`<span class="cmp">Comparez avec ce modèle :</span> ${en((it.a||[])[0])} `+ex;return}
+ let h;
+ if(!good)h=`<span class="bad">À revoir.</span> ${it.open?"Modèle possible":"Réponse attendue"} : ${en((it.a||[])[0])} `;
+ else if(j.verdict=="presque")h=`<span class="ok">Presque juste.</span> Le point travaillé est juste ; vérifiez l'orthographe : ${j.fautes.map(([m,b])=>`<span lang="en">${esc(m)}</span> → <span lang="en">${esc(b)}</span>`).join(", ")}. `;
+ else if(j.verdict=="variante")h=`<span class="ok">Accepté.</span> ${esc(j.note||"")} Forme de référence : ${en((it.a||[])[0])} `;
+ else if(j.comment=="fragment")h=`<span class="ok">Juste.</span> Phrase complète : ${en(mod)} `;
+ else if(j.comment=="entier")h=`<span class="ok">Juste.</span> Seul le trou était à remplir : ${en((it.a||[])[0])} `;
+ else if(j.comment=="ailleurs")h=`<span class="ok">Juste pour le point travaillé.</span> Ailleurs, votre phrase s'écarte du modèle : comparez avec ${en(mod)} `;
+ else h=`<span class="ok">Juste.</span> `;
+ $("fb"+i).innerHTML=h+ex});$("score").textContent=items.length==cmpN?`${cmpN} à comparer`:`${ok} / ${items.length-cmpN}`+(cmpN?` + ${cmpN} à comparer`:"");
  /* Statistiques : la série compte une fois, sur les questions répondues (les réponses « à comparer » n'entrent pas dans le taux) */
- if(!items._note&&window.STOCK&&STOCK.stats&&rep>cmpN){items._note=true;STOCK.stats.noter({s:"atelier",m:$("mk").value,n:$("lv").value,ok,tot:rep-cmpN})}});
+ if(!items._note&&window.STOCK&&STOCK.stats&&rep>cmpN){items._note=true;STOCK.stats.noter({s:"atelier",m:code,n:$("lv").value,ok,tot:rep-cmpN})}});
 const run=()=>{items=make($("mk").value,$("lv").value,$("ty").value,+$("nb").value);$("st").textContent=items.length?`${items.length} phrases tirées.`+(items.length<+$("nb").value?" La banque de ce marqueur est encore petite.":"")+($("ty").value!="mix"&&items.some(it=>it.t!=$("ty").value)?" Ce marqueur n'a pas assez d'exercices du type choisi : d'autres types sont mélangés à la série.":""):"Pas d'exercice pour ce marqueur à ce niveau : ce point relève d'un niveau CECRL plus avancé.";render()};
 $("gen").addEventListener("click",run);
 $("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEach(x=>$(x).addEventListener("change",run));{const h=decodeURIComponent(location.hash.slice(1));if(R[h])$("mk").value=h}showRule();run();window.addEventListener("DOMContentLoaded",showRule);

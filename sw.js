@@ -1,5 +1,5 @@
 /* Service worker : met toute l'application en cache pour l'usage hors ligne. */
-const VERSION = "gp-ea51a21ecc";
+const VERSION = "gp-fdfc317aef";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
@@ -122,6 +122,7 @@ const FICHIERS = [
 "regles.html",
 "shared/affichage.js",
 "shared/atelier.js",
+"shared/correction.js",
 "shared/diagnostic-donnees.js",
 "shared/diagnostic.js",
 "shared/exemples.js",
