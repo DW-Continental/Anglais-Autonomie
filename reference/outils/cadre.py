@@ -7,14 +7,14 @@ DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 
 # Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
 # de la version est dans reference/journal/).
-VERSION = '2026-12-14-4'
+VERSION = '2026-12-14-5'
 DATE_VERSION = "2026-12-14"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
 VERSION_NOTE = (
-    "Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de "
-    "gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et "
-    "Q-matrix des questions du test (fréquences tirées de Dagneaux et al. 1998 et de Bestgen et al. 2012), doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma "
-    "du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. "
-    "Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements."
+    "Cinquième version du 14 décembre 2026 : parcours du test diagnostic et statut des marqueurs. Le test "
+    "commence un palier sous l'auto-évaluation ; un palier presque réussi n'arrête plus le test si le palier "
+    "suivant est réussi ; un marqueur juste aux seuls paliers passés n'est plus « acquis » mais « acquis "
+    "jusqu'en » ce palier ; une erreur au-dessus du niveau atteint ne classe plus un marqueur « à travailler ». "
+    "Détail dans le journal des changements."
 )
 
 OBJET = (
@@ -229,14 +229,20 @@ NIVEAUX_REGLES = [
     "indicatif.",
     "Test diagnostic : par paliers, de A1 à C1, 12 questions par palier, chaque question rattachée à un "
     "marqueur. Un palier est réussi à partir de 8 bonnes réponses sur 12 ; de 6 à 7, le niveau est « en cours "
-    "d'acquisition » et le test s'arrête. Ces seuils valent pour des questions de la difficulté du palier ; "
+    "d'acquisition » : l'élève tente une fois le palier suivant, et s'il le réussit, les deux paliers sont "
+    "validés ; sinon le test s'arrête. Le test commence un palier sous l'auto-évaluation (en A1 sans "
+    "auto-évaluation) : les paliers plus bas sont validés si ce premier palier est réussi ; sinon le test "
+    "redescend palier par palier jusqu'à un palier réussi. Ces seuils valent pour des questions de la difficulté du palier ; "
     "chaque question peut recevoir un ajustement de difficulté, et le seuil suit alors la difficulté des "
     "questions tirées (modèle de Rasch, section 11). Le résultat donne aussi une position sur l'échelle A1-C1 "
     "avec sa marge d'incertitude. Le format reprend les principes du test national Ev@lang (QCM à "
     "quatre propositions, phrases à trou contextualisées, option « Je ne sais pas », résultat sur l'échelle "
     "du CECRL, aucune note).",
-    "Statut d'un marqueur après le test : « acquis » si toutes ses questions sont justes, « à consolider » si "
-    "au moins la moitié le sont, « à travailler » sinon. Les leçons conseillées suivent la priorité de la "
+    "Statut d'un marqueur après le test : « acquis » si toutes ses questions sont justes et qu'il a été testé "
+    "jusqu'à son palier le plus haut dans le test ; « partiel » (acquis jusqu'au dernier palier passé, besoin "
+    "d'un marqueur non évalué) s'il est juste mais que le test s'est arrêté avant ; « à consolider » si au "
+    "moins la moitié de ses questions sont justes, ou si toutes ses erreurs portent sur des paliers au-dessus "
+    "du niveau atteint ; « à travailler » sinon. Les leçons conseillées suivent la priorité de la "
     "section 11 (besoin, fréquence, gravité, écart de niveau, prérequis).",
     "Progression : sont ouverts les marqueurs et les parties de leçon dont le niveau est inférieur ou égal "
     "au niveau atteint + 1 palier. Une leçon s'ouvre dès le niveau le plus bas qu'elle couvre (une leçon "

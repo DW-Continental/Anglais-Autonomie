@@ -9,6 +9,8 @@ const $=id=>document.getElementById(id);
 const esc=OUTILS.esc, shuffle=OUTILS.melanger;
 const lecon=c=>(window.APP&&APP.leconPour?APP.leconPour(c):null)||(window.APP?APP.lecons.find(l=>l.code===c):null);
 const nomMk=c=>{const l=lecon(c);return l?l.titre:c};
+/* Paliers où le test a des questions sur chaque marqueur (pour savoir s'il a été testé jusqu'en haut) */
+const BANQUE={};PAL.forEach(lv=>D.P[lv].forEach(c=>c.forEach(q=>{const b=BANQUE[q.m]||(BANQUE[q.m]=[]);if(!b.includes(lv))b.push(lv)})));
 
 /* Mémorisation : localStorage, à défaut le nom de l'onglet (comme les réglages d'affichage) */
 function lire(){return window.STOCK?STOCK.get(KEY):null}
@@ -17,18 +19,18 @@ function ecran(id){document.querySelectorAll(".ecran").forEach(e=>e.hidden=e.id!
 
 /* État du test */
 let S=null;
-function nouveau(){S={auto:null,pal:0,i:0,questions:[],reponses:[],choix:null};oublierEncours()}
+function nouveau(){S={auto:null,dep:0,pal:0,i:0,questions:[],reponses:[],choix:null};oublierEncours()}
 
 /* Test en cours : gardé dans le profil après chaque réponse, pour le reprendre après un rechargement,
    un appel ou un changement d'application sur téléphone. Oublié à la fin du test, ou après 7 jours. */
 const PAR_ID={};PAL.forEach(lv=>D.P[lv].forEach(c=>c.forEach(q=>{PAR_ID[q.id]=q})));
-function sauverEncours(){if(!window.STOCK||!S)return;STOCK.set(KEY_ENCOURS,{v:1,t:Date.now(),auto:S.auto,pal:S.pal,i:S.i,questions:S.questions.map(q=>q.id),reponses:S.reponses})}
+function sauverEncours(){if(!window.STOCK||!S)return;STOCK.set(KEY_ENCOURS,{v:1,t:Date.now(),auto:S.auto,dep:S.dep,pal:S.pal,i:S.i,questions:S.questions.map(q=>q.id),reponses:S.reponses})}
 function oublierEncours(){if(window.STOCK&&STOCK.get(KEY_ENCOURS))STOCK.set(KEY_ENCOURS,null)}
 function lireEncours(){
   const e=window.STOCK?STOCK.get(KEY_ENCOURS):null;
   if(!e||e.v!==1||!(Date.now()-e.t<ENCOURS_MS)||!Array.isArray(e.questions)||!Array.isArray(e.reponses)||!PAL[e.pal])return null;
   const qs=e.questions.map(id=>PAR_ID[id]);if(qs.some(q=>!q))return null;
-  return {auto:e.auto||null,pal:e.pal,i:Math.min(e.i|0,qs.length),questions:qs,reponses:e.reponses,choix:null};
+  return {auto:e.auto||null,dep:PAL[e.dep]?e.dep:0,pal:e.pal,i:Math.min(e.i|0,qs.length),questions:qs,reponses:e.reponses,choix:null};
 }
 function reprendre(e){S=e;if(!S.questions.length||S.i>=S.questions.length){debutPalier();return}question();ecran("e-test")}
 
@@ -45,8 +47,10 @@ function accueil(){
 $("autoForm").innerHTML=D.auto.map(a=>`<label><input type="radio" name="auto" value="${a.n}"><span><b>${a.n}</b>${esc(a.d)}</span></label>`).join("");
 $("autoForm").addEventListener("change",()=>{$("goTest").disabled=false});
 $("goAuto").onclick=()=>{nouveau();$("autoForm").reset();$("goTest").disabled=true;ecran("e-auto")};
-$("goTest").onclick=()=>{const c=$("autoForm").querySelector("input:checked");S.auto=c?c.value:null;debutPalier()};
-$("skipAuto").onclick=()=>{S.auto=null;debutPalier()};
+/* Départ un palier sous l'auto-évaluation : les paliers en dessous ne sont posés que si celui-ci n'est pas réussi */
+function commencer(auto){S.auto=auto;S.dep=M?M.depart(auto):0;S.pal=S.dep;debutPalier()}
+$("goTest").onclick=()=>{const c=$("autoForm").querySelector("input:checked");commencer(c?c.value:null)};
+$("skipAuto").onclick=()=>commencer(null);
 
 /* Questions : pour chaque case du palier, une des deux variantes au hasard ; ordre des cases et des réponses mélangé */
 function debutPalier(){
@@ -57,7 +61,8 @@ function debutPalier(){
 }
 function question(){
   const lv=PAL[S.pal],q=S.questions[S.i];
-  $("palBar").innerHTML=PAL.map((p,k)=>`<span class="${k<S.pal?"fait":k===S.pal?"encours":""}">${p}</span>`).join("");
+  const passes=new Set(S.reponses.map(r=>r.palier));
+  $("palBar").innerHTML=PAL.map((p,k)=>`<span class="${k===S.pal?"encours":passes.has(p)?"fait":""}">${p}</span>`).join("");
   $("qTitre").textContent=`Palier ${lv} · question ${S.i+1} sur ${S.questions.length}`;
   $("qProg").style.width=(100*S.i/S.questions.length)+"%";
   const phrase=q.t===""||q.t.startsWith("Dans");
@@ -85,21 +90,27 @@ function scorePalier(lv){const r=S.reponses.filter(x=>x.palier===lv),s={ok:r.fil
   else{s.seuil=SEUIL*r.length/12;s.seuilEnCours=ENCOURS*r.length/12}
   return s}
 const reussi=s=>s.ok>=(s.seuil!=null?s.seuil:SEUIL)-1e-9, enCours=s=>s.ok>=(s.seuilEnCours!=null?s.seuilEnCours:ENCOURS)-1e-9;
+/* État des paliers passés : {palier: "reussi" | "en_cours" | "echoue"} (shared/mesure.js : suite, bilan) */
+function etatDe(paliers){const e={};Object.keys(paliers).forEach(p=>{const s=paliers[p];if(s&&s.total)e[p]=reussi(s)?"reussi":enCours(s)?"en_cours":"echoue"});return e}
 function finPalier(){
-  const lv=PAL[S.pal],sc=scorePalier(lv);
-  if(reussi(sc)&&S.pal<PAL.length-1){
-    $("pTitre").textContent=`Palier ${lv} terminé`;
-    $("pTexte").textContent=`Bravo, vous passez au palier ${PAL[S.pal+1]}. Les questions vont devenir plus difficiles : prenez votre temps et n'hésitez pas à répondre « Je ne sais pas ».`;
-    S.pal++;S.questions=[];S.i=0;sauverEncours();ecran("e-pause");$("pSuite").onclick=debutPalier;return;
-  }
-  terminer();
+  const lv=PAL[S.pal],sc=scorePalier(lv),paliers={};
+  PAL.forEach(p=>{const s=scorePalier(p);if(s.total)paliers[p]=s});
+  const suite=M?M.suite(etatDe(paliers),S.dep,S.pal):(reussi(sc)&&S.pal<PAL.length-1?S.pal+1:-1);
+  if(suite<0){terminer();return}
+  const nx=PAL[suite];
+  $("pTitre").textContent=`Palier ${lv} terminé`;
+  $("pTexte").textContent=suite<S.pal?`Ce palier était un peu haut pour commencer : vous passez au palier ${nx} pour vérifier les bases. Les questions seront plus faciles.`
+    :reussi(sc)?`Bravo, vous passez au palier ${nx}. Les questions vont devenir plus difficiles : prenez votre temps et n'hésitez pas à répondre « Je ne sais pas ».`
+    :`Le palier ${lv} est presque réussi. Vous tentez le palier ${nx} : s'il est réussi, le palier ${lv} sera validé aussi. N'hésitez pas à répondre « Je ne sais pas ».`;
+  S.pal=suite;S.questions=[];S.i=0;sauverEncours();ecran("e-pause");$("pSuite").onclick=debutPalier;
 }
 
 /* Calcul du résultat */
 function terminer(){
   const paliers={};PAL.forEach(p=>{const s=scorePalier(p);if(s.total)paliers[p]=s});
   let atteint=null,encours=null;
-  for(const p of PAL){const s=paliers[p];if(!s)break;if(reussi(s))atteint=p;else{if(enCours(s))encours=p;break}}
+  if(M){const b=M.bilan(etatDe(paliers));atteint=b.palierAtteint;encours=b.palierEnCours}
+  else for(const p of PAL){const s=paliers[p];if(!s)break;if(reussi(s))atteint=p;else{if(enCours(s))encours=p;break}}
   let niveau,phrase;
   if(!atteint){niveau=encours?"A1 en cours":"A1 non atteint";
     phrase=encours?"Le palier A1 est presque réussi : quelques points de base sont encore à fixer.":"Les bases du niveau A1 sont à reprendre : c'est le bon point de départ."}
@@ -107,13 +118,13 @@ function terminer(){
     phrase=`Le palier ${atteint} est réussi`+(encours?`, et le palier ${encours} est en cours d'acquisition.`:atteint==="C1"?" : c'est le palier le plus haut de ce test.":".")}
   const mk={};
   S.reponses.forEach(r=>{const m=mk[r.m]||(mk[r.m]={ok:0,total:0,niveaux:[],echecs:[]});m.total++;if(r.ok)m.ok++;else if(!m.echecs.includes(r.palier))m.echecs.push(r.palier);if(!m.niveaux.includes(r.palier))m.niveaux.push(r.palier)});
-  Object.values(mk).forEach(m=>{m.statut=m.ok===m.total?"acquis":m.ok*2>=m.total?"consolider":"travailler"});
+  Object.entries(mk).forEach(([c,m])=>{m.statut=M?M.statutMarqueur(m,BANQUE[c],atteint):m.ok===m.total?"acquis":m.ok*2>=m.total?"consolider":"travailler"});
   const pos=M?M.estimer(S.reponses):null;
-  const res={v:1,date:new Date().toISOString(),niveau,phrase,palierAtteint:atteint,palierEnCours:encours,paliers,autoEval:S.auto,marqueurs:mk,
+  const res={v:1,date:new Date().toISOString(),niveau,phrase,palierAtteint:atteint,palierEnCours:encours,paliers,depart:PAL[S.dep],autoEval:S.auto,marqueurs:mk,
     theta:pos?pos.theta:null,se:pos?pos.se:null,
     reponses:S.reponses.map(r=>({id:r.id,palier:r.palier,m:r.m,t:r.t,bonne:r.bonne,choix:r.choix,ok:r.ok,e:r.e,d:r.d||0}))};
   const ok=ecrire(res);oublierEncours();
-  if(window.STOCK&&STOCK.stats)STOCK.stats.noter([{s:"test",niv:niveau,n:atteint}].concat(Object.entries(mk).map(([m,x])=>({s:"diag",m,ok:x.ok,tot:x.total}))));
+  if(window.STOCK&&STOCK.stats)STOCK.stats.noter([{s:"test",niv:niveau,n:atteint}].concat(Object.entries(mk).map(([m,x])=>({s:"diag",m,ok:x.ok,tot:x.total,st:x.statut}))));
   /* Questions déjà vues par ce profil : on les évite au prochain passage (une case dont toutes les versions ont été vues repart de zéro) */
   if(window.STOCK){const vus=new Set(STOCK.get("ga-vus")||[]);S.reponses.forEach(r=>vus.add(r.id));
     D.paliers.forEach(lv=>D.P[lv].forEach(cases=>{if(cases.every(x=>vus.has(x.id)))cases.forEach(x=>{if(!S.reponses.some(r=>r.id===x.id))vus.delete(x.id)})}));
@@ -122,7 +133,9 @@ function terminer(){
 }
 
 /* Affichage du résultat */
-function badge(st){return{acquis:'<span class="st st-acquis">Acquis</span>',consolider:'<span class="st st-consolider">À consolider</span>',travailler:'<span class="st st-travailler">À travailler</span>'}[st]||'<span class="st st-non">Non évalué</span>'}
+function badge(m){const st=m&&m.statut;
+  if(st==="partiel"){const h=PAL.filter(p=>(m.niveaux||[]).includes(p)).pop();return `<span class="st st-partiel" title="Pas encore évalué aux paliers supérieurs">Acquis jusqu'en ${esc(h||"")}</span>`}
+  return{acquis:'<span class="st st-acquis">Acquis</span>',consolider:'<span class="st st-consolider">À consolider</span>',travailler:'<span class="st st-travailler">À travailler</span>'}[st]||'<span class="st st-non">Non évalué</span>'}
 let affiche=null;
 function resultats(r,sauve){
   affiche=r;
@@ -134,8 +147,11 @@ function resultats(r,sauve){
    const tt=Math.min(PAL.length-1,best+1);$("rPhrase").insertAdjacentHTML("beforeend",` <b>Leçons, exercices et règles ouverts jusqu'au niveau ${PAL[tt]}.</b>`+(tt>t?` (votre meilleur résultat précédent est conservé)`:"")+(tt<PAL.length-1?` Le niveau ${PAL[tt+1]} et au-delà se débloqueront quand vous repasserez le test avec un meilleur résultat.`:""));}
   const ia=PAL.indexOf(r.autoEval),it=r.palierAtteint?PAL.indexOf(r.palierAtteint):-1;
   $("rAuto").innerHTML=!r.autoEval?"":"Votre auto-évaluation : <b>"+r.autoEval+"</b>. "+(ia===it?"Elle correspond au résultat du test.":ia>it?"Vous vous situez un peu plus haut que le test : la leçon et les exercices des marqueurs ci-dessous aideront à faire le point.":"Vous vous situez plus bas que le test : vous en savez sans doute plus que vous ne le pensez.");
-  $("rPaliers").innerHTML="<tr><th>Palier</th><th>Bonnes réponses</th></tr>"+PAL.map(p=>{const s=r.paliers[p];
-    return `<tr><td><b>${p}</b></td><td>${s?`<span class="barre"><i style="width:${100*s.ok/s.total}%"></i></span>${s.ok} / ${s.total} ${reussi(s)?"· réussi":enCours(s)?"· en cours":"· non réussi"}${s.seuil!=null&&Math.abs(s.seuil-Math.round(s.seuil))>0.005?` <span class="note">(seuil ${String(s.seuil).replace(".",",")}, selon la difficulté des questions)</span>`:""}`:'<span class="note">non passé</span>'}</td></tr>`}).join("");
+  const etat=etatDe(r.paliers||{});
+  $("rPaliers").innerHTML="<tr><th>Palier</th><th>Bonnes réponses</th></tr>"+PAL.map((p,k)=>{const s=r.paliers[p];
+    if(!s&&M&&M.valide(etat,k))return `<tr><td><b>${p}</b></td><td><span class="note">validé sans questions${r.depart?` (départ au palier ${esc(r.depart)}, d'après votre auto-évaluation)`:""} : un palier plus haut est réussi</span></td></tr>`;
+    const comp=s&&!reussi(s)&&enCours(s)&&M&&M.valide(etat,k);
+    return `<tr><td><b>${p}</b></td><td>${s?`<span class="barre"><i style="width:${100*s.ok/s.total}%"></i></span>${s.ok} / ${s.total} ${reussi(s)?"· réussi":comp?"· validé (palier suivant réussi)":enCours(s)?"· en cours":"· non réussi"}${s.seuil!=null&&Math.abs(s.seuil-Math.round(s.seuil))>0.005?` <span class="note">(seuil ${String(s.seuil).replace(".",",")}, selon la difficulté des questions)</span>`:""}`:'<span class="note">non passé</span>'}</td></tr>`}).join("");
   $("rPosition").innerHTML=position(r);
   const ordre=Object.keys(DOM);
   const codes=(window.APP?APP.lecons.map(l=>l.code):Object.keys(r.marqueurs));
@@ -143,14 +159,14 @@ function resultats(r,sauve){
   const liens=c=>{const l=lecon(c);return `<span class="note">${l?`<a href="${esc(l.href)}">Leçon</a> · `:""}<a href="marqueurs.html#${c}">Travailler le marqueur</a> · <a href="atelier.html#${c}">Exercices</a></span>`};
   let prio;
   if(window.RECO){prio=RECO.pourDiagnostic(r).filter(x=>x.besoin>=0.5).slice(0,6).map(x=>{const m=r.marqueurs[x.code];
-    return `<li><b>${x.code}</b> ${esc(nomMk(x.code))} ${badge(m&&m.statut)}${m?` <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span>`:""}<br><span class="note">${esc(x.raisons.join(" ; "))}</span><br>${liens(x.code)}</li>`})}
-  else{prio=Object.entries(r.marqueurs).filter(([c,m])=>m.statut!=="acquis")
+    return `<li><b>${x.code}</b> ${esc(nomMk(x.code))} ${badge(m)}${m?` <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span>`:""}<br><span class="note">${esc(x.raisons.join(" ; "))}</span><br>${liens(x.code)}</li>`})}
+  else{prio=Object.entries(r.marqueurs).filter(([c,m])=>m.statut!=="acquis"&&m.statut!=="partiel")
     .sort((a,b)=>(a[1].statut===b[1].statut?0:a[1].statut==="travailler"?-1:1)||PAL.indexOf(a[1].echecs[0])-PAL.indexOf(b[1].echecs[0]))
-    .slice(0,6).map(([c,m])=>`<li><b>${c}</b> ${esc(nomMk(c))} ${badge(m.statut)} <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span><br>${liens(c)}</li>`)}
+    .slice(0,6).map(([c,m])=>`<li><b>${c}</b> ${esc(nomMk(c))} ${badge(m)} <span class="note">d'après ${m.total} question${m.total>1?"s":""}</span><br>${liens(c)}</li>`)}
   $("rPrio").innerHTML=prio.length?prio.join(""):"<li>Aucun marqueur en difficulté sur les paliers passés. Continuez avec les leçons du niveau suivant.</li>";
   $("rMarqueurs").innerHTML=ordre.map(d=>{const cs=codes.filter(c=>c[0]===d);if(!cs.length)return"";
     return `<h4>${d} · ${DOM[d]}</h4><div class="tw"><table class="mk">`+cs.map(c=>{const m=r.marqueurs[c],l=lecon(c);
-      return `<tr><td>${c}</td><td>${l?`<a href="${esc(l.href)}">${esc(nomMk(c))}</a>`:esc(nomMk(c))}</td><td>${m?m.ok+" / "+m.total:""}</td><td>${badge(m&&m.statut)}</td></tr>`}).join("")+"</table></div>"}).join("");
+      return `<tr><td>${c}</td><td>${l?`<a href="${esc(l.href)}">${esc(nomMk(c))}</a>`:esc(nomMk(c))}</td><td>${m?m.ok+" / "+m.total:""}</td><td>${badge(m)}</td></tr>`}).join("")+"</table></div>"}).join("");
   $("rRevue").innerHTML=(r.reponses||[]).filter(x=>!x.ok).map((x,k)=>`<div class="item"><div class="q"><span class="n">${x.palier}</span><b>${x.m}</b> · ${x.t&&!x.t.startsWith("Dans")?`<span${LANGUE.attr(x.t)}>${esc(x.t)}</span>`:"Choisir la phrase correcte"}</div><div>${x.ok?'<span class="ok">Juste</span>':'<span class="bad">'+(x.choix==="Je ne sais pas"?"Je ne sais pas":"Faux")+'</span>'} Bonne réponse : <i${LANGUE.attr(x.bonne)}>${esc(x.bonne)}</i>${!x.ok&&x.choix!=="Je ne sais pas"?` (votre réponse : <i${LANGUE.attr(x.choix)}>${esc(x.choix)}</i>)`:""}</div><div class="fb">${esc(x.e)}</div></div>`).join("")||(r.reponses&&r.reponses.length?'<p class="note">Aucune erreur : rien à revoir.</p>':'<p class="note">Détail des réponses non disponible.</p>');
   $("rSauve").textContent=window.PROGRESSION&&PROGRESSION.consultation&&PROGRESSION.consultation()?"Mode consultation : ce résultat n'est pas enregistré.":sauve===false?"Votre navigateur n'a pas permis d'enregistrer ce résultat durablement : imprimez-le ou enregistrez-le en PDF pour le garder.":"Ce résultat est enregistré dans ce navigateur. Il servira de point de départ à votre progression dans les leçons.";
   ecran("e-res");

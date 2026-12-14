@@ -1,6 +1,6 @@
 /* Test de l'organisation pondérée (Node, sans dépendance).
    Lancer depuis la racine :  node sources-test/test_ponderation.js
-   Vérifie shared/mesure.js (seuils des paliers, position sur l'échelle) et shared/recommandation.js
+   Vérifie shared/mesure.js (seuils des paliers, position sur l'échelle, parcours du test, statut des marqueurs) et shared/recommandation.js
    (priorités, prérequis, marqueurs fermés ou acquis). */
 "use strict";
 const fs = require("fs");
@@ -42,6 +42,50 @@ ok(moyen.theta > -1 && moyen.theta < 0.7, `parcours moyen : position entre A2 et
 ok(M.estimer(rep("A1", 8, 12)).theta < M.estimer(rep("A1", 10, 12)).theta, "plus de bonnes réponses : position plus haute");
 ok(M.estimer(rep("A1", 12, 12).concat(rep("A2", 12, 12))).se < M.estimer(rep("A1", 12, 12)).se, "plus de réponses : incertitude plus faible");
 ok(M.niveauDe(-2 + Math.LN2 + 0.01) === "A1" && M.niveauDe(-3) === null && M.niveauDe(5) === "C1", "niveau d'une position");
+
+/* --- Parcours du test : départ, palier suivant, palier atteint --- */
+const IDX = p => M.PALIERS.indexOf(p);
+ok(M.depart(null) === 0 && M.depart("A1") === 0 && M.depart("B1") === IDX("A2") && M.depart("C1") === IDX("B2"), "départ un palier sous l'auto-évaluation");
+/* Rejoue un parcours : resultats[palier] = état obtenu si le palier est posé ; renvoie les paliers posés et le bilan */
+const parcours = (dep, resultats) => {
+  const etat = {}, poses = []; let k = dep;
+  while (k >= 0) { const p = M.PALIERS[k]; poses.push(p); etat[p] = resultats[p] || "echoue"; k = M.suite(etat, dep, k); if (poses.length > 10) break; }
+  return Object.assign({ poses: poses.join(" ") }, M.bilan(etat));
+};
+let pc = parcours(0, { A1: "reussi", A2: "echoue" });
+ok(pc.poses === "A1 A2" && pc.palierAtteint === "A1" && pc.palierEnCours === null, "départ A1 : arrêt au premier palier échoué");
+pc = parcours(0, { A1: "reussi", A2: "en_cours", B1: "reussi", B2: "reussi", C1: "echoue" });
+ok(pc.poses === "A1 A2 B1 B2 C1" && pc.palierAtteint === "B2", `étourderie en A2 rattrapée par B1 réussi : niveau B2 (${pc.poses} → ${pc.palierAtteint})`);
+pc = parcours(0, { A1: "reussi", A2: "en_cours", B1: "en_cours" });
+ok(pc.poses === "A1 A2 B1" && pc.palierAtteint === "A1" && pc.palierEnCours === "A2", "deux paliers en cours de suite : arrêt, niveau A1+");
+pc = parcours(0, { A1: "en_cours", A2: "reussi", B1: "echoue" });
+ok(pc.palierAtteint === "A2", "A1 en cours, A2 réussi : A1 et A2 validés");
+pc = parcours(IDX("A2"), { A2: "reussi", B1: "reussi", B2: "echoue" });
+ok(pc.poses === "A2 B1 B2" && pc.palierAtteint === "B1", "départ A2 réussi : A1 validé sans questions, niveau B1");
+ok(M.valide({ A2: "reussi" }, IDX("A1")), "palier non posé sous un palier réussi : validé");
+pc = parcours(IDX("B1"), { B1: "echoue", A2: "en_cours", A1: "reussi" });
+ok(pc.poses === "B1 A2 A1" && pc.palierAtteint === "A1" && pc.palierEnCours === "A2", "départ B1 échoué : le test redescend jusqu'à un palier réussi");
+pc = parcours(IDX("B1"), { B1: "echoue", A2: "echoue", A1: "echoue" });
+ok(pc.poses === "B1 A2 A1" && pc.palierAtteint === null, "tout échoué en redescendant : arrêt en A1, aucun palier atteint");
+pc = parcours(IDX("B1"), { B1: "en_cours", A2: "reussi" });
+ok(pc.poses === "B1 A2" && pc.palierAtteint === "A2" && pc.palierEnCours === "B1", "départ B1 en cours : on vérifie A2, B1 reste en cours");
+pc = parcours(0, { A1: "reussi", A2: "reussi", B1: "reussi", B2: "reussi", C1: "en_cours" });
+ok(pc.poses === "A1 A2 B1 B2 C1" && pc.palierAtteint === "B2" && pc.palierEnCours === "C1", "C1 en cours : pas de palier au-dessus pour le valider");
+
+/* --- Statut des marqueurs --- */
+const st = (ok_, total, niveaux, echecs, banque, atteint) => M.statutMarqueur({ ok: ok_, total, niveaux, echecs }, banque, atteint);
+ok(st(1, 1, ["A1"], [], ["A1", "B2", "C1"], "A1") === "partiel", "juste en A1, questions B2 et C1 non posées : partiel, pas acquis");
+ok(st(3, 3, ["A1", "B2", "C1"], [], ["A1", "B2", "C1"], "C1") === "acquis", "juste jusqu'au palier le plus haut du marqueur : acquis");
+ok(st(1, 1, ["B1"], [], ["A1", "B1"], "B2") === "acquis", "palier le plus bas validé sans questions : acquis quand même");
+ok(st(0, 1, ["B2"], ["B2"], ["A1", "B2"], "B1") === "consolider", "seule erreur au-dessus du niveau atteint : à consolider");
+ok(st(0, 1, ["A2"], ["A2"], ["A2", "B2"], "B1") === "travailler", "erreur à un palier atteint : à travailler");
+ok(st(0, 2, ["A1", "B1"], ["A1", "B1"], ["A1", "B1"], "A2") === "travailler", "erreurs dont une sous le niveau atteint : à travailler");
+ok(st(1, 2, ["A1", "B1"], ["B1"], ["A1", "B1"], "A2") === "consolider", "moitié juste : à consolider");
+ok(st(0, 1, ["A1"], ["A1"], ["A1"], null) === "travailler", "aucun palier atteint, erreur en A1 : à travailler");
+
+/* Un marqueur « partiel » compte comme non évalué dans les leçons conseillées */
+const Lp = RECO.classer({ codes: ["S-ORD"], niv: { "S-ORD": 0 }, travail: 2, ouvert: () => true, diag: { "S-ORD": { statut: "partiel", ok: 1, total: 1 } } });
+ok(Lp.length === 1 && Lp[0].besoin === P.formule.besoin.non_evalue, "partiel : besoin d'un marqueur non évalué");
 
 /* --- Pondération : couverture --- */
 const codes = APP.lecons.map(l => l.code);
