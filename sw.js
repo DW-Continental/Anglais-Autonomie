@@ -3,7 +3,7 @@
    Une nouvelle version s'installe en arrière-plan, puis attend : shared/pwa.js propose à l'élève de
    recharger (bandeau « Nouvelle version »). Ainsi, une page ouverte ne reçoit jamais les scripts
    d'une autre version au milieu d'un exercice. */
-const VERSION = "gp-74141b729f";
+const VERSION = "gp-f8f6d07b77";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
@@ -135,15 +135,18 @@ const FICHIERS = [
 "shared/diagnostic.js",
 "shared/exemples.js",
 "shared/fiches.js",
+"shared/mesure.js",
 "shared/nav.js",
 "shared/outils.js",
 "shared/polices/atkinson-hyperlegible-latin-400-normal.woff2",
 "shared/polices/atkinson-hyperlegible-latin-700-normal.woff2",
 "shared/polices/schibsted-grotesk-latin-variable.woff2",
+"shared/ponderation.js",
 "shared/progression.js",
 "shared/pwa.js",
 "shared/questions.js",
 "shared/quiz.js",
+"shared/recommandation.js",
 "shared/registre.js",
 "shared/sommaire.js",
 "shared/stockage.js",

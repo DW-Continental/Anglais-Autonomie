@@ -166,3 +166,13 @@ section.s.verrou h2{color:var(--mute)}
 .consultation{background:var(--bg);border:2px solid var(--acc);border-radius:10px;padding:10px 14px;margin:16px 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .consultation button{min-height:36px;font-size:14px}
 @media print{.appnav,.alerte-stockage,.maj-dispo,.consultation{display:none!important}}
+/* Position sur l'échelle du test diagnostic (shared/diagnostic.js) */
+.echelle{position:relative;height:44px;margin:8px 0 18px;border-bottom:2px solid var(--line)}
+.echelle .bande{position:absolute;top:10px;height:14px;background:var(--acc);opacity:.3;border-radius:7px}
+.echelle .point{position:absolute;top:8px;width:4px;height:18px;margin-left:-2px;background:var(--acc);border-radius:2px}
+.echelle .cran{position:absolute;bottom:-24px;transform:translateX(-50%);font-size:13px;color:var(--mute);font-weight:600}
+.echelle .cran::before{content:"";position:absolute;left:50%;top:-8px;height:8px;border-left:2px solid var(--line)}
+/* Prérequis et leçons conseillées (shared/recommandation.js) */
+.prereq{background:var(--bg);border-left:4px solid var(--acc);border-radius:6px;padding:10px 14px;margin:14px 0 0;font-size:15px}
+.prereq ul{margin:4px 0 0;padding-left:20px}
+.reco-raison{color:var(--mute);font-size:14px}

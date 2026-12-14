@@ -2,7 +2,8 @@
    paliers : les 5 niveaux testés. P[palier] : 12 cases par palier ; chaque case regroupe des variantes
    interchangeables (une seule est tirée par passage).
    Une question : id (palier-case-variante, à ne pas réutiliser), m (marqueur), t (phrase, ___ = trou ;
-   vide = « choisissez la phrase correcte »), o (options : la bonne réponse EN PREMIER), e (explication).
+   vide = « choisissez la phrase correcte »), o (options : la bonne réponse EN PREMIER), e (explication),
+   d (facultatif : ajustement de difficulté en logits, de -3 à 3 ; 0 = difficulté du palier, voir shared/mesure.js).
    auto : les énoncés d'auto-évaluation. Vérifié par : python3 sources-test/build_lecons.py --verifier */
 window.DIAG = {
 "paliers": ["A1", "A2", "B1", "B2", "C1"],

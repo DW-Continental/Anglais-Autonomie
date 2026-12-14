@@ -7,14 +7,14 @@ DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 
 # Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
 # de la version est dans reference/journal/).
-VERSION = '2026-12-14'
+VERSION = '2026-12-14-3'
 DATE_VERSION = "2026-12-14"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
 VERSION_NOTE = (
-    "Version du 14 décembre 2026 : référentiel comparé aux grammaires de référence (Swan, Sitayeb, Meyer, "
-    "Munro, Grellet, Gardelle, CECRL) et corrections acceptées par l'enseignant le 14 décembre 2026 : règles "
-    "précisées (if + will, concordance des temps, ordre et comparatif des adjectifs, passif, a/an, a + nom "
-    "propre, virgule devant however, variété d'anglais, doubles codes), démonstratif ajouté à N-DET 1 et "
-    "N-PRO 1, sources des leçons et des fiches corrigées. Détail dans le journal des changements."
+    "Troisième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de gravité par "
+    "marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et Q-matrix des "
+    "questions du test, doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma du journal "
+    "d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. Valeurs "
+    "proposées, à valider par l'enseignant. Détail dans le journal des changements."
 )
 
 OBJET = (
@@ -22,7 +22,7 @@ OBJET = (
     "sur le plan grammatical et pédagogique : le cadre théorique et les choix tranchés entre les ouvrages, "
     "la terminologie française et anglaise, les notations, le système des 34 marqueurs d'erreur répartis en "
     "7 domaines, la convention d'annotation des copies, le rattachement aux niveaux du CECRL, les règles "
-    "complètes de chaque marqueur et les formats des contenus. Il est autonome : on peut le fournir à une "
+    "complètes de chaque marqueur, les formats des contenus et l'organisation pondérée (poids, prérequis, mesure du test). Il est autonome : on peut le fournir à une "
     "autre application, à un agent ou à une personne sans fournir l'application elle-même. Tout contenu "
     "produit pour enrichir l'application doit employer ces termes, ces codes et ces niveaux, et respecter "
     "ces positions."
@@ -229,11 +229,15 @@ NIVEAUX_REGLES = [
     "indicatif.",
     "Test diagnostic : par paliers, de A1 à C1, 12 questions par palier, chaque question rattachée à un "
     "marqueur. Un palier est réussi à partir de 8 bonnes réponses sur 12 ; de 6 à 7, le niveau est « en cours "
-    "d'acquisition » et le test s'arrête. Le format reprend les principes du test national Ev@lang (QCM à "
+    "d'acquisition » et le test s'arrête. Ces seuils valent pour des questions de la difficulté du palier ; "
+    "chaque question peut recevoir un ajustement de difficulté, et le seuil suit alors la difficulté des "
+    "questions tirées (modèle de Rasch, section 11). Le résultat donne aussi une position sur l'échelle A1-C1 "
+    "avec sa marge d'incertitude. Le format reprend les principes du test national Ev@lang (QCM à "
     "quatre propositions, phrases à trou contextualisées, option « Je ne sais pas », résultat sur l'échelle "
     "du CECRL, aucune note).",
     "Statut d'un marqueur après le test : « acquis » si toutes ses questions sont justes, « à consolider » si "
-    "au moins la moitié le sont, « à travailler » sinon.",
+    "au moins la moitié le sont, « à travailler » sinon. Les leçons conseillées suivent la priorité de la "
+    "section 11 (besoin, fréquence, gravité, écart de niveau, prérequis).",
     "Progression : sont ouverts les marqueurs et les parties de leçon dont le niveau est inférieur ou égal "
     "au niveau atteint + 1 palier. Une leçon s'ouvre dès le niveau le plus bas qu'elle couvre (une leçon "
     "« A1-B2 » s'ouvre en A1). Le meilleur niveau atteint est conservé.",

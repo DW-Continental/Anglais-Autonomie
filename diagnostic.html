@@ -90,7 +90,7 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 <div class="bar noprint"><button type="button" id="goAuto">Commencer</button></div>
 <details><summary><b>Comment le test a été construit</b></summary>
 <p class="note">Le format reprend les principes du test national de positionnement Ev@lang (questions à choix multiple à quatre propositions, phrases à trou contextualisées, niveau des questions qui dépend des réponses précédentes, résultat exprimé sur l'échelle du CECRL, aucune note). Chaque palier correspond à un niveau du CECRL et chaque question à un des 34 marqueurs d'erreur de l'application, placé au niveau où le programme d'anglais (annexe 4) le situe. Après le test, chaque leçon s'ouvre dès le niveau le plus bas qu'elle couvre (une leçon « A1-B2 » s'ouvre en A1), pour que chacun puisse commencer par les premières activités. L'auto-évaluation reprend les descripteurs « Écrire » de la grille d'auto-évaluation du CECRL. Comme le rappellent les documents d'accompagnement d'Ev@lang, ce test ne couvre pas tout le champ des apprentissages : il ne remplace pas l'évaluation du professeur et n'évalue pas directement la production écrite.</p>
-<p class="note">Règles de calcul : un palier est réussi à partir de 8 bonnes réponses sur 12. De 6 à 7, le niveau est en cours d'acquisition et le test s'arrête. Un marqueur est « acquis » si toutes ses questions sont justes, « à consolider » si au moins la moitié le sont, « à travailler » sinon.</p>
+<p class="note">Règles de calcul : chaque question a une difficulté, celle de son palier pour l'instant. Un palier est réussi à partir de 8 bonnes réponses sur 12 quand les questions tirées ont la difficulté du palier ; le seuil baisse un peu si elles sont plus difficiles et monte si elles sont plus faciles. De 6 à 7 (même ajustement), le niveau est en cours d'acquisition et le test s'arrête. Toutes vos réponses placent ensuite votre position sur l'échelle A1-C1, avec une marge d'incertitude. Un marqueur est « acquis » si toutes ses questions sont justes, « à consolider » si au moins la moitié le sont, « à travailler » sinon. Les leçons conseillées tiennent compte de ce statut, de la fréquence et de la gravité de l'erreur, de l'écart avec votre niveau et des prérequis entre marqueurs.</p>
 </details>
 </section>
 
@@ -128,6 +128,7 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 <div class="niveau" id="rNiveau"></div>
 <p id="rPhrase"></p>
 <p id="rAuto"></p>
+<div id="rPosition"></div>
 <h3>Paliers</h3>
 <div class="tw"><table class="res-paliers" id="rPaliers"></table></div>
 <h3>À travailler en priorité</h3>
@@ -136,12 +137,15 @@ table.mk{table-layout:fixed}table.mk td:first-child{font-weight:700;color:var(--
 <p class="note">Les marqueurs des paliers non atteints ne sont pas évalués : ils viendront plus tard dans la progression. Le statut d'un marqueur repose sur les seules questions qui le testaient, souvent une ou deux (colonne du milieu) : c'est une indication, à confirmer avec les exercices de l'atelier et le regard du professeur.</p>
 <div id="rMarqueurs"></div>
 <details class="revue"><summary><b>Revoir mes erreurs et les explications</b></summary><div id="rRevue"></div></details>
-<div class="bar noprint"><button type="button" id="rImprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="ghost" id="rRefaire">Repasser le test</button></div>
+<div class="bar noprint"><button type="button" id="rImprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="ghost" id="rRefaire">Repasser le test</button><button type="button" class="ghost" id="rExporter" title="Fichier CSV sans nom : identifiant tiré au hasard, palier, question, marqueur, réussite">Exporter mes réponses (anonymes)</button></div>
 <p class="note" id="rSauve"></p>
 </section>
 </main>
 <footer>Test fondé sur les principes d'Ev@lang (positionnement en anglais, Éducation nationale et France Éducation international), sur l'échelle et la grille d'auto-évaluation du CECRL (Conseil de l'Europe) et sur les niveaux visés par l'annexe 4 du programme d'anglais. Questions rédigées pour l'application et vérifiées avec les grammaires de la <a href="bibliographie.html">bibliographie</a>.</footer>
 <script src="shared/diagnostic-donnees.js"></script>
+<script src="shared/ponderation.js"></script>
+<script src="shared/mesure.js"></script>
+<script src="shared/recommandation.js"></script>
 <script src="shared/diagnostic.js"></script>
 </body>
 </html>

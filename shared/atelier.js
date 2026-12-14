@@ -40,7 +40,11 @@ $("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEa
 const tab=p=>{$("tabE").setAttribute("aria-pressed",!p);$("tabP").setAttribute("aria-pressed",p);$("viewE").hidden=p;$("viewP").hidden=!p};
 $("tabE").addEventListener("click",()=>tab(false));$("tabP").addEventListener("click",()=>tab(true));
 let copieNotee=null;
-const parse=t=>{const out=[];(t.toUpperCase().match(/[VNSCLOT]-[A-Z]+(\s*[x×]?\s*\d+)?/g)||[]).forEach(m=>{const c=m.match(/[VNSCLOT]-[A-Z]+/)[0];const k=+(m.match(/\d+/)||[1])[0];if(R[c]){const f=out.find(o=>o.c==c);f?f.k+=k:out.push({c,k})}});return out.sort((a,b)=>b.k-a.k)};
+const parse=t=>{const out=[];(t.toUpperCase().match(/[VNSCLOT]-[A-Z]+(\s*[x×]?\s*\d+)?/g)||[]).forEach(m=>{const c=m.match(/[VNSCLOT]-[A-Z]+/)[0];const k=+(m.match(/\d+/)||[1])[0];if(R[c]){const f=out.find(o=>o.c==c);f?f.k+=k:out.push({c,k})}});/* Ordre : les erreurs les plus fréquentes dans la copie ; à égalité, le poids du marqueur (fréquence et gravité, shared/ponderation.js) */
+ const W=(window.PONDERATION&&PONDERATION.marqueurs)||{},poids=c=>W[c]?W[c].frequence+W[c].gravite:0;
+ return out.sort((a,b)=>b.k-a.k||poids(b.c)-poids(a.c))};
+/* Prérequis forts relevés dans la même copie : on les signale dans la fiche */
+const avantDans=(c,list)=>((window.PONDERATION&&PONDERATION.prerequis)||[]).filter(a=>a.vers==c&&a.type=="fort"&&list.some(o=>o.c==a.de)).map(a=>a.de);
 $("mkSheet").addEventListener("click",async()=>{
  const list=parse($("codes").value);if(!list.length){$("st2").textContent="Aucun marqueur reconnu. Écrivez par exemple : N-DET 3, V-S 2.";return}
  const b=$("mkSheet");b.disabled=true;let txt="FICHE DE REMÉDIATION\n\n",key="\nCORRIGÉ\n",h=esc(txt),hk=esc(key);const en=x=>`<span${LANGUE.attr(x)}>${esc(x)}</span>`;let n=0;
@@ -48,7 +52,8 @@ $("mkSheet").addEventListener("click",async()=>{
   $("st2").textContent=`Préparation de ${c}…`;
   let ex=[];const per=Math.min(6,2+k);
   ex=make(c,$("lv2").value,"mix",per);
-  txt+=`${c} · ${R[c][0]}${k>1?` (${k} erreurs)`:""}\nRègle : ${R[c][1]}\n`;h+=esc(`${c} · ${R[c][0]}${k>1?` (${k} erreurs)`:""}\nRègle : `)+LANGUE.marquer(R[c][1],esc)+"\n";
+  const av=avantDans(c,list),noteAv=av.length?`Revoyez d'abord : ${av.join(", ")} (prérequis).\n`:"";
+  txt+=`${c} · ${R[c][0]}${k>1?` (${k} erreurs)`:""}\n${noteAv}Règle : ${R[c][1]}\n`;h+=esc(`${c} · ${R[c][0]}${k>1?` (${k} erreurs)`:""}\n${noteAv}Règle : `)+LANGUE.marquer(R[c][1],esc)+"\n";
   ex.forEach(it=>{n++;h+=`  ${n}. ${it.t=="fix"?"Corrigez : ":""}${en(it.q)}${it.t=="mcq"&&it.o?"  ["+it.o.map(en).join(" / ")+"]":""}\n`;hk+=`${n}. ${en((it.a||[])[0]||"")}${it.w?" ("+LANGUE.marquer(it.w,esc)+")":""}\n`;txt+=`  ${n}. ${it.t=="fix"?"Corrigez : ":""}${it.q}${it.t=="mcq"&&it.o?"  ["+it.o.join(" / ")+"]":""}\n`;key+=`${n}. ${(it.a||[])[0]||""}${it.w?" ("+it.w+")":""}\n`});
   if(!ex.length){txt+="  (Pas d'exercice à ce niveau : point relevant d'un niveau CECRL plus avancé.)\n";h+="  (Pas d'exercice à ce niveau : point relevant d'un niveau CECRL plus avancé.)\n"}
   txt+="\n";h+="\n"}

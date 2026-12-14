@@ -7,7 +7,9 @@ Le registre (shared/registre.js) fait foi pour la liste des marqueurs. On vérif
   - les questions sont bien formées : leçons, fiches, « Vérifier mes acquis », test diagnostic ;
   - les liens internes mènent à une page qui existe ;
   - la banque d'exemples (sources-exemples/exemples.csv) est bien formée : marqueur connu, niveau,
-    statut, identifiant unique, cible présente dans la phrase (voir sources-exemples/banque.py).
+    statut, identifiant unique, cible présente dans la phrase (voir sources-exemples/banque.py) ;
+  - l'organisation pondérée (shared/ponderation.js) couvre les 34 marqueurs, avec des poids entre 0 et 1,
+    des prérequis entre codes connus et sans cycle, des doubles codes et une table ERRANT bien formés.
 
 Les données JS sont lues avec un vrai lecteur JSON (json.JSONDecoder.raw_decode) à partir de
 leur déclaration : la mise en forme (espaces, retours à la ligne, ce qui suit l'objet) importe peu.
@@ -104,7 +106,7 @@ def controler(racine, remplacements=None):
     except Introuvable as e:
         return [str(e)]
     codes = [c for c, _ in reg]
-    for bloc in (_lecons, _marqueurs, _questions, _diagnostic, _liens, _exemples):
+    for bloc in (_lecons, _marqueurs, _questions, _diagnostic, _ponderation, _liens, _exemples):
         try:
             err += bloc(racine, lire, existe, reg, codes)
         except Introuvable as e:
@@ -208,6 +210,71 @@ def _diagnostic(racine, lire, existe, reg, codes):
                 t = q.get("t", "")
                 if t and "___" not in t and not t.startswith("Dans"):
                     err.append(f"{ici} : la phrase n'a pas de trou ___")
+                if "d" in q and not (isinstance(q["d"], (int, float)) and -3 <= q["d"] <= 3):
+                    err.append(f"{ici} : ajustement de difficulté d hors de [-3, 3]")
+    return err
+
+
+def lire_ponderation(lire):
+    return _objet(lire("shared/ponderation.js"), r"\bwindow\.PONDERATION\s*=\s*(?=\{)", "shared/ponderation.js")
+
+
+def _ponderation(racine, lire, existe, reg, codes):
+    """Poids des marqueurs, graphe de prérequis, doubles codes, correspondance ERRANT, réglages du test."""
+    p = lire_ponderation(lire)
+    ou = "shared/ponderation.js"
+    err = []
+    m = p.get("marqueurs") or {}
+    for c in codes:
+        if c not in m:
+            err.append(f"{ou} : pas de poids pour {c}")
+    for c, w in m.items():
+        if c not in codes:
+            err.append(f"{ou} : marqueur inconnu {c}")
+        for k in ("frequence", "gravite"):
+            v = w.get(k)
+            if not (isinstance(v, (int, float)) and 0 <= v <= 1):
+                err.append(f"{ou} : {c}.{k} doit être un nombre entre 0 et 1")
+    suivants, vus = {}, set()
+    for a in p.get("prerequis") or []:
+        de, vers = a.get("de"), a.get("vers")
+        if de not in codes or vers not in codes or de == vers:
+            err.append(f"{ou} : prérequis {de} → {vers} invalide")
+            continue
+        if a.get("type") not in ("fort", "utile"):
+            err.append(f"{ou} : prérequis {de} → {vers} : type « fort » ou « utile » attendu")
+        if (de, vers) in vus:
+            err.append(f"{ou} : prérequis {de} → {vers} en double")
+        vus.add((de, vers))
+        suivants.setdefault(de, []).append(vers)
+    etat = {}
+
+    def cycle(c):
+        if etat.get(c) == 1:
+            return True
+        if etat.get(c) == 2:
+            return False
+        etat[c] = 1
+        r = any(cycle(s) for s in suivants.get(c, []))
+        etat[c] = 2
+        return r
+    if any(cycle(c) for c in list(suivants)):
+        err.append(f"{ou} : le graphe de prérequis contient un cycle")
+    for d in p.get("doubles_codes") or []:
+        if len(d.get("paire", [])) != 2 or any(c not in codes for c in d["paire"]):
+            err.append(f"{ou} : double code invalide {d.get('paire')}")
+    for e in p.get("errant") or []:
+        if not e.get("etiquette") or not e.get("codes") or any(c not in codes for c in e["codes"]):
+            err.append(f"{ou} : correspondance ERRANT invalide {e.get('etiquette')}")
+    for c in p.get("errant_sans_equivalent") or []:
+        if c not in codes:
+            err.append(f"{ou} : code inconnu dans errant_sans_equivalent : {c}")
+    t = p.get("test") or {}
+    if list((t.get("echelle") or {}).keys()) != ["A1", "A2", "B1", "B2", "C1"]:
+        err.append(f"{ou} : test.echelle doit donner A1, A2, B1, B2, C1 dans l'ordre")
+    coef = (p.get("formule") or {}).get("coefficients") or {}
+    if abs(sum(coef.values()) - 1) > 1e-9:
+        err.append(f"{ou} : les coefficients de la formule doivent faire 1")
     return err
 
 
