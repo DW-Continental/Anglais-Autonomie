@@ -231,27 +231,61 @@ footer .sources summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .schema li+li::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}
 .cta{width:100%;justify-content:center}
 }
-/* Accueil sur téléphone : textes plus compacts, pour voir les deux entrées plus vite */
+/* Téléphone (600 px et moins) : textes plus compacts sur toutes les pages.
+   Les styles propres à une page sont écrits dans la page, après cette feuille : les sélecteurs commençant
+   par « body » l'emportent sur eux. Le mode « Lecture facilitée » garde ses grandes tailles (sélecteurs plus forts). */
 @media (max-width:600px){
-body.accueil{font-size:15px;line-height:1.5}
-.accueil header{padding-top:18px}
-.accueil h1{font-size:25px;line-height:1.15;margin-bottom:4px}
-.accueil header p{font-size:14px}
-.accueil h2{font-size:20px}
-.accueil h3,.accueil #leconsList h3.dom{font-size:17px}
-.accueil .entrees{gap:12px;margin:14px 0}
-.accueil .entree,.accueil section.s{padding:16px}
-.accueil section.s{margin:14px 0}
-.accueil .entree-q{font-size:11px}
-.accueil .cta{font-size:16px;min-height:46px;padding:8px 18px}
-.accueil .cta-meta,.accueil .note,.accueil .pv-note{font-size:13px}
-.accueil #cherche{font-size:16px;min-height:44px}
-.accueil .card{padding:12px 14px}
-.accueil .card.etape{padding:12px 14px 12px 52px}
-.accueil .card .etape-n{top:12px;left:14px}
-.accueil .card b{font-size:16px}
-.accueil .card span{font-size:13px}
-.accueil .schema-c{font-size:14px}
-.accueil .tuiles b{font-size:22px}
-.accueil .puce{min-height:32px;font-size:13px}
+body{font-size:15px;line-height:1.5}
+header,main,footer{padding-left:14px;padding-right:14px}
+header{padding-top:18px}
+h1{font-size:25px;line-height:1.15;margin-bottom:4px}
+h2{font-size:20px}
+h3{font-size:17px;margin:18px 0 6px}
+header p{font-size:14px}
+section.s{padding:16px;margin:14px 0}
+button{font-size:15px}
+table{font-size:14px}
+th{font-size:12px}
+.box{font-size:14px;padding:8px 12px}
+.formula{padding:8px 12px}
+.fb{font-size:14px}
+.score{font-size:17px}
+.lv{font-size:12px}
+footer{font-size:13px}
+.cards{gap:10px}
+.card{padding:12px 14px}
+.card b{font-size:16px}
+.card span{font-size:13px}
+.card .code{font-size:13px}
+.verrou-box{padding:12px 14px}
+.verrou-box b{font-size:16px}
+.pv-note,.prereq{font-size:13px}
+.reco-raison{font-size:13px}
+.ex-phrase{font-size:16px}
+.ex-meta,.ex-note{font-size:13px}
+.sommaire{margin:18px 0 28px}
+.sommaire h2{font-size:22px}
+.sommaire h3{font-size:18px;margin:24px 0 8px}
+.sommaire li>a{font-size:16px;padding:10px 2px}
+.sommaire .num{font-size:14px}
+.retour,.suite{font-size:14px}
+body .note,body.accueil .note{font-size:13px}
+input,select,textarea{font-size:16px}
+body .question{font-size:18px}
+body .choix button{font-size:16px;min-height:46px}
+body .paliers span{font-size:13px}
+body .bib .use,body .mklink{font-size:13px}
+/* Accueil */
+.entrees{gap:12px;margin:14px 0}
+.entree{padding:16px}
+.entree-q{font-size:11px}
+#leconsList h3.dom{font-size:17px}
+.cta{font-size:16px;min-height:46px;padding:8px 18px}
+.cta-meta{font-size:13px}
+#cherche{font-size:16px;min-height:44px}
+.card.etape{padding:12px 14px 12px 52px}
+.card .etape-n{top:12px;left:14px}
+.schema-c{font-size:14px}
+.tuiles b{font-size:22px}
+.puce{min-height:32px;font-size:13px}
 }
