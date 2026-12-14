@@ -176,3 +176,58 @@ section.s.verrou h2{color:var(--mute)}
 .prereq{background:var(--bg);border-left:4px solid var(--acc);border-radius:6px;padding:10px 14px;margin:14px 0 0;font-size:15px}
 .prereq ul{margin:4px 0 0;padding-left:20px}
 .reco-raison{color:var(--mute);font-size:14px}
+
+/* ---- Accueil (index.html) : double entrée, progression, méthode, étapes, catalogue filtrable ---- */
+.entrees{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:22px 0}
+.entree{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.entree-diag{border:2px solid var(--acc)}
+.entree-q{margin:0 0 6px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.entree h2{margin-bottom:8px}
+.entree h2 label{cursor:pointer}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;line-height:1.25;margin:8px 0 0;border-radius:8px;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:18px;text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+.cta::after{content:"→";margin-left:10px}
+.cta-meta{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lien-fort{display:inline-block;margin-top:10px;font-weight:600;color:var(--acc)}
+#cherche{width:100%;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#cherche:focus{border-color:var(--acc);outline:none}
+.resultats{list-style:none;margin:8px 0 0;padding:0}
+.resultats li{border-bottom:1px solid var(--line)}
+.resultats li.note{border:0;padding:8px 0;font-size:15px;color:var(--mute)}
+.resultats a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none}
+.resultats a:hover,.resultats a:focus-visible{background:var(--bg)}
+.resultats .code{color:var(--acc);font-weight:700;margin-right:4px}
+.resultats .note{color:var(--mute);font-size:14px;white-space:nowrap}
+.accueil .note{color:var(--mute);font-size:15px}
+#etatDepart .pv-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tuiles{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tuiles li{background:var(--bg);border-radius:10px;padding:12px 14px}
+.tuiles b{display:block;font-size:28px;line-height:1.2}
+.tuiles span{font-size:14px;color:var(--mute)}
+.jauge{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.jauge i{display:block;height:100%;background:var(--ok)}
+.schema{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:sch}
+.schema li{position:relative;background:var(--bg);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.schema li+li::before{content:"→";position:absolute;left:-10px;top:50%;transform:translate(-50%,-50%);color:var(--acc);font-weight:700;font-size:20px}
+.schema-t{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.schema-c{font-size:16px}
+.schema s{text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.code-mk{color:var(--acc)}
+.etapes{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card.etape{position:relative;height:100%;padding-top:50px}
+.card .etape-n{position:absolute;top:14px;left:16px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on-acc);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.card.etape.verrou .etape-n{background:var(--mute)}
+.filtres{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.puce{min-height:36px;padding:0 12px;font-size:14px;font-weight:600;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px}
+.puce[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#leconsList h3.dom{font-size:22px;line-height:1.2;margin:26px 0 4px}
+.card.lecon{display:flex;flex-direction:column;gap:2px}
+.card .lecon-meta{margin-top:auto;padding-top:6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.card .fait{color:var(--ok);font-weight:700}
+footer .sources{border-top:1px solid var(--line);padding-top:12px}
+footer .sources summary{cursor:pointer;font-weight:600;color:var(--ink)}
+@media (max-width:760px){
+.entrees,.etapes,.schema{grid-template-columns:1fr}
+.schema li+li::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}
+.cta{width:100%;justify-content:center}
+}
