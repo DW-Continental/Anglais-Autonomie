@@ -7,14 +7,14 @@ DEPOT = "https://github.com/DW-Continental/Anglais-Autonomie"
 
 # Version du référentiel : à changer à la main à chaque version publiée (le journal des changements
 # de la version est dans reference/journal/).
-VERSION = '2026-12-14-3'
+VERSION = '2026-12-14-4'
 DATE_VERSION = "2026-12-14"   # date ISO de la version (le champ version peut porter un suffixe : -2…)
 VERSION_NOTE = (
-    "Troisième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de gravité par "
-    "marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et Q-matrix des "
-    "questions du test, doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma du journal "
-    "d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. Valeurs "
-    "proposées, à valider par l'enseignant. Détail dans le journal des changements."
+    "Quatrième version du 14 décembre 2026 : organisation pondérée (section 11). Poids de fréquence et de "
+    "gravité par marqueur, graphe de prérequis entre marqueurs et parties de leçon, difficulté a priori et "
+    "Q-matrix des questions du test, doubles codes à suivre, correspondance avec les étiquettes ERRANT, schéma "
+    "du journal d'annotation anonyme. Le seuil des paliers du test suit la difficulté des questions tirées. "
+    "Valeurs proposées, à valider par l'enseignant. Détail dans le journal des changements."
 )
 
 OBJET = (
@@ -275,7 +275,7 @@ REGLES_ANALYSE = [
     ('Proposition absolue (*his voice shaking with anger*)',
      'Bases 6, « Les propositions non finies »',
      '—', 'C1', 'aucune source'),
-    ('Ellipses : auxiliaire seul, sujet non répété, question tag',
+    ('Ellipses : auxiliaire seul, sujet non répété (le question tag est B1, en V-AUX 3)',
      'Bases 6, « Les ellipses » ; T-REP 3',
      'B2', None, 'EGP A1-B2 ; T-REP 3'),
     ('Discours direct et incise',
@@ -392,7 +392,7 @@ REGLES_ANALYSE = [
     ('*as* conjonction de temps ou de cause',
      'Bases 6, « Les emplois de as »',
      'B1', None, 'EGP B1'),
-    ('*the same … as*, *such … as*, *regard … as*',
+    ('*the same … as* + proposition, *such … as*, *regard … as* (*the same* + nom + *as* : B1, L-CALQ)',
      'Bases 6, « Les emplois de as »',
      'B2', None, 'EGP B2'),
     ('Dialecte et langue populaire écrite',
