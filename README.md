@@ -35,7 +35,7 @@ Une leçon fait aussi partie du référentiel grammatical (`reference/`) : aprè
 | Fiches « Travailler un marqueur » | `marqueurs/*.html`, une par marqueur, chargée à l'ouverture ; les titres sont dans `marqueurs.html` |
 | Questions du test diagnostic | `shared/diagnostic-donnees.js` (une question par ligne, bonne réponse en premier) |
 | Poids des marqueurs, prérequis, doubles codes, table ERRANT, réglages de la mesure du test | `shared/ponderation.js` (propositions à valider ; repris en section 11 du référentiel) |
-| Questions de « Vérifier mes acquis » | `shared/questions.js` |
+| Questions de « Contrôle rapide » | `shared/questions.js` |
 | Règles courtes de l'atelier | `shared/atelier-regles.js` |
 | Générateurs d'exercices de l'atelier | `shared/atelier-generateurs.js` (sans accès à la page, testé par `sources-test/test_atelier.js`) |
 | Interface de l'atelier | `shared/atelier.js` |

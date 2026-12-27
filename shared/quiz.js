@@ -1,4 +1,4 @@
-/* Questions d'auto-vérification réutilisables (leçons, fiches de marqueurs, « Vérifier mes acquis »).
+/* Questions d'auto-vérification réutilisables (leçons, fiches de marqueurs, « Contrôle rapide »).
    Format d'une question : [question, [options], bonne réponse, explication].
    - Leçons et fiches : <div class="quiz" data-q="nom"></div> et window.QUIZ = { nom: [questions…] } ;
      QUIZ_RENDRE(racine) construit les questionnaires présents.
