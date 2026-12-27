@@ -25,7 +25,7 @@
       if (l.code && n >= 0) NIV[l.code] = n;
     });
   }
-  var LIBRES = ["index.html", "diagnostic.html", "bibliographie.html", "profil.html", "stats.html", ""];
+  var LIBRES = ["index.html", "diagnostic.html", "bibliographie.html", "profil.html", "stats.html", "lecons.html", "mes-acquis.html", "carnet.html", "bilan.html", ""];
   var page = (location.pathname.split("/").pop() || "index.html");
   var S = window.STOCK || { get: function () { return null; }, set: function () {}, surChange: function () {} };
 
@@ -202,15 +202,15 @@
       if (h) { var p = document.createElement("p"); p.className = "pv-note pv-ajout"; p.innerHTML = "🔒 " + texteNiveau() + " Les marqueurs et niveaux au-delà se débloquent en repassant le test." + lienTest(); h.appendChild(p); }
     }
 
-    /* Accueil */
-    if (page === "index.html" || page === "") {
+    /* Accueil et catalogue des leçons */
+    if (page === "index.html" || page === "" || page === "lecons.html") {
       document.querySelectorAll("#leconsList .card").forEach(function (a) {
         var m = /([VNSCLOT]-[A-Z]+)/.exec(a.textContent); if (!m || ouvert(m[1])) return;
         a.classList.add("verrou"); a.setAttribute("aria-disabled", "true"); a.setAttribute("data-href", a.getAttribute("href")); a.removeAttribute("href"); a.setAttribute("role", "link"); a.tabIndex = 0;
         var sp = a.querySelector(".code"); if (sp) sp.setAttribute("data-niv", d ? niveauDe(m[1]) : "après le test");
         a.title = d ? "Se débloque au niveau " + niveauDe(m[1]) : "Passez d'abord le test diagnostic";
       });
-      if (!d) document.querySelectorAll("#modules .card, #etapes .card").forEach(function (a) {
+      if (!d) document.querySelectorAll("#modules .card").forEach(function (a) {
         var h = (a.getAttribute("href") || "").split("#")[0];
         if (LIBRES.indexOf(h) < 0) { a.classList.add("verrou"); a.title = "Passez d'abord le test diagnostic"; }
       });

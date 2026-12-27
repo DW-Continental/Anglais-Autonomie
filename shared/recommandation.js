@@ -5,7 +5,7 @@
    - RECO.classer(entree) : cœur du calcul, sans page ni stockage (testé par sources-test/test_ponderation.js) ;
    - RECO.pourDiagnostic(resultat) : classement pour un résultat du test et les copies du profil actif ;
    - RECO.prerequis(code) / RECO.suites(code) : arêtes du graphe autour d'un marqueur.
-   Sur une page de leçon, affiche les prérequis ; sur l'accueil, les trois leçons conseillées (#reco). */
+   Sur une page de leçon, affiche les prérequis. L'accueil (shared/accueil.js) propose la première leçon du classement. */
 (function (G) {
   var P = G.PONDERATION || { formule: { coefficients: {}, besoin: {} }, marqueurs: {}, prerequis: [] };
   var F = P.formule, K = F.coefficients, B = F.besoin;
@@ -111,17 +111,5 @@
     h.appendChild(p);
   }
 
-  /* Accueil : les trois leçons conseillées */
-  function accueil() {
-    var box = document.getElementById("reco");
-    if (!box) return;
-    var d = G.STOCK && G.STOCK.profils && G.STOCK.profils.actif() ? G.STOCK.get("ga-diagnostic") : null;
-    var liste = d ? pourDiagnostic(d).filter(function (x) { return x.besoin >= 0.5; }).slice(0, 3) : [];
-    box.hidden = !liste.length;
-    box.innerHTML = liste.length ? "<h2>Leçons conseillées</h2><p class=\"note\">D'après votre test et vos copies : besoin, fréquence et gravité de l'erreur, écart avec votre niveau, prérequis d'abord.</p><ol class=\"prio\">" +
-      liste.map(function (x) { return "<li>" + lien(x.code) + '<br><span class="reco-raison">' + esc(x.raisons.join(" ; ")) + "</span></li>"; }).join("") + "</ol>" : "";
-  }
-  function afficher() { encadreLecon(); accueil(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", afficher); else afficher();
-  if (G.STOCK && G.STOCK.surChange) G.STOCK.surChange(function () { accueil(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", encadreLecon); else encadreLecon();
 })(typeof window !== "undefined" ? window : globalThis);

@@ -21,14 +21,14 @@
    Le code d'un profil évite qu'un camarade ouvre ou supprime un profil par erreur ou par jeu sur un poste
    partagé. Ce n'est pas une protection forte : les données restent lisibles dans le navigateur. */
 (function () {
-  var PAR_PROFIL = ["ga-diagnostic", "ga-progression", "ga-affichage", "ga-vus", "ga-stats", "ga-diag-encours"];
+  var PAR_PROFIL = ["ga-diagnostic", "ga-progression", "ga-affichage", "ga-vus", "ga-stats", "ga-diag-encours", "ga-carnet", "ga-phrases"];
   /* Journal d'activité (« ga-stats ») : { v, majLe, j: [entrées] }, une entrée par série corrigée,
      leçon ou fiche ouverte, test passé ou copie analysée. t : date (ms) ; s : source ; m : marqueur ;
      k : précision (partie des Bases, page) ; n : niveau ; ok / tot : bonnes réponses / questions. */
   /* 1 500 entrées : environ 100 Ko par profil, pour que trente profils tiennent dans le
      stockage d'un navigateur partagé (5 Mo en général). */
   var MAX_JOURNAL = 1500;
-  var SOURCES = ["atelier", "lecon", "fiche", "acquis", "vue", "test", "diag", "copie"];
+  var SOURCES = ["atelier", "lecon", "fiche", "acquis", "vue", "test", "diag", "copie", "rappel"];
   function idEntree(e) { return [e.t, e.s, e.m || "", e.k || ""].join("|"); }
   /* Une entrée venue d'une sauvegarde importée ou de l'espace en ligne n'est pas sûre : on ne garde
      que des champs du bon type (la page de statistiques les affiche dans du HTML). */
@@ -303,6 +303,19 @@
           else if (local == null) ecrireUne(c, v);
           else if (k === "ga-diagnostic") { if (date(v) > date(local)) ecrireUne(c, v); }
           else if (k === "ga-progression") { if ((v.meilleur == null ? -1 : v.meilleur) > (local.meilleur == null ? -1 : local.meilleur)) ecrireUne(c, v); }
+          else if (k === "ga-carnet") {
+            /* Missions en cours : le carnet modifié en dernier ; missions terminées : celles des deux côtés */
+            var recent = date(v) > date(local) ? v : local, vues = {};
+            ecrireUne(c, Object.assign({}, recent, { finies: [].concat(local.finies || [], v.finies || []).filter(function (x) {
+              var id = x && x.id + "|" + x.t; return x && !vues[id] && (vues[id] = 1);
+            }) }));
+          }
+          else if (k === "ga-phrases" && Array.isArray(v.l) && Array.isArray(local.l)) {
+            var deja = {};
+            ecrireUne(c, { majLe: new Date().toISOString(), l: local.l.concat(v.l).filter(function (x) {
+              var id = x && [x.m, x.avant, x.apres].join("|"); return x && !deja[id] && (deja[id] = 1);
+            }).sort(function (a, b) { return a.t - b.t; }) });
+          }
           else if (k === "ga-vus" && Array.isArray(v) && Array.isArray(local)) ecrireUne(c, local.concat(v.filter(function (x) { return local.indexOf(x) < 0; })));
         });
         memoNom(); sauverEnLigne();

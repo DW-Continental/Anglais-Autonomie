@@ -3,14 +3,16 @@
    Une nouvelle version s'installe en arrière-plan, puis attend : shared/pwa.js propose à l'élève de
    recharger (bandeau « Nouvelle version »). Ainsi, une page ouverte ne reçoit jamais les scripts
    d'une autre version au milieu d'un exercice. */
-const VERSION = "gp-b6ee42ce25";
+const VERSION = "gp-5267dafd9c";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",
 "bases.html",
 "bibliographie.html",
+"bilan.html",
 "captures/accueil-mobile.webp",
 "captures/lecon-large.webp",
+"carnet.html",
 "diagnostic.html",
 "exemples.html",
 "exemples/c-cond.json",
@@ -88,6 +90,7 @@ const FICHIERS = [
 "lecon-v-pass.html",
 "lecon-v-s.html",
 "lecon-v-t.html",
+"lecons.html",
 "manifest.webmanifest",
 "marqueurs.html",
 "marqueurs/c-cond.html",
@@ -124,18 +127,25 @@ const FICHIERS = [
 "marqueurs/v-pass.html",
 "marqueurs/v-s.html",
 "marqueurs/v-t.html",
+"mes-acquis.html",
 "profil.html",
 "regles.html",
+"shared/accueil.js",
 "shared/affichage.js",
 "shared/atelier-generateurs.js",
 "shared/atelier-regles.js",
 "shared/atelier.js",
+"shared/bilan.js",
+"shared/carnet.js",
 "shared/correction.js",
 "shared/diagnostic-donnees.js",
 "shared/diagnostic.js",
 "shared/exemples.js",
+"shared/familles.js",
 "shared/fiches.js",
+"shared/mes-acquis.js",
 "shared/mesure.js",
+"shared/missions.js",
 "shared/nav.js",
 "shared/outils.js",
 "shared/polices/atkinson-hyperlegible-latin-400-normal.woff2",
@@ -146,11 +156,14 @@ const FICHIERS = [
 "shared/pwa.js",
 "shared/questions.js",
 "shared/quiz.js",
+"shared/rappel.js",
+"shared/recherche.js",
 "shared/recommandation.js",
 "shared/registre.js",
 "shared/sommaire.js",
 "shared/stockage.js",
 "shared/style.css",
+"shared/suivi.js",
 "stats.html"
 ];
 const BASE = new URL("./", self.location).pathname;
