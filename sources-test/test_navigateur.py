@@ -387,17 +387,17 @@ class Navigateur(unittest.TestCase):
 
     def test_hors_ligne_puis_nouvelle_version(self):
         ctx = self.nav.new_context(locale="fr-FR")
+        sw = os.path.join(self.site, "sw.js")
+        with open(sw, encoding="utf-8") as f:
+            texte = f.read()
         try:
             p = self.page(ctx)
             self.aller(p, "index.html")
-            p.wait_for_function("navigator.serviceWorker.controller!==null", timeout=20000)
+            p.wait_for_function("()=>navigator.serviceWorker.controller!==null", timeout=20000)
             ctx.set_offline(True)
             for chemin in ("lecon-v-t.html", "marqueurs.html", "exemples/v-s.json"):
                 self.assertEqual(p.goto(self.base + chemin).status, 200, chemin)
             ctx.set_offline(False)
-            sw = os.path.join(self.site, "sw.js")
-            with open(sw, encoding="utf-8") as f:
-                texte = f.read()
             with open(sw, "w", encoding="utf-8") as f:
                 f.write(re.sub(r'const VERSION = "[^"]*";', 'const VERSION = "gp-test-maj";', texte))
             self.aller(p, "index.html")
@@ -407,11 +407,17 @@ class Navigateur(unittest.TestCase):
             self.assertEqual(len(p.evaluate("caches.keys()")), 2)
             with p.expect_navigation(timeout=20000):
                 p.click(".maj-dispo button:has-text('Mettre à jour')")
-            p.wait_for_function("caches.keys().then(k=>k.length===1&&k[0]==='gp-test-maj')", timeout=20000)
+            # Pas de wait_for_function ici : il n'attend pas le résultat d'une promesse.
+            for _ in range(100):
+                caches = p.evaluate("()=>caches.keys()")
+                if caches == ["gp-test-maj"]:
+                    break
+                p.wait_for_timeout(200)
+            self.assertEqual(caches, ["gp-test-maj"])
             self.assertEqual(p.locator(".maj-dispo").count(), 0)
         finally:
             ctx.close()
-            with open(os.path.join(self.site, "sw.js"), "w", encoding="utf-8") as f:
+            with open(sw, "w", encoding="utf-8") as f:
                 f.write(texte)
 
 
