@@ -346,6 +346,7 @@ class Navigateur(unittest.TestCase):
         p.click(".appnav .menu-btn")
         self.assertTrue(p.is_visible(".appnav .liens a[href='atelier.html']"))
         self.assertEqual(p.get_attribute(".appnav .menu-btn", "aria-expanded"), "true")
+        self.assertTrue(p.is_visible(".appnav .liens a[href='mes-acquis.html']"))
         p.keyboard.press("Escape")
         self.assertFalse(p.is_visible(".appnav .liens a[href='atelier.html']"))
 
