@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Vue d'ensemble des 34 points de grammaire en sphères ou en arbre : pas encore vu, en cours, solide, durable, à vérifier.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Grammaire anglaise · Parcours">
+<meta property="og:title" content="Mes acquis">
+<meta property="og:description" content="Vue d'ensemble des 34 points de grammaire en sphères ou en arbre : pas encore vu, en cours, solide, durable, à vérifier.">
+<meta property="og:url" content="https://dw-continental.github.io/Anglais-Autonomie/mes-acquis.html">
+<meta property="og:image" content="https://dw-continental.github.io/Anglais-Autonomie/icons/icon-512.png">
+<!-- fin de l'entête générée -->
+<title>Mes acquis</title>
+<meta name="claude:search" content="Vue d'ensemble des 34 points de grammaire en sphères ou en arbre : pas encore vu, en cours, solide, durable, à vérifier.">
+<link rel="stylesheet" href="shared/style.css">
+<script src="shared/outils.js"></script>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<script src="shared/familles.js" defer></script>
+<script src="shared/missions.js" defer></script>
+<script src="shared/suivi.js" defer></script>
+<script src="shared/mes-acquis.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b02e17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body class="espace">
+<header>
+<a class="vers-accueil" href="index.html">Ma prochaine étape</a>
+<h1>Mes acquis</h1>
+<p>Plus une sphère est grande, mieux le point est installé. Elle grandit quand vous réussissez à nouveau, un autre jour.</p>
+</header>
+<main>
+<p class="carte-simple" id="sansProfil" hidden>Vos acquis sont rangés dans votre profil. <a href="profil.html?retour=mes-acquis.html">Créer ou choisir mon profil</a></p>
+<div class="bascule" role="group" aria-label="Choisir la vue"><button type="button" id="vueSpheres" aria-pressed="true">Sphères</button><button type="button" id="vueArbre" aria-pressed="false">Arbre</button></div>
+<div id="spheres"><div class="scene-cadre" id="cadre"><div class="scene" id="scene"></div></div><div class="fiche-point" id="fiche" aria-live="polite" hidden></div></div>
+<section class="arbre" id="arbre" hidden></section>
+<div class="legende-spheres" id="legende"></div>
+<details class="regle-spheres"><summary>Comment une sphère grandit</summary>
+<p>Une série est réussie avec au moins 4 bonnes réponses sur 5 (80 %), dans S'entraîner, dans une leçon, dans une fiche ou dans un rappel de l'accueil. Le test diagnostic met un point « en cours », sans le compter comme réussi.</p>
+<ul><li><b>Solide</b> : réussi deux jours différents.</li><li><b>Durable</b> : encore réussi au moins une semaine plus tard.</li><li><b>À vérifier</b> : pas de réussite depuis 7 jours (30 jours pour un point durable), ou une erreur depuis.</li></ul>
+</details>
+</main>
+</body>
+</html>

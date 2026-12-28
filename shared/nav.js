@@ -4,8 +4,8 @@
 (function () {
   var A = window.APP; if (!A) return;
   var page = (location.pathname.split("/").pop() || "index.html");
-  var links = [["index.html", "Accueil"]].concat(A.modules.map(function (m) { return [m.href, m.titre]; }));
-  if (A.lecons.length) links.push(["index.html#lecons", "Leçons"]);
+  var links = [["index.html", "Accueil"], ["mes-acquis.html", "Mes acquis"]].concat(A.modules.map(function (m) { return [m.href, m.titre]; }));
+  if (A.lecons.length) links.push(["lecons.html", "Leçons"]);
   var nav = document.createElement("nav");
   nav.className = "appnav"; nav.setAttribute("aria-label", "Navigation de l'application");
   var inner = document.createElement("div"); inner.className = "appnav-in";

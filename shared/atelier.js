@@ -36,7 +36,8 @@ $("check").addEventListener("click",()=>{let ok=0,cmpN=0,rep=0;const code=$("mk"
  if(!items._note&&window.STOCK&&STOCK.stats&&rep>cmpN){items._note=true;STOCK.stats.noter({s:"atelier",m:code,n:$("lv").value,ok,tot:rep-cmpN})}});
 const run=()=>{items=make($("mk").value,$("lv").value,$("ty").value,+$("nb").value);$("st").textContent=items.length?`${items.length} phrases tirées.`+(items.length<+$("nb").value?" La banque de ce marqueur est encore petite.":"")+($("ty").value!="mix"&&items.some(it=>it.t!=$("ty").value)?" Ce marqueur n'a pas assez d'exercices du type choisi : d'autres types sont mélangés à la série.":""):"Pas d'exercice pour ce marqueur à ce niveau : ce point relève d'un niveau CECRL plus avancé.";render()};
 $("gen").addEventListener("click",run);
-$("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEach(x=>$(x).addEventListener("change",run));{const h=decodeURIComponent(location.hash.slice(1));if(R[h])$("mk").value=h}showRule();run();window.addEventListener("DOMContentLoaded",showRule);
+$("mk").addEventListener("change",()=>{showRule();run()});["lv","ty","nb"].forEach(x=>$(x).addEventListener("change",run));/* Ancre : atelier.html#V-T, ou #V-T@B2 pour choisir aussi le niveau (depuis « Mes acquis ») */
+{const [h,niv]=decodeURIComponent(location.hash.slice(1)).split("@");if(R[h])$("mk").value=h;if([...$("lv").options].some(o=>o.value===niv))$("lv").value=niv}showRule();run();window.addEventListener("DOMContentLoaded",showRule);
 const tab=p=>{$("tabE").setAttribute("aria-pressed",!p);$("tabP").setAttribute("aria-pressed",p);$("viewE").hidden=p;$("viewP").hidden=!p};
 $("tabE").addEventListener("click",()=>tab(false));$("tabP").addEventListener("click",()=>tab(true));
 let copieNotee=null;

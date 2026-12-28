@@ -61,7 +61,7 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <section class="s">
 <h2 id="titreActif">Qui êtes-vous ?</h2>
 <p id="etatActif"></p>
-<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="stats.html">📊 Mes statistiques</a><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="btnCode">Ajouter un code</button><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
+<div class="bar" id="actionsActif" hidden><a class="lessonlink" href="index.html">Ma prochaine étape</a><a class="lessonlink" href="mes-acquis.html">Mes acquis</a><a class="lessonlink" href="carnet.html">Mon carnet</a><a class="lessonlink" href="bilan.html">Mon bilan</a><a class="lessonlink" href="stats.html">📊 Mes statistiques</a><a class="lessonlink" href="diagnostic.html" id="lienTest">Passer le test diagnostic</a><button type="button" class="ghost petit" id="btnCode">Ajouter un code</button><button type="button" class="ghost petit" id="quitter">Changer de profil</button></div>
 <form class="creer" id="formCode" hidden autocomplete="off"><div id="blocAncien"><label for="ancienCode">Code actuel</label><input id="ancienCode" class="code4" inputmode="numeric" maxlength="4" autocomplete="off"></div><div><label for="nouveauCode">Nouveau code (vide : retirer le code)</label><input id="nouveauCode" class="code4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></div><button type="submit">Enregistrer le code</button><button type="button" class="ghost" id="annulerCode">Annuler</button></form>
 <h3>Profils sur cet appareil</h3>
 <ul class="profils" id="liste"></ul>
@@ -88,7 +88,7 @@ button.danger{background:none;color:var(--bad);border:2px solid var(--bad)}
 <div class="bar"><button type="button" class="ghost" id="importer">Reprendre ce code</button></div>
 </section>
 <details><summary><b>Ce qui est enregistré</b></summary>
-<p class="note">Seulement le pseudo, le code s'il y en a un (sous forme d'empreinte, jamais en clair), la date de création, le résultat du test diagnostic, le niveau débloqué, le journal des exercices corrigés (marqueur, date, nombre de bonnes réponses, pour la page « Mes statistiques ») et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi son résultat et ses statistiques.</p>
+<p class="note">Seulement le pseudo, le code s'il y en a un (sous forme d'empreinte, jamais en clair), la date de création, le résultat du test diagnostic, le niveau débloqué, le journal des exercices corrigés (marqueur, date, nombre de bonnes réponses, pour « Mes acquis », « Mon bilan » et « Mes statistiques »), les missions et l'objectif de « Mon carnet », les phrases que vous choisissez de noter dans « Mon bilan » (facultatif) et les réglages d'affichage. Rien d'autre (ni nom complet, ni adresse, ni mot de passe). Tout reste dans ce navigateur ; dans l'application en ligne sur claude.ai, une copie est gardée dans l'espace privé du compte connecté. Le profil choisi n'est retenu que pour l'onglet en cours : sur un ordinateur partagé, chaque élève choisit le sien en arrivant. Supprimer un profil efface aussi tout cela.</p>
 </details>
 </section>
 </main>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ukbYvxWmjcdeFnRxbI9ZOrgUJy/n4iTumYMBYWGlpfQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Catalogue des 34 leçons de grammaire anglaise, une par marqueur d'erreur, avec recherche par code ou mot-clé et filtres par niveau (A1 à C1) et par domaine.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Grammaire anglaise · Parcours">
+<meta property="og:title" content="Les 34 leçons">
+<meta property="og:description" content="Catalogue des 34 leçons de grammaire anglaise, une par marqueur d'erreur, avec recherche par code ou mot-clé et filtres par niveau (A1 à C1) et par domaine.">
+<meta property="og:url" content="https://dw-continental.github.io/Anglais-Autonomie/lecons.html">
+<meta property="og:image" content="https://dw-continental.github.io/Anglais-Autonomie/icons/icon-512.png">
+<!-- fin de l'entête générée -->
+<title>Les 34 leçons</title>
+<meta name="claude:search" content="Catalogue des 34 leçons de grammaire anglaise, une par marqueur d'erreur, avec recherche par code ou mot-clé et filtres par niveau (A1 à C1) et par domaine.">
+<link rel="stylesheet" href="shared/style.css">
+<script src="shared/outils.js"></script>
+<script src="shared/registre.js"></script>
+<script src="shared/nav.js" defer></script>
+<script src="shared/stockage.js"></script>
+<script src="shared/affichage.js"></script>
+<script src="shared/progression.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b02e17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire EN">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="shared/pwa.js" defer></script>
+</head>
+<body class="accueil">
+<header>
+<h1>Les 34 leçons</h1>
+<p>Une leçon par marqueur d'erreur, avec questions de vérification et lien vers les exercices.</p>
+</header>
+<main>
+<section class="s" id="lecons">
+<h2><label for="cherche">Trouver une leçon</label></h2>
+<input type="search" id="cherche" autocomplete="off" spellcheck="false" placeholder="V-S, DET, modaux, passif…" aria-describedby="chercheAide" aria-controls="resultats">
+<p class="cta-meta" id="chercheAide">Tapez le code noté par votre professeur dans la marge de votre copie, ou un mot-clé.</p>
+<ul class="resultats" id="resultats" aria-live="polite"></ul>
+<div class="filtres" role="group" aria-label="Filtrer par niveau" id="filtreNiv"></div>
+<div class="filtres" role="group" aria-label="Filtrer par domaine" id="filtreDom"></div>
+<p class="note" id="leconsCompte" aria-live="polite"></p>
+<div id="leconsList"></div>
+</section>
+</main>
+<footer><a href="regles.html">Toutes les règles par catégorie</a> · <a href="bibliographie.html">Bibliographie</a></footer>
+<script src="shared/familles.js"></script>
+<script src="shared/recherche.js"></script>
+<script>
+{
+const esc=OUTILS.esc;
+const PAL=["A1","A2","B1","B2","C1"];
+const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
+const $=id=>document.getElementById(id);
+const bornes=n=>{const [a,b]=String(n).split("-");const i=PAL.indexOf(a),j=PAL.indexOf(b||a);return [i,j<0?i:j]};
+
+/* Suivi local : ce que le profil actif a déjà fait (journal de stockage.js, rien n'est transmis) */
+function suivi(){
+  const j=window.STOCK&&STOCK.profils&&STOCK.profils.actif()&&STOCK.stats?STOCK.stats.journal():[];
+  const vus={},ex={};
+  j.forEach(e=>{if(!e.m)return;if(e.s==="vue")vus[e.m]=1;if(e.s==="atelier"){const x=ex[e.m]||(ex[e.m]={ok:0,tot:0,series:0});x.ok+=e.ok||0;x.tot+=e.tot||0;x.series++}});
+  return {vus,ex};
+}
+
+/* Catalogue des leçons : niveau, durée, et ce qui est déjà fait */
+const carte=(l,su)=>{const v=su.vus[l.code],x=su.ex[l.code];
+  const etat=(v?'<span class="fait">✓ Leçon vue</span>':"")+(x?`<span class="fait">${x.series} série${x.series>1?"s":""} · ${x.ok}/${x.tot}</span>`:"");
+  return `<a class="card lecon" href="${esc(l.href)}" data-code="${esc(l.code)}"><span class="code">${esc(l.code)} · ${esc(l.niveau)}</span><b>${esc(l.titre)}</b>`
+   +`<span class="lecon-meta">${l.duree?"≈ "+esc(l.duree)+" min":""}${etat?" "+etat:""}</span></a>`};
+function lecons(){
+  const su=suivi();
+  $("leconsList").innerHTML=DOM.map(([k,n])=>{const ls=APP.lecons.filter(l=>l.code[0]===k);return ls.length?`<div class="dom-bloc" data-dom="${k}"><h3 class="dom" id="lecons-${k}">${k} · ${esc(n)}</h3><div class="cards">${ls.map(l=>carte(l,su)).join("")}</div></div>`:""}).join("")+(()=>{const r=APP.lecons.filter(l=>!DOM.some(([k])=>l.code[0]===k));return r.length?`<div class="dom-bloc" data-dom="autre"><h3 class="dom">Autres</h3><div class="cards">${r.map(l=>carte(l,su)).join("")}</div></div>`:""})();
+  filtrer();
+}
+/* Filtres : on masque sans reconstruire, pour garder les verrous posés par progression.js */
+const filtre={niv:"",dom:""};
+function puces(box,cle,liste){
+  box.innerHTML=[["","Tous"]].concat(liste).map(([v,t])=>`<button type="button" class="puce" data-v="${esc(v)}" aria-pressed="${filtre[cle]===v}">${esc(t)}</button>`).join("");
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filtre[cle]=b.dataset.v;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));filtrer()});
+}
+puces($("filtreNiv"),"niv",PAL.map(p=>[p,p]));
+puces($("filtreDom"),"dom",DOM.map(([k,n])=>[k,n]));
+function filtrer(){
+  let n=0;
+  document.querySelectorAll("#leconsList .dom-bloc").forEach(bloc=>{
+    let vis=0;
+    bloc.querySelectorAll(".card").forEach(c=>{const l=APP.lecons.find(x=>x.code===c.dataset.code);const [a,b]=bornes(l.niveau),i=PAL.indexOf(filtre.niv);
+      const ok=(!filtre.dom||l.code[0]===filtre.dom)&&(i<0||(i>=a&&i<=b));c.hidden=!ok;if(ok)vis++});
+    bloc.hidden=!vis;n+=vis;
+  });
+  $("leconsCompte").textContent=filtre.niv||filtre.dom?n+" leçon"+(n>1?"s":"")+" sur "+APP.lecons.length:"";
+}
+
+lecons();
+}
+</script>
+</body>
+</html>
