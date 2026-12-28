@@ -1,6 +1,6 @@
 # Référentiel grammatical de l'application « Grammaire anglaise · Parcours »
 
-Version 2026-12-14-5, construite à partir de l'application (dernière modification des pages : 928eb59 2026-12-28). Cinquième version du 14 décembre 2026 : parcours du test diagnostic et statut des marqueurs. Le test commence un palier sous l'auto-évaluation ; un palier presque réussi n'arrête plus le test si le palier suivant est réussi ; un marqueur juste aux seuls paliers passés n'est plus « acquis » mais « acquis jusqu'en » ce palier ; une erreur au-dessus du niveau atteint ne classe plus un marqueur « à travailler ». Détail dans le journal des changements.  
+Version 2026-12-14-5, construite à partir de l'application (dernière modification des pages : 01f2c4c 2026-12-28). Cinquième version du 14 décembre 2026 : parcours du test diagnostic et statut des marqueurs. Le test commence un palier sous l'auto-évaluation ; un palier presque réussi n'arrête plus le test si le palier suivant est réussi ; un marqueur juste aux seuls paliers passés n'est plus « acquis » mais « acquis jusqu'en » ce palier ; une erreur au-dessus du niveau atteint ne classe plus un marqueur « à travailler ». Détail dans le journal des changements.  
 Application : https://dw-continental.github.io/Anglais-Autonomie/  
 Ce fichier : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.md  
 Version JSON : https://raw.githubusercontent.com/DW-Continental/Anglais-Autonomie/main/reference/referentiel-grammaire-anglaise.json
