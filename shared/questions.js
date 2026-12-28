@@ -1,4 +1,4 @@
-/* Questions de « Vérifier mes acquis » : 60 par partie, découpées en 10 séries de 6.
+/* Questions de « Contrôle rapide » : 60 par partie, découpées en 10 séries de 6.
    Même format que les questions des leçons (window.QUIZ, shared/quiz.js) :
    [question, [options, dont la bonne réponse], bonne réponse, explication]. L’ordre des options est mélangé à l’affichage. */
 window.QA = {

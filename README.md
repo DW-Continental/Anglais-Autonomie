@@ -35,10 +35,12 @@ Une leçon fait aussi partie du référentiel grammatical (`reference/`) : aprè
 | Fiches « Travailler un marqueur » | `marqueurs/*.html`, une par marqueur, chargée à l'ouverture ; les titres sont dans `marqueurs.html` |
 | Questions du test diagnostic | `shared/diagnostic-donnees.js` (une question par ligne, bonne réponse en premier) |
 | Poids des marqueurs, prérequis, doubles codes, table ERRANT, réglages de la mesure du test | `shared/ponderation.js` (propositions à valider ; repris en section 11 du référentiel) |
-| Questions de « Vérifier mes acquis » | `shared/questions.js` |
+| Questions de « Contrôle rapide » | `shared/questions.js` |
 | Règles courtes de l'atelier | `shared/atelier-regles.js` |
 | Générateurs d'exercices de l'atelier | `shared/atelier-generateurs.js` (sans accès à la page, testé par `sources-test/test_atelier.js`) |
 | Interface de l'atelier | `shared/atelier.js` |
+| Missions de « Mon carnet » | `shared/missions.js` (une mission par ligne) |
+| Noms simples des 34 points et leurs sept familles (« Mes acquis ») | `shared/familles.js` |
 | Profils, sauvegarde et reprise d'un profil | `shared/stockage.js`, `profil.html` |
 | Banque d'exemples tirés des livres (phrases, marqueurs, niveaux) | `sources-exemples/exemples.csv` (puis build) ; mode d'emploi : [sources-exemples/README.md](sources-exemples/README.md) |
 
@@ -61,9 +63,21 @@ Pas de framework ni de dépendance : des scripts classiques chargés dans cet or
 | `shared/pwa.js` (defer) | service worker, bandeau « nouvelle version » | — |
 | `shared/ponderation.js` | données de l'organisation pondérée (JSON strict) | `PONDERATION` |
 | `shared/mesure.js` (test) | seuil des paliers selon la difficulté des questions, position sur l'échelle | `MESURE` |
-| `shared/recommandation.js` (accueil, test, leçons) | leçons conseillées (besoin × poids, prérequis d'abord), encadré « Avant cette leçon » | `RECO` |
+| `shared/recommandation.js` (accueil, test, leçons) | leçon conseillée (besoin × poids, prérequis d'abord), encadré « Avant cette leçon » | `RECO` |
+| `shared/suivi.js` (accueil, acquis, carnet, bilan) | état des 34 points, séances de la semaine, évolution des copies ; relit carnet et phrases | `SUIVI` |
+| `shared/rappel.js` (accueil) | cinq questions pour vérifier qu'un point est resté | `RAPPEL` |
 
 Tous les styles sont dans `shared/style.css` : aucun script n'injecte de CSS. Le service worker (`sw.js`) installe une nouvelle version en arrière-plan ; l'élève la charge quand il clique sur « Mettre à jour ».
+
+## Accueil et espace de l'élève
+
+`index.html` propose une seule action (`shared/accueil.js`), dans cet ordre : choisir un profil, passer le test, faire le point après 14 jours d'absence, vérifier un point solide, confirmer un point réussi une première fois, sinon ouvrir la leçon conseillée. Le catalogue des 34 leçons est sur `lecons.html`.
+
+- **Mes acquis** (`mes-acquis.html`) : les 34 points en sphères ou en arbre. Une série est réussie avec au moins 4 questions et 80 % de réponses justes ; le test diagnostic met un point « en cours », sans le compter comme réussi. *Solide* : réussi deux jours différents. *Durable* : encore réussi au moins 7 jours après. *À vérifier* : pas de réussite depuis 7 jours (30 pour un point durable), ou une erreur depuis. Un point ne redescend jamais. Ces seuils sont dans `SUIVI.REGLES` (`shared/suivi.js`).
+- **Mon carnet** (`carnet.html`) : trois missions en cours au plus, cinq étapes chacune.
+- **Mon bilan** (`bilan.html`) : évolution des erreurs saisies dans la fiche personnalisée de l'atelier, phrases que l'élève choisit de noter, missions terminées, niveau au test.
+
+Tout est calculé à partir du journal du profil ; seuls le carnet (`ga-carnet`) et les phrases (`ga-phrases`) s'y ajoutent, dans le navigateur et dans la sauvegarde.
 
 ## Banque d'exemples
 
@@ -101,6 +115,7 @@ ruff check .                                        # analyse des scripts Python
 python3 -m unittest discover -s sources-test -v     # build et contrôles (bibliothèque standard)
 node sources-test/test_atelier.js                   # générateurs de l'atelier (Node, sans dépendance)
 node sources-test/test_ponderation.js               # mesure du test et leçons conseillées
+node sources-test/test_suivi.js                     # sphères, carnet et bilan
 pip install playwright && python3 -m playwright install chromium
 python3 -m unittest sources-test/test_navigateur.py -v   # parcours complets dans Chromium
 ```

@@ -265,10 +265,10 @@ class EnteteGeneree(Base):
             self.assertIn('property="og:title"', s, p)
 
     def test_script_inline_modifie_sans_build_detecte(self):
-        self.remplacer("index.html", "const esc=OUTILS.esc;", "const esc=OUTILS.esc;/* modifié */")
+        self.remplacer("lecons.html", "const esc=OUTILS.esc;", "const esc=OUTILS.esc;/* modifié */")
         r = self.build("--verifier")
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("index.html", r.stdout)
+        self.assertIn("lecons.html", r.stdout)
         self.assertEqual(self.build().returncode, 0)
         self.assertEqual(self.build("--verifier").returncode, 0)
 

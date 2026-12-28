@@ -12,7 +12,7 @@ window.APP = {
       desc: "À faire en premier : un questionnaire par paliers (A1 à C1) qui situe votre niveau et repère, marqueur par marqueur, ce qui est acquis et ce qui reste à travailler." },
     { id: "bases", titre: "Bases de la grammaire", href: "bases.html",
       desc: "Nature et fonction, classes de mots, groupes de mots, fonctions, groupe verbal, propositions." },
-    { id: "acquis", titre: "Vérifier mes acquis", href: "acquis.html",
+    { id: "acquis", titre: "Contrôle rapide", href: "acquis.html",
       desc: "Questions corrigées pour chaque partie des Bases, et un bilan de dix questions tirées au hasard." },
     { id: "atelier", titre: "S'entraîner", href: "atelier.html",
       desc: "Exercices par marqueur d'erreur et par niveau CECRL, nouvelles phrases à chaque série. Fiche personnalisée à partir des erreurs d'une copie." },

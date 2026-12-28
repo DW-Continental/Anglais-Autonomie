@@ -76,6 +76,7 @@ class Navigateur(unittest.TestCase):
     # Outils
     def page(self, ctx=None):
         p = (ctx or self.ctx).new_page()
+        p.set_default_timeout(15000)
         p.on("console", lambda m: m.type == "error" and self.erreurs.append(f"{p.url} : {m.text}"))
         p.on("pageerror", lambda e: self.erreurs.append(f"{p.url} : {e}"))
         p.on("response", lambda r: r.status >= 400 and self.erreurs.append(f"{r.status} {r.url}"))
@@ -254,6 +255,111 @@ class Navigateur(unittest.TestCase):
         p.wait_for_url(re.compile(r"lecon-v-t\.html"))
         self.assertIn("Commencez par le test diagnostic", p.inner_text("main"))
 
+    def journal(self, p, entrees):
+        """Écrit un journal daté : [(jours avant aujourd'hui, source, marqueur, bonnes réponses, questions)]."""
+        p.evaluate("""(l)=>{const j=l.map(([n,s,m,ok,tot])=>{const d=new Date();d.setDate(d.getDate()-n);d.setHours(0,1,0,0);
+          return {t:d.getTime(),s,m,...(ok==null?{}:{ok}),...(tot==null?{}:{tot})}}).sort((a,b)=>a.t-b.t);
+          STOCK.set('ga-stats',{v:1,majLe:new Date().toISOString(),j})}""", entrees)
+
+    def rappel(self, p):
+        """Répond aux cinq questions d'un rappel (première option, ou une réponse écrite)."""
+        for _ in range(5):
+            champ = p.locator(".rappel input")
+            if champ.count():
+                champ.fill("réponse")
+            else:
+                p.locator(".rappel .opts button").first.click()
+            p.click(".rappel [type=submit]")
+            self.assertRegex(p.inner_text(".rappel .fb"), "Juste|À revoir")
+            p.click(".rappel [type=submit]")
+
+    def test_accueil_selon_le_profil(self):
+        p = self.page()
+        self.aller(p, "index.html")
+        self.assertIn("test diagnostic", p.inner_text("#etape"))
+        self.assertFalse(p.is_visible("#portes"))
+        self.assertEqual(p.locator(".card.lecon").count(), 0, "les 34 leçons ne sont pas listées sur l'accueil")
+        p.goto("about:blank")
+        self.aller(p, "index.html#lecons")
+        p.wait_for_url(re.compile(r"/lecons\.html$"))
+        self.assertEqual(p.locator(".card.lecon").count(), 34)
+        self.creer_profil(p, "Lou")
+        self.aller(p, "index.html")
+        self.assertEqual(p.inner_text("#salut"), "Bonjour Lou")
+        self.assertIn("Lancer mon test", p.inner_text("#etape"))
+        self.niveau(p, "B1")
+        self.aller(p, "index.html")
+        self.assertIn("Conseillé pour vous", p.inner_text("#etape"))
+        p.fill("#cherche", "passif")
+        self.assertIn("V-PASS", p.inner_text("#resultats"))
+        p.select_option("#objectif", "3")
+        self.aller(p, "index.html")
+        self.assertIn("que vous avez choisies", p.inner_text("#sousSalut"))
+        self.assertEqual(self.erreurs, [])
+
+    def test_rappel_et_spheres(self):
+        p = self.page()
+        self.creer_profil(p, "Rappel")
+        self.niveau(p, "B1")
+        self.journal(p, [(12, "atelier", "V-T", 5, 5), (9, "atelier", "V-T", 4, 5)])
+        # Réponses justes : les QCM sont remplacés par une question dont la première option est la bonne
+        p.add_init_script("addEventListener('DOMContentLoaded',()=>{if(window.ATELIER)ATELIER.make=(c,l,t,n)=>Array.from({length:n},(_,i)=>({t:'mcq',q:'Question '+i+' ___.',o:['goes','go'],a:['goes'],w:''}))})")
+        self.aller(p, "index.html")
+        self.assertIn("il y a neuf jours", p.inner_text("#etape"))
+        p.click(".paris button[data-n='5']")
+        p.click("#commencer")
+        self.rappel(p)
+        self.assertIn("5 sur 5", p.inner_text("#etape"))
+        self.assertIn("Solide devient durable", p.inner_text("#etape"))
+        p.click("#etape a.grand")
+        p.wait_for_url(re.compile("mes-acquis"))
+        self.assertIn("Durable", p.inner_text("#fiche"))
+        self.assertEqual(p.locator(".sph.e-D.choisi").count(), 1)
+        p.click("#vueArbre")
+        self.assertIn("1 sur 10", p.inner_text("#arbre"))
+        self.assertEqual(self.erreurs, [])
+
+    def test_retour_apres_une_absence(self):
+        p = self.page()
+        self.creer_profil(p, "Absence")
+        self.niveau(p, "B1")
+        self.journal(p, [(40, "atelier", "V-S", 5, 5), (39, "atelier", "V-S", 5, 5), (38, "atelier", "N-DET", 5, 5)])
+        p.evaluate("()=>{const d=STOCK.get('ga-diagnostic');d.date=new Date(Date.now()-41*864e5).toISOString();STOCK.set('ga-diagnostic',d)}")
+        self.aller(p, "index.html")
+        self.assertEqual(p.inner_text("#salut"), "Content de vous revoir")
+        p.click("#point")
+        self.rappel(p)
+        self.assertIn("sur 5", p.inner_text("#etape h2"))
+        self.assertEqual(p.evaluate("()=>STOCK.stats.journal().filter(e=>e.s==='rappel').reduce((n,e)=>n+e.tot,0)"), 5)
+        self.assertEqual(self.erreurs, [])
+
+    def test_carnet_et_bilan(self):
+        p = self.page()
+        self.creer_profil(p, "Carnet")
+        self.aller(p, "carnet.html")
+        p.click("[data-id='ecrire-stage']")
+        for _ in range(4):
+            p.click("[data-a=suite]")
+        p.click("[data-avis='2']")
+        p.reload()
+        self.assertIn("Montrez votre travail", p.inner_text(".mission"))
+        p.click("[data-a=ranger]")
+        self.assertEqual(p.locator(".mission").count(), 0)
+        self.aller(p, "bilan.html")
+        self.assertEqual(p.locator(".jetons i").count(), 1)
+        p.click("#ajout summary")
+        p.fill("[name=avant]", "My brother play <b>football</b>.")
+        p.fill("[name=apres]", "My brother plays <b>football</b>.")
+        p.click("#fPhrase button")
+        self.assertEqual(p.inner_text(".change s"), "play")
+        self.assertEqual(p.locator(".change b").count(), 0, "la phrase de l'élève n'est jamais lue comme du HTML")
+        # La sauvegarde reprend le carnet et la phrase, sans doublon
+        r = p.evaluate("()=>{const s=STOCK.profils.exporter(STOCK.profils.actif().id);STOCK.profils.importer(s);return [SUIVI.phrases().length,SUIVI.carnet().finies.length]}")
+        self.assertEqual(r, [1, 1])
+        p.click("[data-oter]")
+        self.assertEqual(p.locator(".change").count(), 0)
+        self.assertEqual(self.erreurs, [])
+
     def test_mode_consultation(self):
         p = self.page()
         self.aller(p, "lecon-v-t.html")
@@ -305,6 +411,7 @@ class Navigateur(unittest.TestCase):
         p.click(".appnav .menu-btn")
         self.assertTrue(p.is_visible(".appnav .liens a[href='atelier.html']"))
         self.assertEqual(p.get_attribute(".appnav .menu-btn", "aria-expanded"), "true")
+        self.assertTrue(p.is_visible(".appnav .liens a[href='mes-acquis.html']"))
         p.keyboard.press("Escape")
         self.assertFalse(p.is_visible(".appnav .liens a[href='atelier.html']"))
 
@@ -346,17 +453,17 @@ class Navigateur(unittest.TestCase):
 
     def test_hors_ligne_puis_nouvelle_version(self):
         ctx = self.nav.new_context(locale="fr-FR")
+        sw = os.path.join(self.site, "sw.js")
+        with open(sw, encoding="utf-8") as f:
+            texte = f.read()
         try:
             p = self.page(ctx)
             self.aller(p, "index.html")
-            p.wait_for_function("navigator.serviceWorker.controller!==null", timeout=20000)
+            p.wait_for_function("()=>navigator.serviceWorker.controller!==null", timeout=20000)
             ctx.set_offline(True)
             for chemin in ("lecon-v-t.html", "marqueurs.html", "exemples/v-s.json"):
                 self.assertEqual(p.goto(self.base + chemin).status, 200, chemin)
             ctx.set_offline(False)
-            sw = os.path.join(self.site, "sw.js")
-            with open(sw, encoding="utf-8") as f:
-                texte = f.read()
             with open(sw, "w", encoding="utf-8") as f:
                 f.write(re.sub(r'const VERSION = "[^"]*";', 'const VERSION = "gp-test-maj";', texte))
             self.aller(p, "index.html")
@@ -366,11 +473,17 @@ class Navigateur(unittest.TestCase):
             self.assertEqual(len(p.evaluate("caches.keys()")), 2)
             with p.expect_navigation(timeout=20000):
                 p.click(".maj-dispo button:has-text('Mettre à jour')")
-            p.wait_for_function("caches.keys().then(k=>k.length===1&&k[0]==='gp-test-maj')", timeout=20000)
+            # Pas de wait_for_function ici : il n'attend pas le résultat d'une promesse.
+            for _ in range(100):
+                caches = p.evaluate("()=>caches.keys()")
+                if caches == ["gp-test-maj"]:
+                    break
+                p.wait_for_timeout(200)
+            self.assertEqual(caches, ["gp-test-maj"])
             self.assertEqual(p.locator(".maj-dispo").count(), 0)
         finally:
             ctx.close()
-            with open(os.path.join(self.site, "sw.js"), "w", encoding="utf-8") as f:
+            with open(sw, "w", encoding="utf-8") as f:
                 f.write(texte)
 
 

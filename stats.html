@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QelINzBECa0WWEsmjsTdglHCI0BGj+HsnNnaiaNCyws='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d+f6iBGAS3/BId4n8xU49EX1E5GoH1dBxaDpwv7PKqk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Statistiques du profil d'un élève : marqueurs d'erreur travaillés, fréquence, taux de réussite, évolution, niveau aux tests diagnostics, erreurs relevées dans les copies. Calculées sur l'appareil, rien n'est envoyé.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -93,7 +93,7 @@ details summary{cursor:pointer;font-weight:600;margin:10px 0 4px}
 
 <section class="s" id="vide" hidden>
 <h2>Pas encore d'activité</h2>
-<p>Vos statistiques se rempliront au fil du travail : passez le <a href="diagnostic.html">test diagnostic</a>, corrigez une série dans <a href="atelier.html">S'entraîner</a>, répondez aux questions d'une leçon ou de <a href="acquis.html">Vérifier mes acquis</a>.</p>
+<p>Vos statistiques se rempliront au fil du travail : passez le <a href="diagnostic.html">test diagnostic</a>, corrigez une série dans <a href="atelier.html">S'entraîner</a>, répondez aux questions d'une leçon ou du <a href="acquis.html">Contrôle rapide</a>.</p>
 <p class="note">Les séries faites avant l'arrivée de cette page n'ont pas été enregistrées : seul le dernier test diagnostic est repris.</p>
 </section>
 
@@ -124,7 +124,7 @@ details summary{cursor:pointer;font-weight:600;margin:10px 0 4px}
 
 <section class="s">
 <h2>Mes marqueurs</h2>
-<p class="note">Pour chaque marqueur travaillé : le taux de réussite aux exercices (atelier, leçons, fiches), le nombre de questions et de séances, et la tendance de vos trois dernières séries par rapport aux précédentes. Le badge reprend votre dernier test diagnostic.</p>
+<p class="note">Pour chaque marqueur travaillé : le taux de réussite aux exercices (atelier, leçons, fiches, rappels), le nombre de questions et de séances, et la tendance de vos trois dernières séries par rapport aux précédentes. Le badge reprend votre dernier test diagnostic.</p>
 <div class="tri" role="group" aria-label="Classer les marqueurs"><span>Classer :</span>
 <button type="button" class="ghost" data-tri="revoir" aria-pressed="true">À revoir</button>
 <button type="button" class="ghost" data-tri="frequence" aria-pressed="false">Plus travaillés</button>
@@ -143,7 +143,7 @@ details summary{cursor:pointer;font-weight:600;margin:10px 0 4px}
 
 <section class="s" id="secBases" hidden>
 <h2>Bases de la grammaire</h2>
-<p class="note">Résultats dans <a href="acquis.html">Vérifier mes acquis</a>.</p>
+<p class="note">Résultats dans <a href="acquis.html">Contrôle rapide</a>.</p>
 <ul class="mks" id="bases"></ul>
 </section>
 
@@ -162,7 +162,7 @@ const P=window.STOCK&&STOCK.profils;
 const PAL=["A1","A2","B1","B2","C1"];
 const DOM=[["V","Domaine verbal"],["N","Domaine nominal"],["S","Syntaxe"],["C","Phrase complexe"],["L","Lexique"],["O","Orthographe"],["T","Texte"]];
 const BASES={s1:"1. Nature et fonction",s2:"2. Les classes de mots",s3:"3. Le groupe de mots",s4:"4. Les fonctions dans la proposition",s5:"5. Le groupe verbal",s6:"6. La proposition et la phrase",s7:"7. Des bases aux marqueurs d'erreurs",bilan:"Bilan"};
-const EXO=new Set(["atelier","lecon","fiche"]);
+const EXO=new Set(["atelier","lecon","fiche","rappel"]);
 const lecons=(window.APP&&APP.lecons)||[];
 const lecon=c=>lecons.find(l=>l.code===c);
 const titre=c=>{const l=lecon(c);return l?l.titre:c};
@@ -262,7 +262,7 @@ function rendre(){
     return `<li><div class="tete"><span class="titre">${esc(BASES[k])}</span></div><div class="jauge"><span class="fond" role="img" aria-label="${r} % de bonnes réponses"><i style="width:${r}%"></i></span><b>${r} %</b></div><div class="detail">${pluriel(b.q,"question")} · ${pluriel(b.n,"série")}</div></li>`}).join("");
 
   /* Journal (les marqueurs d'un même test sont regroupés) */
-  const SRC={atelier:"S'entraîner",lecon:"Questions de la leçon",fiche:"Fiche du marqueur",acquis:"Vérifier mes acquis"};
+  const SRC={atelier:"S'entraîner",lecon:"Questions de la leçon",fiche:"Fiche du marqueur",acquis:"Contrôle rapide",rappel:"Rappel"};
   const lignes=J.filter(e=>e.s!=="diag").slice(-15).reverse().map(e=>{
     let t;
     if(e.s==="test")t=`Test diagnostic : niveau <b>${esc(e.niv||"")}</b>`;

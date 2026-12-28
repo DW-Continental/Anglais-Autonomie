@@ -4,7 +4,7 @@ Le registre (shared/registre.js) fait foi pour la liste des marqueurs. On vérif
   - chaque leçon du registre a son fichier, et chaque fichier lecon-*.html est au registre ;
   - chaque marqueur a sa règle (regles.html), sa fiche (marqueurs.html + marqueurs/*.html),
     ses exercices dans l'atelier (shared/atelier-regles.js) et son niveau de secours (shared/progression.js) ;
-  - les questions sont bien formées : leçons, fiches, « Vérifier mes acquis », test diagnostic ;
+  - les questions sont bien formées : leçons, fiches, « Contrôle rapide », test diagnostic ;
   - les liens internes mènent à une page qui existe ;
   - la banque d'exemples (sources-exemples/exemples.csv) est bien formée : marqueur connu, niveau,
     statut, identifiant unique, cible présente dans la phrase (voir sources-exemples/banque.py) ;
@@ -156,7 +156,7 @@ def _marqueurs(racine, lire, existe, reg, codes):
 
 
 def _questions(racine, lire, existe, reg, codes):
-    """Questions des leçons, des fiches et de « Vérifier mes acquis » (format commun)."""
+    """Questions des leçons, des fiches et de « Contrôle rapide » (format commun)."""
     err = []
     for p in sorted(glob.glob(os.path.join(racine, "sources-lecons", "contenus", "lecon-*.html"))):
         rel = os.path.relpath(p, racine)
