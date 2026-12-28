@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HrYNoC3blGzBCk7dVdL9yTSHfrad3yGXDgxt5FY6lTA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QelINzBECa0WWEsmjsTdglHCI0BGj+HsnNnaiaNCyws='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Statistiques du profil d'un élève : marqueurs d'erreur travaillés, fréquence, taux de réussite, évolution, niveau aux tests diagnostics, erreurs relevées dans les copies. Calculées sur l'appareil, rien n'est envoyé.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -49,7 +49,7 @@
 .tend{font-size:14px;font-weight:600;white-space:nowrap}
 .tend.up{color:var(--ok)}.tend.down{color:var(--bad)}.tend.eq{color:var(--mute)}
 .st{display:inline-block;font-size:13px;font-weight:600;border-radius:12px;padding:0 8px;border:1px solid var(--line);white-space:nowrap}
-.st-acquis{color:var(--ok);border-color:var(--ok)}.st-consolider{color:var(--ink)}.st-travailler{color:var(--bad);border-color:var(--bad)}
+.st-acquis{color:var(--ok);border-color:var(--ok)}.st-partiel{color:var(--ok)}.st-consolider{color:var(--ink)}.st-travailler{color:var(--bad);border-color:var(--bad)}
 .tri{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0;font-size:15px}
 .tri button{min-height:38px;font-size:15px;padding:0 12px}
 .tri button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -230,8 +230,10 @@ function rendre(){
     const r=a=>a.reduce((x,e)=>x+(e.ok||0),0)/a.reduce((x,e)=>x+e.tot,0);
     const d=Math.round(100*(r(s.slice(-3))-r(s.slice(0,-3))));
     return d>=10?`<span class="tend up">▲ en progrès (+${d} pts)</span>`:d<=-10?`<span class="tend down">▼ en baisse (${d} pts)</span>`:`<span class="tend eq">● stable</span>`};
-  const statut=e=>{if(!e||!e.tot)return"";const s=e.ok===e.tot?"acquis":e.ok*2>=e.tot?"consolider":"travailler";
-    return `<span class="st st-${s}" title="Dernier test diagnostic : ${e.ok} / ${e.tot}">Test : ${{acquis:"acquis",consolider:"à consolider",travailler:"à travailler"}[s]}</span>`};
+  /* Statut enregistré par le test (shared/mesure.js : statutMarqueur) ; à défaut (anciens tests), d'après le score */
+  const NOM_ST={acquis:"acquis",partiel:"acquis aux paliers passés",consolider:"à consolider",travailler:"à travailler"};
+  const statut=e=>{if(!e||!e.tot)return"";const s=NOM_ST[e.st]?e.st:e.ok===e.tot?"acquis":e.ok*2>=e.tot?"consolider":"travailler";
+    return `<span class="st st-${s}" title="Dernier test diagnostic : ${e.ok} / ${e.tot}">Test : ${NOM_ST[s]}</span>`};
   const liens=c=>{const l=lecon(c);return (l?`<a href="${esc(l.href)}">Leçon</a> · `:"")+`<a href="atelier.html#${esc(c)}">S'entraîner</a> · <a href="marqueurs.html#${esc(c)}">Fiche</a>`};
   const travailles=Object.values(M).filter(m=>m.q||m.vues);
   const prio=m=>{const r=m.q?m.ok/m.q:(m.diag&&m.diag.tot?m.diag.ok/m.diag.tot:1);return r};

@@ -24,9 +24,11 @@
     e.codes.forEach(function (c) {
       if (e.ouvert && !e.ouvert(c)) return;
       var w = P.marqueurs[c] || { frequence: 0.5, gravite: 0.5 }, d = (e.diag || {})[c], n = copies[c] || 0, raisons = [];
+      /* « partiel » (juste aux paliers passés, pas testé au-dessus) : besoin d'un marqueur non évalué */
       var besoin = d ? (B[d.statut] !== undefined ? B[d.statut] : B.non_evalue) : B.non_evalue;
       if (d && d.statut === "travailler") raisons.push("à travailler d'après le test (" + d.ok + " / " + d.total + ")");
       else if (d && d.statut === "consolider") raisons.push("à consolider d'après le test (" + d.ok + " / " + d.total + ")");
+      else if (d && d.statut === "partiel") raisons.push("juste aux paliers passés du test, pas encore évalué au-dessus");
       else if (!d && !n) raisons.push("pas encore évalué");
       if (n) { besoin = Math.max(besoin, Math.min(1, B.copie_base + B.copie_par_erreur * n)); raisons.push("relevé " + n + " fois dans vos copies"); }
       var freq = maxCopie ? (1 - F.part_copies) * w.frequence + F.part_copies * (n / maxCopie) : w.frequence;
@@ -93,7 +95,7 @@
   function lecon(c) { return G.APP && G.APP.lecons.find(function (l) { return l.code === c; }); }
   function statut(c) {
     var d = G.STOCK && G.STOCK.get("ga-diagnostic"), m = d && d.marqueurs && d.marqueurs[c];
-    return m ? { acquis: " · acquis", consolider: " · à consolider d'après votre test", travailler: " · à travailler d'après votre test" }[m.statut] || "" : "";
+    return m ? { acquis: " · acquis", partiel: " · acquis aux paliers passés du test", consolider: " · à consolider d'après votre test", travailler: " · à travailler d'après votre test" }[m.statut] || "" : "";
   }
   function lien(c) { var l = lecon(c); return '<a href="' + esc(l ? l.href : "regles.html#" + c) + '"><b>' + esc(c) + "</b> " + esc(l ? l.titre : "") + "</a>"; }
 
