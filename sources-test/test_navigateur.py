@@ -229,6 +229,32 @@ class Navigateur(unittest.TestCase):
         self.assertIn("Choisissez d'abord votre profil", p.inner_text("main"))
         self.assertEqual(p.evaluate("()=>STOCK.profils.liste().length"), 0)
 
+    def test_quiz_construit_apres_consultation(self):
+        # Leçon verrouillée au chargement, ouverte ensuite sans rechargement : son quiz apparaît.
+        p = self.page()
+        self.aller(p, "lecon-v-s.html")
+        p.click("[data-consulter]")
+        self.assertGreater(p.locator(".quiz .item").count(), 0)
+        self.assertEqual(self.erreurs, [])
+
+    def test_diagnostic_sans_defilement(self):
+        p = self.page()
+        p.set_viewport_size({"width": 800, "height": 600})
+        self.creer_profil(p, "Ecran")
+        self.aller(p, "diagnostic.html")
+        p.click("#goAuto")
+        p.click("#skipAuto")
+        for _ in range(3):
+            bas = p.evaluate("()=>document.getElementById('qValider').getBoundingClientRect().bottom")
+            haut = p.evaluate("()=>document.getElementById('qTitre').getBoundingClientRect().top")
+            self.assertLessEqual(bas, 600, "le bouton Valider doit être visible sans défiler")
+            self.assertGreaterEqual(haut, 0, "le compteur de questions doit être visible")
+            p.keyboard.press("5")
+            self.assertEqual(p.get_attribute("#qChoix button.nsp", "aria-pressed"), "true")
+            p.keyboard.press("Enter")
+        self.assertIn("question 4 sur", p.inner_text("#qTitre"))
+        self.assertEqual(self.erreurs, [])
+
     def test_menu_mobile(self):
         p = self.page()
         p.set_viewport_size({"width": 360, "height": 740})

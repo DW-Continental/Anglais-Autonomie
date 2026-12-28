@@ -13,7 +13,15 @@ const nomMk=c=>{const l=lecon(c);return l?l.titre:c};
 /* Mémorisation : localStorage, à défaut le nom de l'onglet (comme les réglages d'affichage) */
 function lire(){return window.STOCK?STOCK.get(KEY):null}
 function ecrire(v){return window.STOCK?STOCK.set(KEY,v):false}
-function ecran(id){document.querySelectorAll(".ecran").forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0)}
+/* Pendant les questions (et entre deux paliers), la page se resserre sur le test : en-tête masqué,
+   barre de navigation non collante, question placée en haut de l'écran (styles dans diagnostic.html). */
+const CONCENTRE=["e-test","e-pause"];
+function ecran(id){document.querySelectorAll(".ecran").forEach(e=>e.hidden=e.id!==id);
+  document.body.classList.toggle("diag-concentre",CONCENTRE.includes(id));
+  if(CONCENTRE.includes(id))voirTest(true);else window.scrollTo(0,0)}
+/* Place le test en haut de l'écran ; sans « force », seulement si son haut est sorti de l'écran */
+function voirTest(force){const sec=document.querySelector(".ecran:not([hidden])");if(!sec)return;
+  const haut=sec.getBoundingClientRect().top;if(force||haut<0||haut>window.innerHeight*0.25)window.scrollTo(0,Math.max(0,window.scrollY+haut-8))}
 
 /* État du test */
 let S=null;
@@ -67,10 +75,17 @@ function question(){
   const opts=shuffle(q.o).concat(["Je ne sais pas"]);
   $("qChoix").innerHTML=opts.map((o,k)=>`<button type="button" aria-pressed="false" class="${k===opts.length-1?"nsp":""}"${k===opts.length-1?"":LANGUE.attr(o)} data-v="${esc(o)}">${esc(o)}</button>`).join("");
   S.choix=null;$("qValider").disabled=true;
-  const first=$("qChoix").querySelector("button");if(first&&S.i>0)first.focus({preventScroll:true});
+  const first=$("qChoix").querySelector("button");if(first&&S.i>0){first.focus({preventScroll:true});voirTest(false)}
 }
 $("qChoix").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   $("qChoix").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));S.choix=b.dataset.v;$("qValider").disabled=false});
+/* Clavier : 1 à 4 choisissent une réponse, 0 ou 5 « Je ne sais pas », Entrée valide */
+document.addEventListener("keydown",e=>{
+  if($("e-test").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const bs=[...$("qChoix").querySelectorAll("button")];
+  if(/^[1-5]$/.test(e.key)||e.key==="0"){const k=e.key==="0"?bs.length-1:Math.min(+e.key,bs.length)-1;if(bs[k]){e.preventDefault();bs[k].click();bs[k].focus({preventScroll:true})}return}
+  if(e.key==="Enter"&&S&&S.choix!==null&&!$("qValider").disabled){const t=e.target;if(t===$("qValider")||(t.closest&&t.closest("a,input,textarea,select,summary")))return;e.preventDefault();$("qValider").click()}
+});
 $("qValider").onclick=()=>{
   if(S.choix===null)return;
   const q=S.questions[S.i];
