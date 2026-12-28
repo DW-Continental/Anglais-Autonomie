@@ -187,6 +187,45 @@ class Navigateur(unittest.TestCase):
         self.assertIn("d'après", p.inner_text("#rPrio") + p.inner_text("#rMarqueurs") + "d'après")
         self.assertEqual(self.erreurs, [])
 
+    def passer_le_test(self, p, auto, juste_par_palier):
+        """Passe le test en partant de l'auto-évaluation « auto » ; juste_par_palier(palier) dit s'il faut bien répondre."""
+        self.aller(p, "diagnostic.html")
+        p.click("#goAuto")
+        p.check(f"#autoForm input[value='{auto}']")
+        p.click("#goTest")
+        poses, n = [], 0
+        while not p.is_visible("#e-res"):
+            if p.is_visible("#e-pause"):
+                p.click("#pSuite")
+                continue
+            palier = p.inner_text("#qTitre").split(" ")[1]
+            if not poses or poses[-1] != palier:
+                poses.append(palier)
+            self.repondre(p, juste_par_palier(palier))
+            n += 1
+            self.assertLess(n, 80)
+        return poses
+
+    def test_diagnostic_depart_selon_auto_evaluation(self):
+        p = self.page()
+        self.creer_profil(p, "Auto")
+        poses = self.passer_le_test(p, "B1", lambda palier: True)
+        self.assertEqual(poses, ["A2", "B1", "B2", "C1"])
+        self.assertEqual(p.inner_text("#rNiveau"), "C1")
+        self.assertIn("validé sans questions", p.locator("#rPaliers tr", has_text="A1").inner_text())
+        self.assertEqual(p.evaluate("()=>STOCK.get('ga-diagnostic').depart"), "A2")
+        self.assertEqual(self.erreurs, [])
+
+    def test_diagnostic_redescend_si_depart_trop_haut(self):
+        p = self.page()
+        self.creer_profil(p, "Bas")
+        poses = self.passer_le_test(p, "B1", lambda palier: palier == "A1")
+        self.assertEqual(poses, ["A2", "A1"])
+        self.assertEqual(p.inner_text("#rNiveau"), "A1")
+        statuts = p.evaluate("()=>Object.values(STOCK.get('ga-diagnostic').marqueurs).map(m=>m.statut)")
+        self.assertIn("partiel", statuts, "un marqueur juste en A1 seulement n'est pas « acquis »")
+        self.assertEqual(self.erreurs, [])
+
     def test_code_de_profil(self):
         p = self.page()
         self.creer_profil(p, "Zoe", code="1234")

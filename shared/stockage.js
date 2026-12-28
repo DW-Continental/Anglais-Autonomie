@@ -37,7 +37,7 @@
     var t = Number(e.t); if (!isFinite(t) || t <= 0) return null;
     var o = { t: t, s: e.s };
     if (typeof e.m === "string" && /^[A-Z]-[A-Z]{1,6}$/.test(e.m)) o.m = e.m;
-    ["k", "n", "niv"].forEach(function (x) { if (typeof e[x] === "string" && /^[\w +.-]{1,20}$/.test(e[x])) o[x] = e[x]; });
+    ["k", "n", "niv", "st"].forEach(function (x) { if (typeof e[x] === "string" && /^[\w +.-]{1,20}$/.test(e[x])) o[x] = e[x]; });
     ["ok", "tot"].forEach(function (x) { var v = Number(e[x]); if (e[x] != null && isFinite(v) && v >= 0 && v <= 1000) o[x] = Math.floor(v); });
     if (o.ok > o.tot) o.ok = o.tot;
     return o;
@@ -70,7 +70,7 @@
     } catch (e) {}
   }
   function court(k, v) {
-    if (v && k.indexOf("ga-diagnostic") === 0) return { v: v.v, date: v.date, niveau: v.niveau, phrase: v.phrase, palierAtteint: v.palierAtteint, palierEnCours: v.palierEnCours, paliers: v.paliers, autoEval: v.autoEval, marqueurs: v.marqueurs };
+    if (v && k.indexOf("ga-diagnostic") === 0) return { v: v.v, date: v.date, niveau: v.niveau, phrase: v.phrase, palierAtteint: v.palierAtteint, palierEnCours: v.palierEnCours, paliers: v.paliers, depart: v.depart, autoEval: v.autoEval, marqueurs: v.marqueurs };
     if (v && k.indexOf("ga-stats") === 0) return v.j && v.j.length > 200 ? { v: v.v, majLe: v.majLe, j: v.j.slice(-200) } : v;
     return v;
   }
