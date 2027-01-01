@@ -15,7 +15,7 @@ function chercher(){
     if(mots.every(m=>x.txt.includes(m)))s+=10;return [s,x.l]}).filter(r=>r[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6);
   const P=window.PROGRESSION;
   box.innerHTML=res.length?res.map(([,l])=>{const ferme=P&&!P.consultation()&&!P.ouvert(l.code);
-    return `<li><a href="${esc(l.href)}"><span class="code">${esc(l.code)}</span> ${esc(l.titre)} <span class="note">${esc(l.niveau)}${ferme?" · 🔒 "+esc(P.fait()?"niveau "+P.niveauDe(l.code):"après le test"):""}</span></a></li>`}).join("")
+    return `<li><a href="${esc(l.href)}"><span class="code">${esc(l.code)}</span> ${esc(l.titre)} <span class="note">${esc(l.niveau)}${ferme?" · "+OUTILS.icone("cadenas","verrouillé")+" "+esc(P.fait()?"niveau "+P.niveauDe(l.code):"après le test"):""}</span></a></li>`}).join("")
     :`<li class="note">Aucune leçon ne correspond. Essayez un code (V-T, N-DET) ou consultez <a href="regles.html">toutes les règles</a>.</li>`;
 }
 $("cherche").addEventListener("input",chercher);

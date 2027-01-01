@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- entête générée par sources-test/build_lecons.py : ne pas modifier -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d+f6iBGAS3/BId4n8xU49EX1E5GoH1dBxaDpwv7PKqk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-adIOpqKQAkMMYKcdXhdCukEpTeoKFUUZhKqjXJ2/BL0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Statistiques du profil d'un élève : marqueurs d'erreur travaillés, fréquence, taux de réussite, évolution, niveau aux tests diagnostics, erreurs relevées dans les copies. Calculées sur l'appareil, rien n'est envoyé.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -124,7 +124,7 @@ details summary{cursor:pointer;font-weight:600;margin:10px 0 4px}
 
 <section class="s">
 <h2>Mes marqueurs</h2>
-<p class="note">Pour chaque marqueur travaillé : le taux de réussite aux exercices (atelier, leçons, fiches, rappels), le nombre de questions et de séances, et la tendance de vos trois dernières séries par rapport aux précédentes. Le badge reprend votre dernier test diagnostic.</p>
+<p class="note">Pour chaque marqueur ouvert ou travaillé : le taux de réussite aux exercices (atelier, leçons, fiches, rappels), le nombre de questions et de séances, et la tendance de vos trois dernières séries par rapport aux précédentes. Le badge reprend votre dernier test diagnostic.</p>
 <div class="tri" role="group" aria-label="Classer les marqueurs"><span>Classer :</span>
 <button type="button" class="ghost" data-tri="revoir" aria-pressed="true">À revoir</button>
 <button type="button" class="ghost" data-tri="frequence" aria-pressed="false">Plus travaillés</button>
@@ -189,12 +189,13 @@ function rendre(){
   const qTot=series.reduce((s,e)=>s+e.tot,0),qOk=series.reduce((s,e)=>s+(e.ok||0),0);
   const jours=new Set(travail.concat(J.filter(e=>e.s==="vue")).map(e=>jour(e.t)));
   let serie=0;{let d=jour(Date.now());if(!jours.has(d))d-=864e5;while(jours.has(d)){serie++;const x=new Date(d);x.setDate(x.getDate()-1);d=x.getTime()}}
-  const mkTravailles=new Set(J.filter(e=>e.m&&e.s!=="copie"&&e.s!=="diag").map(e=>e.m));
+  /* Travaillé : au moins une série corrigée. Ouvrir la leçon ne suffit pas. */
+  const mkTravailles=new Set(series.filter(e=>e.m).map(e=>e.m));
   const tests=J.filter(e=>e.s==="test");
   $("tuiles").innerHTML=[
     [qTot,"questions corrigées"],
     [qTot?pc(qOk,qTot)+" %":"–","de bonnes réponses"],
-    [jours.size,pluriel(jours.size,"jour")+" d'activité"+(serie?" · série en cours : "+pluriel(serie,"jour"):"")],
+    [jours.size,(jours.size>1?"jours":"jour")+" d'activité"+(serie?" · série en cours : "+pluriel(serie,"jour"):"")],
     [mkTravailles.size+" / "+(lecons.length||34),"marqueurs travaillés"],
     [tests.length?tests[tests.length-1].niv:"–",tests.length?"niveau au dernier test ("+fDate(tests[tests.length-1].t)+")":"test diagnostic pas encore passé"]
   ].map(([b,s])=>`<div class="tuile"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
@@ -246,7 +247,7 @@ function rendre(){
       `<div class="detail">${esc(info)} ${tendance(m)||""}</div><div class="detail">${liens(m.c)}</div></li>`}).join("")||'<li class="detail">Aucun marqueur travaillé pour l\'instant : ouvrez une leçon ou corrigez une série dans S\'entraîner.</li>';
   const pas=lecons.filter(l=>!travailles.some(m=>m.c===l.code));
   $("dPas").hidden=!pas.length;
-  $("sPas").textContent=pluriel(pas.length,"marqueur")+" pas encore "+(pas.length>1?"travaillés":"travaillé");
+  $("sPas").textContent=pluriel(pas.length,"marqueur")+" pas encore "+(pas.length>1?"ouverts":"ouvert");
   $("pas").innerHTML=pas.map(l=>`<a href="${esc(l.href)}">${esc(l.code)}</a> ${esc(l.titre)}`).join("<br>");
 
   /* Copies */

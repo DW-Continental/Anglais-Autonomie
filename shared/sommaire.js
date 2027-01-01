@@ -54,7 +54,7 @@
       var s = document.createElement("span");
       s.className = "t"; s.textContent = t.txt;
       a.appendChild(n); a.appendChild(s);
-      if (p.getAttribute("data-verrou")) { var v = document.createElement("span"); v.className = "lock"; v.textContent = "🔒 " + p.getAttribute("data-verrou"); a.appendChild(v); }
+      if (p.getAttribute("data-verrou")) { var v = document.createElement("span"); v.className = "lock"; v.innerHTML = OUTILS.icone("cadenas", "verrouillé, niveau") + " " + OUTILS.esc(p.getAttribute("data-verrou")); a.appendChild(v); }
       li.appendChild(a);
       /* Sous-parties identifiées (par exemple les marqueurs d'un domaine) */
       var subs = [].slice.call(p.querySelectorAll("h3[id]")).filter(function (h) { return /^[A-Z]-[A-Z]+$/.test(h.id); });
