@@ -59,7 +59,7 @@
   function boite(titre, texte, cls) {
     var b = document.createElement("div");
     b.className = "verrou-box pv-ajout" + (cls ? " " + cls : "");
-    b.innerHTML = "<b>🔒 " + titre + "</b>" + texte;
+    b.innerHTML = "<b>" + OUTILS.icone("cadenas") + " " + titre + "</b>" + texte;
     return b;
   }
   function lienTest(t) { return ' <a href="diagnostic.html">' + (t || "Repasser le test diagnostic") + "</a>"; }
@@ -98,7 +98,7 @@
   function badgeSommaire(ancre, niv) {
     var a = document.querySelector('.sommaire a[href="#' + ancre + '"]');
     if (!a || a.querySelector(".lock")) return;
-    var v = document.createElement("span"); v.className = "lock"; v.textContent = "🔒 " + niv; a.appendChild(v);
+    var v = document.createElement("span"); v.className = "lock"; v.innerHTML = OUTILS.icone("cadenas", "verrouillé, niveau") + " " + OUTILS.esc(niv); a.appendChild(v);
   }
 
   function appliquer() {
@@ -170,7 +170,7 @@
         badgeSommaire(c, niveauDe(c));
       });
       var sel = document.getElementById("sel");
-      if (sel) [].forEach.call(sel.options, function (o) { if (o.value && !ouvert(o.value)) desactiver(o, " 🔒"); });
+      if (sel) [].forEach.call(sel.options, function (o) { if (o.value && !ouvert(o.value)) desactiver(o, " (niveau " + niveauDe(o.value) + ")"); });
     }
 
     /* Toutes les règles */
@@ -187,7 +187,7 @@
     if (page === "atelier.html") {
       var mk = document.getElementById("mk");
       if (mk) {
-        [].forEach.call(mk.options, function (o) { if (!ouvert(o.value)) desactiver(o, " 🔒 " + niveauDe(o.value)); });
+        [].forEach.call(mk.options, function (o) { if (!ouvert(o.value)) desactiver(o, " (niveau " + niveauDe(o.value) + ")"); });
         if (mk.selectedOptions[0] && mk.selectedOptions[0].disabled) {
           var premier = [].filter.call(mk.options, function (o) { return !o.disabled; })[0];
           if (premier) { mk.value = premier.value; mk.dispatchEvent(new Event("change")); }
@@ -195,11 +195,11 @@
       }
       ["lv", "lv2"].forEach(function (id) {
         var s = document.getElementById(id); if (!s) return;
-        [].forEach.call(s.options, function (o) { if (PAL.indexOf(o.value) > etat.travail) desactiver(o, " 🔒"); });
+        [].forEach.call(s.options, function (o) { if (PAL.indexOf(o.value) > etat.travail) desactiver(o, " (verrouillé)"); });
         if (PAL.indexOf(s.value) > etat.travail) { s.value = PAL[etat.travail]; s.dispatchEvent(new Event("change")); }
       });
       var h = document.querySelector("header");
-      if (h) { var p = document.createElement("p"); p.className = "pv-note pv-ajout"; p.innerHTML = "🔒 " + texteNiveau() + " Les marqueurs et niveaux au-delà se débloquent en repassant le test." + lienTest(); h.appendChild(p); }
+      if (h) { var p = document.createElement("p"); p.className = "pv-note pv-ajout"; p.innerHTML = OUTILS.icone("cadenas") + " " + texteNiveau() + " Les marqueurs et niveaux au-delà se débloquent en repassant le test." + lienTest(); h.appendChild(p); }
     }
 
     /* Accueil et catalogue des leçons */
@@ -207,7 +207,7 @@
       document.querySelectorAll("#leconsList .card").forEach(function (a) {
         var m = /([VNSCLOT]-[A-Z]+)/.exec(a.textContent); if (!m || ouvert(m[1])) return;
         a.classList.add("verrou"); a.setAttribute("aria-disabled", "true"); a.setAttribute("data-href", a.getAttribute("href")); a.removeAttribute("href"); a.setAttribute("role", "link"); a.tabIndex = 0;
-        var sp = a.querySelector(".code"); if (sp) sp.setAttribute("data-niv", d ? niveauDe(m[1]) : "après le test");
+        var sp = a.querySelector(".code"); if (sp) sp.setAttribute("data-niv", d ? "s'ouvre au niveau " + niveauDe(m[1]) : "s'ouvre après le test");
         a.title = d ? "Se débloque au niveau " + niveauDe(m[1]) : "Passez d'abord le test diagnostic";
       });
       if (!d) document.querySelectorAll("#modules .card").forEach(function (a) {

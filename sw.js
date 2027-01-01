@@ -3,7 +3,7 @@
    Une nouvelle version s'installe en arrière-plan, puis attend : shared/pwa.js propose à l'élève de
    recharger (bandeau « Nouvelle version »). Ainsi, une page ouverte ne reçoit jamais les scripts
    d'une autre version au milieu d'un exercice. */
-const VERSION = "gp-360f37f7e1";
+const VERSION = "gp-7bfa51bb83";
 const FICHIERS = [
 "acquis.html",
 "atelier.html",

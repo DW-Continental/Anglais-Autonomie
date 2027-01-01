@@ -20,7 +20,10 @@ function ecrire(v){return window.STOCK?STOCK.set(KEY,v):false}
 const CONCENTRE=["e-test","e-pause"];
 function ecran(id){document.querySelectorAll(".ecran").forEach(e=>e.hidden=e.id!==id);
   document.body.classList.toggle("diag-concentre",CONCENTRE.includes(id));
-  if(CONCENTRE.includes(id))voirTest(true);else window.scrollTo(0,0)}
+  if(CONCENTRE.includes(id))voirTest(true);else window.scrollTo(0,0);
+  /* Le bouton cliqué vient de disparaître : le focus passe au titre du nouvel écran, que le lecteur d'écran annonce.
+     Pas au chargement de la page (accueil). */
+  if(id!=="e-intro"){const t=document.querySelector("#"+id+" h2");t.tabIndex=-1;t.focus({preventScroll:true})}}
 /* Place le test en haut de l'écran ; sans « force », seulement si son haut est sorti de l'écran */
 function voirTest(force){const sec=document.querySelector(".ecran:not([hidden])");if(!sec)return;
   const haut=sec.getBoundingClientRect().top;if(force||haut<0||haut>window.innerHeight*0.25)window.scrollTo(0,Math.max(0,window.scrollY+haut-8))}

@@ -451,6 +451,39 @@ class Navigateur(unittest.TestCase):
         self.assertIn("À revoir", p.inner_text("#fb0"))
         self.assertEqual(self.erreurs, [])
 
+    def test_presentation(self):
+        p = self.page()
+        self.creer_profil(p, "Aff")
+        # Test diagnostic : le focus suit le changement d'écran
+        self.aller(p, "diagnostic.html")
+        p.focus("#goAuto")
+        p.keyboard.press("Enter")
+        self.assertEqual(p.evaluate("()=>document.activeElement.textContent"), "Où pensez-vous en être ?")
+        p.focus("#skipAuto")
+        p.keyboard.press("Enter")
+        self.assertEqual(p.evaluate("()=>document.activeElement.id"), "qTitre")
+        # Mes statistiques : ouvrir une leçon n'est pas « travailler » le marqueur
+        self.niveau(p)
+        self.aller(p, "lecon-v-t.html")
+        self.assertFalse(p.is_visible(".suite"), "ligne vide sous le sommaire")
+        p.click(".sommaire li a")
+        self.assertTrue(p.is_visible(".suite"))
+        self.aller(p, "stats.html")
+        tuiles = p.eval_on_selector_all(".tuile", "l=>l.map(t=>t.textContent)")
+        self.assertIn("0 / 34marqueurs travaillés", tuiles)
+        self.assertTrue(any(t.startswith("1jour d'activité") for t in tuiles), tuiles)
+        p.evaluate("()=>STOCK.stats.noter({s:'atelier',m:'V-T',n:'A1',ok:4,tot:5})")
+        self.aller(p, "stats.html")
+        self.assertIn("1 / 34marqueurs travaillés", p.eval_on_selector_all(".tuile", "l=>l.map(t=>t.textContent)"))
+        # Mon profil : rien ne dépasse de l'écran d'un téléphone, même en lecture facilitée
+        for lecture in (False, True):
+            p.evaluate("(l)=>STOCK.set('ga-affichage',{lecture:l})", lecture)
+            for largeur in (320, 375):
+                p.set_viewport_size({"width": largeur, "height": 800})
+                self.aller(p, "profil.html")
+                self.assertLessEqual(p.evaluate("()=>document.documentElement.scrollWidth-innerWidth"), 0, f"{largeur} px, lecture {lecture}")
+        self.assertEqual(self.erreurs, [])
+
     def test_hors_ligne_puis_nouvelle_version(self):
         ctx = self.nav.new_context(locale="fr-FR")
         sw = os.path.join(self.site, "sw.js")

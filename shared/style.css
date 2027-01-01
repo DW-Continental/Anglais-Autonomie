@@ -6,6 +6,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#ece8e2;--mute:#a9a199;--line:#3a3531;--acc:#ff8a70;--on-acc:#171513;--ok:#6fcf97;--bad:#ff8a7a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:var(--acc)}
 header,main{max-width:860px;margin:0 auto;padding:0 18px}
 header{padding-top:28px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px}
@@ -88,8 +89,13 @@ footer{max-width:860px;margin:0 auto 40px;padding:0 18px;color:var(--mute);font-
 .pv-page-box{margin:22px 0}
 .pv-cache{display:none!important}
 .card.verrou{opacity:.55}
-.card.verrou .code::after{content:' · 🔒 ' attr(data-niv)}
-.appnav a.verrou::after{content:' 🔒';font-size:.85em}
+.card.verrou .code::after{content:' · ' attr(data-niv)}
+/* Icônes dessinées ici, dans la couleur du texte : le même dessin sur tous les appareils (OUTILS.icone dans shared/outils.js) */
+:root{--ic-cadenas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 7V5a3 3 0 0 1 6 0v2' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Crect x='2.5' y='7' width='11' height='8' rx='1.5'/%3E%3C/svg%3E");--ic-profil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='4.5' r='3.5'/%3E%3Cpath d='M1 15c0-4 3-5.5 7-5.5s7 1.5 7 5.5z'/%3E%3C/svg%3E")}
+.ic,.appnav a.verrou::after,.outils .card.verrou::after{display:inline-block;flex:none;width:.9em;height:.9em;vertical-align:-.08em;background:currentColor;-webkit-mask:var(--ic-cadenas) center/contain no-repeat;mask:var(--ic-cadenas) center/contain no-repeat}
+.ic-profil{-webkit-mask-image:var(--ic-profil);mask-image:var(--ic-profil)}
+.appnav a.verrou::after,.outils .card.verrou::after{content:"";content:"" / "verrouillé";margin-left:6px}
+@media (forced-colors:active){.ic,.appnav a.verrou::after,.outils .card.verrou::after{forced-color-adjust:none;background:CanvasText}}
 section.s.verrou h2{color:var(--mute)}
 .sommaire .lock{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
 .pv-note{font-size:15px;color:var(--mute);margin:10px 0 0}
@@ -120,6 +126,7 @@ section.s.verrou h2{color:var(--mute)}
 .sommaire .sub a{color:var(--mute);text-decoration:none}
 .sommaire .sub a:hover{color:var(--acc);text-decoration:underline}
 .retour{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 0;font-size:15px}
+.retour[hidden],.suite[hidden]{display:none}
 .retour a,.suite a{color:var(--acc);font-weight:600;text-decoration:none}
 .retour a:hover,.suite a:hover{text-decoration:underline}
 .retour .ou{color:var(--mute)}
@@ -334,7 +341,6 @@ body.espace .porte{background:var(--panel);border-radius:14px;padding:16px 18px;
 .rappel .fb{margin:0;font-size:16px;min-height:1.5em}
 .outils{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 body.espace .outils .card{padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:var(--ink);background:var(--bg);border-radius:10px}
-.outils .card.verrou::after{content:"🔒";margin-left:6px}
 body.accueil #methode{margin-top:10px}
 body.accueil section.s{border:0;border-radius:14px;padding:18px}
 body.accueil section.s h2{font-size:20px;margin-bottom:8px}

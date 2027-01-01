@@ -30,7 +30,8 @@
   if (window.STOCK && window.STOCK.profils) {
     var pr = window.STOCK.profils.actif();
     var pa = document.createElement("a"); pa.href = "profil.html"; pa.className = "profil-lien";
-    pa.textContent = pr ? "👤 " + pr.pseudo : "👤 Choisir mon profil";
+    pa.textContent = pr ? pr.pseudo : "Choisir mon profil";
+    pa.insertAdjacentHTML("afterbegin", OUTILS.icone("profil") + " ");
     if (page === "profil.html") pa.setAttribute("aria-current", "page");
     inner.appendChild(pa);
   }
